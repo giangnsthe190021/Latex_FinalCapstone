@@ -7,7 +7,7 @@
 \contentsline {table}{\numberline {3.2}{\ignorespaces Comparison of the two generator routes}}{32}{table.caption.15}%
 \contentsline {table}{\numberline {3.3}{\ignorespaces Parties of the threat model}}{34}{table.caption.17}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Comparison of protection mechanisms}}{36}{table.caption.18}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Experiment matrix of PP-FedData}}{39}{table.3.5}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Experiment matrix of PP-FedData}}{40}{table.3.5}%
 \contentsline {table}{\numberline {3.6}{\ignorespaces Robustness and sensitivity branches}}{42}{table.caption.19}%
 \contentsline {table}{\numberline {3.7}{\ignorespaces Deployment scenarios (inputs only)}}{45}{table.caption.20}%
 \contentsline {table}{\numberline {3.8}{\ignorespaces Composition of the DoS/DDoS-MQTT-IoT dataset}}{46}{table.caption.21}%
@@ -19,40 +19,45 @@
 \contentsline {table}{\numberline {3.14}{\ignorespaces Federated partition parameters}}{55}{table.caption.27}%
 \contentsline {table}{\numberline {3.15}{\ignorespaces Variants of FedDP-Marginal}}{63}{table.caption.29}%
 \contentsline {table}{\numberline {3.16}{\ignorespaces Configuration matrix of the baseline and proposed generators}}{72}{table.caption.30}%
-\contentsline {table}{\numberline {3.17}{\ignorespaces Hyper-parameter search spaces of the model components}}{74}{table.caption.31}%
-\contentsline {table}{\numberline {3.18}{\ignorespaces Reference data of each family of scores}}{76}{table.caption.32}%
-\contentsline {table}{\numberline {3.19}{\ignorespaces Evaluation protocols}}{77}{table.caption.33}%
-\contentsline {table}{\numberline {3.20}{\ignorespaces Experimental environment specification}}{81}{table.caption.34}%
+\contentsline {table}{\numberline {3.17}{\ignorespaces Hyper-parameter search spaces of the model components}}{75}{table.caption.31}%
+\contentsline {table}{\numberline {3.18}{\ignorespaces Kinds of numbers in the selection of the generator settings}}{77}{table.caption.32}%
+\contentsline {table}{\numberline {3.19}{\ignorespaces Reference data of each family of scores}}{82}{table.caption.33}%
+\contentsline {table}{\numberline {3.20}{\ignorespaces Evaluation protocols}}{83}{table.caption.34}%
+\contentsline {table}{\numberline {3.21}{\ignorespaces Experimental environment specification}}{87}{table.caption.35}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {4.1}{\ignorespaces Results of the leakage and label-reliability checks (Random Forest with 100 trees, validation split, three seeds)}}{90}{table.caption.36}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Real-data RF with NORMAL and BCF tested on unseen captures or on a block of their training captures (three seeds)}}{91}{table.caption.37}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces References trained on the pooled real training split (TRTR)}}{92}{table.caption.38}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Settings selected on the validation split}}{92}{table.caption.39}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Main configurations under TSTR. An asterisk marks byte counts estimated from the number of cells, because MGl runs in process.}}{93}{table.caption.40}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces TAug: difference of test macro-F1 against real data only (B0), with the 95\% paired bootstrap interval}}{97}{table.caption.43}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Local augmentation at each gateway, and synthetic rows alone (RF, 15 client models over 5 clients and 3 seeds, mean $\pm $ standard deviation)}}{99}{table.caption.44}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces The classifier trained directly by federated learning, compared with the generator routes at the same protection (TSTR with the MLP on the generator side)}}{100}{table.caption.45}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces FedDP-Marginal minus the CVAE route with DP chosen on validation (TSTR on the real test split). All verdicts are ``better'' under both bootstraps.}}{101}{table.caption.46}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Test F1 per class (mean over three seeds; classifier chosen on validation)}}{103}{table.caption.47}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces Fidelity of the synthetic sets (mean over classes and seeds)}}{104}{table.caption.49}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces Measured overhead of secure aggregation}}{105}{table.caption.50}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces TSTR macro-F1 by protected unit (rows kept in brackets when capped)}}{107}{table.caption.52}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Effect of the honest-gateway threshold $t$ ($K = 5$)}}{108}{table.caption.54}%
-\contentsline {table}{\numberline {4.15}{\ignorespaces Membership inference on the released tables of FedDP-Marginal (calibrated attack, 1,000 bootstrap resamples)}}{109}{table.caption.55}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces Robustness of FedDP-Marginal at $\varepsilon = 5$, and the eleven-class mode}}{110}{table.caption.57}%
-\contentsline {table}{\numberline {4.17}{\ignorespaces Sensitivity worlds: test macro-F1 (mean $\pm $ standard deviation over three seeds)}}{111}{table.caption.58}%
-\contentsline {table}{\numberline {4.18}{\ignorespaces Recommended configuration per deployment requirement. The value of $\varepsilon $ is the one that holds under the trust assumed by the requirement.}}{112}{table.caption.59}%
-\contentsline {table}{\numberline {4.19}{\ignorespaces When synthetic data are worth using, on this dataset}}{113}{table.caption.60}%
-\contentsline {table}{\numberline {4.20}{\ignorespaces Published results on the DoS/DDoS-MQTT-IoT dataset, with the task, input and split of each study}}{117}{table.caption.61}%
-\contentsline {table}{\numberline {4.21}{\ignorespaces Binary F1 on the closest tasks (mean of three seeds)}}{117}{table.caption.62}%
-\contentsline {table}{\numberline {4.22}{\ignorespaces Effect of the split and the identifier columns on the real-data RF (three seeds)}}{118}{table.caption.63}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Results of the leakage and label-reliability checks (Random Forest with 100 trees, validation split, three seeds)}}{96}{table.caption.37}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Real-data RF with NORMAL and BCF tested on unseen captures or on a block of their training captures (three seeds)}}{97}{table.caption.38}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces References trained on the pooled real training split (TRTR)}}{98}{table.caption.39}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Settings selected on the validation split}}{98}{table.caption.40}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Main configurations under TSTR. An asterisk marks byte counts estimated from the number of cells, because MGl runs in process.}}{99}{table.caption.41}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces TAug: difference of test macro-F1 against real data only (B0), with the 95\% paired bootstrap interval}}{103}{table.caption.44}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Local augmentation at each gateway, and synthetic rows alone (RF, 15 client models over 5 clients and 3 seeds, mean $\pm $ standard deviation)}}{105}{table.caption.45}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces The classifier trained directly by federated learning, compared with the generator routes at the same protection (TSTR with the MLP on the generator side)}}{106}{table.caption.46}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces FedDP-Marginal minus the CVAE route with DP chosen on validation (TSTR on the real test split). All verdicts are ``better'' under both bootstraps.}}{107}{table.caption.47}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Test F1 per class (mean over three seeds; classifier chosen on validation)}}{109}{table.caption.48}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Fidelity of the synthetic sets (mean over classes and seeds)}}{110}{table.caption.50}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces Measured overhead of secure aggregation}}{111}{table.caption.51}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces TSTR macro-F1 by protected unit (rows kept in brackets when capped)}}{113}{table.caption.53}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Effect of the honest-gateway threshold $t$ ($K = 5$)}}{114}{table.caption.55}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Membership inference on the released tables of FedDP-Marginal (calibrated attack, 1,000 bootstrap resamples)}}{115}{table.caption.56}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Robustness of FedDP-Marginal at $\varepsilon = 5$, and the eleven-class mode}}{116}{table.caption.58}%
+\contentsline {table}{\numberline {4.17}{\ignorespaces Sensitivity worlds: test macro-F1 (mean $\pm $ standard deviation over three seeds)}}{117}{table.caption.59}%
+\contentsline {table}{\numberline {4.18}{\ignorespaces Recommended configuration per deployment requirement. The value of $\varepsilon $ is the one that holds under the trust assumed by the requirement.}}{118}{table.caption.60}%
+\contentsline {table}{\numberline {4.19}{\ignorespaces When synthetic data are worth using, on this dataset}}{119}{table.caption.61}%
+\contentsline {table}{\numberline {4.20}{\ignorespaces Configuration chosen by each selection at $\varepsilon = 1$ (18 seeds; validation scores of the versions run on test). Every configuration uses the order-1 tree; the searched arms also use the inverse-variance fusion. The share of Release~2 under the rule is the mean over the seeds (from 0.0014 to 0.0016), and the rows drawn under the rule are the mean over the seeds (pooled rule 14,740 to 14,757; phase-0 rule 14,739 to 14,762; MGs-eps1, rows of the rule 14,738 to 14,765)}}{121}{table.caption.62}%
+\contentsline {table}{\numberline {4.21}{\ignorespaces Each configuration against its noise-free release and against the same forest on permuted labels at $\varepsilon = 1$: difference in macro-F1 with its 95\% interval (18 seeds)}}{124}{table.caption.64}%
+\contentsline {table}{\numberline {4.22}{\ignorespaces Comparisons on the test split at $\varepsilon = 1$ (decision rule of Section~\ref {subsec:decision_rule}, 18 seeds). A dagger would mark a verdict that changes under the bootstrap over whole TCP streams; none does. $^{\ast }$The resamples reached their cap of 256,000}}{125}{table.4.22}%
+\contentsline {table}{\numberline {4.23}{\ignorespaces Size and privacy cost of the searches at $\varepsilon = 1$ ($\delta = 10^{-5}$)}}{126}{table.caption.65}%
+\contentsline {table}{\numberline {4.24}{\ignorespaces Published results on the DoS/DDoS-MQTT-IoT dataset, with the task, input and split of each study}}{130}{table.caption.66}%
+\contentsline {table}{\numberline {4.25}{\ignorespaces Binary F1 on the closest tasks (mean of three seeds)}}{130}{table.caption.67}%
+\contentsline {table}{\numberline {4.26}{\ignorespaces Effect of the split and the identifier columns on the real-data RF (three seeds)}}{131}{table.caption.68}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {5.1}{\ignorespaces Answers to the research questions and the working hypotheses}}{121}{table.caption.64}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Status of the main statements of the thesis}}{122}{table.caption.65}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Main limitations, the findings they bound, and their measured effect}}{126}{table.5.3}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Answers to the research questions and the working hypotheses}}{134}{table.caption.69}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Status of the main statements of the thesis}}{135}{table.caption.70}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Main limitations, the findings they bound, and their measured effect}}{139}{table.5.3}%
 \addvspace {10pt}
 \addvspace {10pt}
-\contentsline {table}{\numberline {A.1}{\ignorespaces Scorecard of all configurations (TSTR on the real test split, classifier chosen on validation). Configurations marked with a dagger use statistics outside $\varepsilon $ and are excluded from the Pareto front.}}{133}{table.A.1}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Scorecard of all configurations (TSTR on the real test split, classifier chosen on validation). Configurations marked with a dagger use statistics outside $\varepsilon $ and are excluded from the Pareto front.}}{147}{table.A.1}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {B.1}{\ignorespaces Effective $\varepsilon $ of the distributed configurations as a function of the number of honest gateways $h$ ($K = 5$)}}{136}{table.B.1}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Effective $\varepsilon $ of the distributed configurations as a function of the number of honest gateways $h$ ($K = 5$)}}{150}{table.B.1}%
 \addvspace {10pt}

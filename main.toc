@@ -3,10 +3,10 @@
 \contentsline {chapter}{Acknowledgments}{ii}{chapter*.2}%
 \contentsline {chapter}{Contents}{iii}{chapter*.3}%
 \contentsline {chapter}{List of Figures}{vii}{chapter*.4}%
-\contentsline {chapter}{List of Tables}{viii}{chapter*.5}%
-\contentsline {chapter}{Abstract}{xi}{chapter*.7}%
-\contentsline {chapter}{List of Abbreviations}{xiii}{chapter*.9}%
-\contentsline {chapter}{List of Symbols}{xv}{chapter*.11}%
+\contentsline {chapter}{List of Tables}{ix}{chapter*.5}%
+\contentsline {chapter}{Abstract}{xii}{chapter*.7}%
+\contentsline {chapter}{List of Abbreviations}{xiv}{chapter*.9}%
+\contentsline {chapter}{List of Symbols}{xvi}{chapter*.11}%
 \contentsline {chapter}{\chapternumberline {1}Introduction}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Background}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Problem Statement}{3}{section.1.2}%
@@ -41,44 +41,46 @@
 \contentsline {subsection}{\numberline {3.3.1}Federated Partitioning}{53}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}FedDP-Marginal}{55}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Privacy Accounting}{63}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Federated CVAE, DP-SGD and SecAgg$^+$ (Baseline)}{68}{subsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.3.5}Hyper-parameter Selection and Search Spaces}{71}{subsection.3.3.5}%
-\contentsline {subsection}{\numberline {3.3.6}Evaluation Protocols and Metrics}{75}{subsection.3.3.6}%
-\contentsline {subsection}{\numberline {3.3.7}Statistical Decision Rule}{79}{subsection.3.3.7}%
-\contentsline {subsection}{\numberline {3.3.8}Experimental Environment and Reproducibility}{80}{subsection.3.3.8}%
-\contentsline {section}{\numberline {3.4}Limitations of the Methodology}{83}{section.3.4}%
-\contentsline {chapter}{\chapternumberline {4}Experiments and Results}{87}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Introduction}{87}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Presentation of Data}{89}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}The Data as Used}{89}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Leakage and Label-Reliability Checks}{89}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Testing on a Block of the Same Capture}{90}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}References on Real Data}{91}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Settings Selected on Validation}{92}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Consolidated Scorecard}{92}{subsection.4.2.6}%
-\contentsline {section}{\numberline {4.3}Analysis of Results}{96}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}RQ1: Utility of the Synthetic Data for the IDS}{96}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}RQ2: FedDP-Marginal Against the Federated CVAE}{101}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}RQ3: Overhead, Granularity and Honest Gateways}{105}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}RQ4: Configuration per Deployment Requirement}{111}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.3.5}When Synthetic Data Are Worth Using}{112}{subsection.4.3.5}%
-\contentsline {section}{\numberline {4.4}Interpretation of Results}{114}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Comparison with Literature}{116}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Published Results on the Same Dataset}{116}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}How Much the Protocol Alone Moves a Score}{116}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Against Federated and Private Data Generation}{118}{subsection.4.5.3}%
-\contentsline {chapter}{\chapternumberline {5}Discussion}{119}{chapter.5}%
-\contentsline {section}{\numberline {5.1}The Research Problem and Objectives}{119}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Key Findings}{120}{section.5.2}%
-\contentsline {section}{\numberline {5.3}What Is Verified, What Is Assumed, and What Is Proposed}{120}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Interpretation in a Broader Context}{120}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Implications for Practice}{123}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Why the CVAE Was Studied and Why It Remains the Baseline}{124}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Limitations}{125}{section.5.7}%
-\contentsline {chapter}{\chapternumberline {6}Conclusion and Future Work}{128}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Conclusion}{128}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Future Work}{130}{section.6.2}%
-\contentsline {appendix}{\chapternumberline {A}Complete Scorecard}{132}{appendix.A}%
-\contentsline {appendix}{\chapternumberline {B}Effective Privacy Budget by Honest Gateways}{136}{appendix.B}%
-\contentsline {appendix}{\chapternumberline {C}Reproducing the Results}{138}{appendix.C}%
-\contentsline {chapter}{References}{140}{chapter*.67}%
+\contentsline {subsection}{\numberline {3.3.4}Federated CVAE, DP-SGD and SecAgg$^+$ (Baseline)}{69}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Hyper-parameter Selection and Search Spaces}{72}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Selection of the Generator Settings Inside the Federated Protocol}{76}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.7}Evaluation Protocols and Metrics}{82}{subsection.3.3.7}%
+\contentsline {subsection}{\numberline {3.3.8}Statistical Decision Rule}{86}{subsection.3.3.8}%
+\contentsline {subsection}{\numberline {3.3.9}Experimental Environment and Reproducibility}{86}{subsection.3.3.9}%
+\contentsline {section}{\numberline {3.4}Limitations of the Methodology}{89}{section.3.4}%
+\contentsline {chapter}{\chapternumberline {4}Experiments and Results}{93}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{93}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Presentation of Data}{95}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}The Data as Used}{95}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Leakage and Label-Reliability Checks}{95}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Testing on a Block of the Same Capture}{96}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}References on Real Data}{97}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Settings Selected on Validation}{98}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Consolidated Scorecard}{98}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}Analysis of Results}{102}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}RQ1: Utility of the Synthetic Data for the IDS}{102}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}RQ2: FedDP-Marginal Against the Federated CVAE}{107}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}RQ3: Overhead, Granularity and Honest Gateways}{111}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}RQ4: Configuration per Deployment Requirement}{117}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}When Synthetic Data Are Worth Using}{118}{subsection.4.3.5}%
+\contentsline {subsection}{\numberline {4.3.6}Selection of the Generator Settings at $\varepsilon = 1$}{120}{subsection.4.3.6}%
+\contentsline {section}{\numberline {4.4}Interpretation of Results}{127}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Comparison with Literature}{129}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Published Results on the Same Dataset}{129}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}How Much the Protocol Alone Moves a Score}{129}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Against Federated and Private Data Generation}{131}{subsection.4.5.3}%
+\contentsline {chapter}{\chapternumberline {5}Discussion}{132}{chapter.5}%
+\contentsline {section}{\numberline {5.1}The Research Problem and Objectives}{132}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Key Findings}{133}{section.5.2}%
+\contentsline {section}{\numberline {5.3}What Is Verified, What Is Assumed, and What Is Proposed}{133}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Interpretation in a Broader Context}{133}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Implications for Practice}{136}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Why the CVAE Was Studied and Why It Remains the Baseline}{138}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Limitations}{139}{section.5.7}%
+\contentsline {chapter}{\chapternumberline {6}Conclusion and Future Work}{142}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Conclusion}{142}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Future Work}{144}{section.6.2}%
+\contentsline {appendix}{\chapternumberline {A}Complete Scorecard}{146}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {B}Effective Privacy Budget by Honest Gateways}{150}{appendix.B}%
+\contentsline {appendix}{\chapternumberline {C}Reproducing the Results}{152}{appendix.C}%
+\contentsline {chapter}{References}{154}{chapter*.72}%

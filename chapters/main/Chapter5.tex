@@ -37,6 +37,8 @@ H2 & The CVAE was expected to lead on BCF and SYN; instead, the marginal generat
 
 Two further measurements qualify these answers. An MLP trained directly by DP-FedSGD with the noise split over the gateways shows no effect against the generator route at $\varepsilon = 1$ and is behind it at $\varepsilon = 5$ and $\varepsilon = 10$; without noise, the same recipe has the higher macro-F1 ($+0.008$) and the lower rare-class recall ($-0.040$), so the comparison without DP depends on the metric (Table~\ref{tab:res_direct}). Where it could be measured, testing on a block of the training capture scored like testing on an unseen capture (Section~\ref{subsec:res_split_check}).
 
+The FedDP-Marginal settings behind these answers were also examined (Section~\ref{subsec:res_mg_selection}). At $\varepsilon = 1$, a selection run with 18 seeds and a stated source for every number chose the 64 fine and 16 coarse bins of MGs-eps1 in one of its arms, and none of its other choices, with 16 to 128 fine bins, differs from them on test. These bins therefore have a basis and are one of a group of equivalent settings. The same selection run without pooled data, with an encoding fixed from the protocol specifications and a choice made through noisy sums from the gateways, does not differ on test from MGs-eps1 or from its pooled counterpart. A search run on the gateways' own data has a privacy cost beyond the nominal $\varepsilon$ of one fit (Table~\ref{tab:mg_sel_privacy}).
+
 \section{What Is Verified, What Is Assumed, and What Is Proposed}\label{sec:disc_status}
 The statements of this thesis are of three kinds, and they should not be read with the same confidence. Table~\ref{tab:disc_status} sorts them.
 
@@ -49,19 +51,20 @@ The statements of this thesis are of three kinds, and they should not be read wi
 \toprule
 \textbf{Statement} & \textbf{Basis} \\
 \midrule
-\multicolumn{2}{l}{\textbf{Verified:} measured on this dataset, three seeds, locked test split} \\
+\multicolumn{2}{l}{\textbf{Verified:} measured on this dataset, on the locked test split, with three seeds unless stated} \\
 Utility of synthetic data alone, added to pooled real data, and at a single gateway & Section~\ref{subsec:res_rq1} \\
 FedDP-Marginal ahead of the federated CVAE at the same budget, with less traffic & Sections~\ref{subsec:res_rq2} and~\ref{subsec:res_rq3} \\
 Cost of SecAgg$^+$ in bytes and in compute time on one machine & Section~\ref{subsec:res_rq3} \\
 Effective $\varepsilon$ for each number of honest gateways and each threshold, computed by the accountants & Section~\ref{subsec:res_rq3} \\
 Membership attack on the tables, with its positive control & Section~\ref{subsec:res_rq3} \\
 Effect of the split and of the identifier columns; block against capture split for NORMAL and BCF & Section~\ref{subsec:res_split_check}, Table~\ref{tab:res_protocol} \\
+At $\varepsilon = 1$ (18 seeds), settings chosen without pooled statistics or pooled validation do not differ on test from MGs-eps1, and the cost of such a selection & Section~\ref{subsec:res_mg_selection} \\
 \midrule
 \multicolumn{2}{l}{\textbf{Assumed:} not tested; the results hold only if true} \\
 The server is honest-but-curious, gateways follow the protocol, at least $t$ of them add their noise, and fewer than $T_{\text{recon}}$ collude & Section~\ref{subsec:threat_model} \\
 Links are authenticated and encrypted, and there are no side channels & Section~\ref{subsec:threat_model} \\
 The noise is secret and independent; the research simulation draws it from public seeds and keeps diagnostic files, so it is not an operational private release & Section~\ref{sec:methodology_limitations} \\
-Labels, class counts, client sizes and preprocessing statistics are public; hyper-parameter selection is not charged to $\varepsilon$ & Section~\ref{subsec:threat_model} \\
+Labels, class counts, client sizes and preprocessing statistics are public, and hyper-parameter selection is not charged to $\varepsilon$; at $\varepsilon = 1$, FedDP-Marginal was also run without the preprocessing statistics and with its selection charged & Sections~\ref{subsec:threat_model} and~\ref{subsec:res_mg_selection} \\
 Packets can be modelled as independent records, and one dataset stands for DoS traffic on MQTT & Section~\ref{sec:methodology_limitations} \\
 The four single-capture classes are affected by the block split no more than NORMAL and BCF & Section~\ref{subsec:res_split_check} \\
 \midrule
@@ -100,6 +103,7 @@ A federation of gateways can train a detector without pooling raw traffic. On th
     \item The $\varepsilon$ should be reported with its unit and its trust assumption. A value of 5 per packet with all gateways honest is not the same guarantee as 14.2 with one honest gateway, or as 5 per TCP stream.
     \item If only the detector matters and traffic is not a constraint, the directly trained federated classifier is a competitor. Where a shareable dataset is needed, where communication is scarce, or where the budget is moderate, the generator route is preferable.
     \item Secure aggregation hides individual gateways from the aggregator at modest cost and does not protect what the final tables reveal. Both mechanisms are needed, for different reasons.
+    \item On this data at $\varepsilon = 1$, the settings of the marginal generator needed no pooled data: the value ranges were read from the protocol specifications and the settings chosen through noisy sums, at the same utility. A search run on the gateways' own data adds to the privacy cost, so a federation held to a total budget would start from settings found elsewhere, such as those of Table~\ref{tab:mg_sel_chosen}, if its traffic resembles this data.
 \end{itemize}
 
 \subsubsection*{For Evaluation Practice}
@@ -146,11 +150,13 @@ DELAYED, SYN, INVALID and WILL tested on a block of their training capture & Abs
 \midrule
 One test capture per sub-class & Absolute scores & Two other choices of test groups (A4) give a real-data RF of 0.457 and 0.462 against 0.448, and 8 of 10 verdicts stay the same in both (Table~\ref{tab:res_sensitivity}) \\
 \midrule
-Record-level $\varepsilon$; side information and tuning outside $\varepsilon$; seeded noise in the simulation & Privacy findings & Protecting a TCP stream costs 0.03 to 0.05 of macro-F1; a capture is not usable. FedDP-Marginal was tuned over 12 candidates per budget, and at $\varepsilon = 5$ and 10 the two best differ by far less than their seed spread. The $\varepsilon$ values assume secret noise and are not an operational release \\
+Record-level $\varepsilon$; side information and tuning outside $\varepsilon$; seeded noise in the simulation & Privacy findings & Protecting a TCP stream costs 0.03 to 0.05 of macro-F1; a capture is not usable. The $\varepsilon$ values assume secret noise and are not an operational release. A selection run on the gateways' own data would spend 2.68 to 7.37 on the training rows of one seed and 4.12 to 5.53 on the validation rows (Section~\ref{subsec:res_mg_selection}) \\
+\midrule
+Settings of FedDP-Marginal examined at $\varepsilon = 1$ only & Basis of the settings at $\varepsilon = 5$ and 10 & At $\varepsilon = 5$ and 10 the settings come from 12 candidates over three seeds, and the two best differ by far less than their seed spread (Table~\ref{tab:res_settings}). At $\varepsilon = 1$, three of the four searches stopped at their cap of three cycles \\
 \midrule
 Trust assumptions of distributed noise & Every $\varepsilon$ of the distributed variants & With one honest gateway out of five, a target of 5 becomes 14.2 (Section~\ref{subsec:res_rq3}) \\
 \midrule
-Three seeds; heuristic decision thresholds & Verdicts & Verdicts that change under the bootstrap over whole TCP streams are marked in Chapter~4 \\
+Three seeds; heuristic decision thresholds & Verdicts & Verdicts that change under the bootstrap over whole TCP streams are marked in Chapter~4; the selection at $\varepsilon = 1$ uses 18 seeds, with a power of 0.807 for a difference of one seed standard deviation and of 0.053 to 0.733 for the differences it measured \\
 \midrule
 One generator per family; FLAIM, AIM and deep tabular generators not run & RQ2 & Not measured \\
 \midrule
