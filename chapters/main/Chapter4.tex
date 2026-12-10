@@ -7,7 +7,7 @@ The run ledger holds 1,237 rows for 431 configurations, most of them run with th
 
 Four conventions apply to every table and figure below.
 \begin{itemize}
-    \item \textbf{Scores:} utility is measured on the locked real test split of 30,000 rows (5,000 per class) and is written as mean $\pm$ standard deviation over the seeds $\{0, 1, 2\}$, with $\mathrm{ddof} = 0$.
+    \item \textbf{Scores:} utility is measured on the locked real test split of 30,000 rows (5,000 per class) and is written as mean $\pm$ standard deviation over the seeds $\{0, 1, 2\}$, with $\mathrm{ddof} = 0$; Section~\ref{subsec:res_mg_selection} uses the seeds 0 to 17.
     \item \textbf{Classifier:} a row labelled with a generator reports the classifier, RF or MLP, that had the higher macro-F1 on the real validation split. Where both are shown, the classifier is named.
     \item \textbf{Privacy budget:} $\varepsilon$ is stated at record level (one packet) with $\delta = 10^{-5}$ unless a unit is named. For distributed noise it is the value when every gateway adds its share; the value for fewer honest gateways is given separately.
     \item \textbf{Verdicts:} ``better'', ``worse'' and ``no effect'' have the meaning of Equation~\eqref{eq:decision_rule}. A dagger ($\dagger$) marks a verdict that changes under the bootstrap over whole TCP streams.
@@ -17,7 +17,7 @@ Four conventions apply to every table and figure below.
 Three configurations are the main ones of the framework: MG-eps1 is MGs-eps1, MG-eps5 is MGr-eps5, and MG-eps10 is MGs-eps10. MGs, MGr, MGd and MGl are the variants of Table~\ref{tab:mg_variants}. On the CVAE side, B3 has no protection, M2 adds SecAgg$^+$, M1 adds DP-SGD, and M3 combines both. The suffix ``o'' (M1o, M3o) marks the settings searched at full federated scale in round O1. For each $\varepsilon$, the CVAE row used against FedDP-Marginal is the valid CVAE route whose chosen classifier has the highest validation macro-F1: M1-eps1 (0.193), M3o-eps5 (0.244) and M1o-eps10 (0.261). The same three routes also have the highest test macro-F1 among the valid CVAE routes, so the choice would not change if it were read on test; the comparison was nevertheless fixed on validation.
 
 \subsubsection*{Organisation}
-Section~\ref{sec:res_data} presents the data as they were used, the leakage checks, the settings selected on validation, and the consolidated scorecard. Section~\ref{sec:res_analysis} answers each research question, with the answer first and the evidence after it, and closes with the settings in which synthetic data are worth using (Section~\ref{subsec:res_when_synthetic}). Section~\ref{sec:res_interpretation} explains the patterns, and Section~\ref{sec:res_literature} compares them with published work. The practical consequences, and the line between what is measured and what is proposed, are discussed in Chapter~\ref{chap:discussion}.
+Section~\ref{sec:res_data} presents the data as they were used, the leakage checks, the settings selected on validation, and the consolidated scorecard. Section~\ref{sec:res_analysis} answers each research question, with the answer first and the evidence after it, sets out the situations in which synthetic data are worth using (Section~\ref{subsec:res_when_synthetic}), and ends with a selection of the FedDP-Marginal settings at $\varepsilon = 1$ that examines the basis of the settings used throughout (Section~\ref{subsec:res_mg_selection}). Section~\ref{sec:res_interpretation} explains the patterns, and Section~\ref{sec:res_literature} compares them with published work. The practical consequences, and the line between what is measured and what is proposed, are discussed in Chapter~\ref{chap:discussion}.
 
 \clearpage
 \section{Presentation of Data}\label{sec:res_data}
@@ -126,7 +126,7 @@ $\boldsymbol{\varepsilon}$ & \textbf{FedDP-Marginal setting} & \textbf{Coarse bi
 \end{tabularx}
 \end{table}
 
-At $\varepsilon = 5$ and $\varepsilon = 10$, the two best FedDP-Marginal candidates differ by only 0.000016 and 0.000008 on validation, while their standard deviations over seeds are between 0.004 and 0.009, several hundred times larger. The selected settings at these budgets should therefore be read as members of a tied group, not as clear winners.
+At $\varepsilon = 5$ and $\varepsilon = 10$, the two best FedDP-Marginal candidates differ by only 0.000016 and 0.000008 on validation, while their standard deviations over seeds are between 0.004 and 0.009, several hundred times larger. The selected settings at these budgets should therefore be read as members of a tied group, not as clear winners. Section~\ref{subsec:res_mg_selection} repeats the selection at $\varepsilon = 1$ with 18 seeds, a stated source for every number, and an encoding that uses no statistic of the pooled data.
 
 \subsection{Consolidated Scorecard}
 Table~\ref{tab:res_scorecard} gathers the main configurations. Appendix~\ref{app:scorecard} holds all rows of the scorecard. Figure~\ref{fig:res_f1_by_config} shows the matrix of the two classifiers under TAug and TSTR.
@@ -653,6 +653,159 @@ A dataset is needed that passes for real traffic & Not supported by any generato
 \end{table}
 
 In short, synthetic data are a substitute for pooling, not an addition to it. They are worth using when the raw traffic cannot leave the gateways and either a formal guarantee at a moderate budget is required, traffic must stay small, a shareable dataset is wanted, or one gateway lacks classes that others have. They are not needed when the real data can be pooled, and they are not the only option when only a detector is wanted without a formal guarantee. These statements hold for packet-level records of one dataset; a richer generator or another detector could move the boundaries between the rows.
+
+\FloatBarrier
+\subsection{Selection of the Generator Settings at \texorpdfstring{$\varepsilon = 1$}{epsilon = 1}}\label{subsec:res_mg_selection}
+The results of RQ1 to RQ4 rest on the FedDP-Marginal settings of Table~\ref{tab:res_settings}, chosen over three seeds on the pooled validation split. This subsection examines their basis at $\varepsilon = 1$ with the selection of Section~\ref{subsec:mg_selection}, in which every number has a stated source and which can also be run without pooled data.
+
+\begin{center}
+\fcolorbox{black!40}{black!3}{\parbox{0.95\textwidth}{\textbf{Summary.} At $\varepsilon = 1$, the selection chose between 16 and 128 fine bins and between 4 and 16 coarse bins, and its federated selection on the pooled encoding chose the 64 and 16 bins of MGs-eps1. On test, none of the four chosen configurations differs from MGs-eps1 under the decision rule, so these bins have a basis and are one of a group of equivalent settings. The phase-0 encoding, which uses no statistic of the pooled data, does not differ from the pooled encoding, and the federated selection, which reads only noisy confusion matrices from the gateways, does not differ from the central one. The rule of Release~1, without a search, is worse than the central selections and than MGs-eps1 by 0.10 to 0.14. These results hold at $\varepsilon = 1$ only.}}
+\end{center}
+
+Every configuration in this subsection runs with the 18 seeds 0 to 17, so its scores are means and standard deviations over 18 seeds, not over the three seeds of the rest of the chapter. MGs-eps1 is run here with the forest settings of the selection and with these 18 seeds, so its scores differ from those of Table~\ref{tab:res_scorecard}, which use the forest and the three seeds of the main study.
+
+\subsubsection*{Searches on Validation}
+Both searches of each encoding started from the rule of Release~1. In all 18 seeds the rule set $B_{\text{fine}} = 2{,}048$ and $B_{\text{coarse}} = 64$, gave Release~2 a share of 0.0014 to 0.0016 of the budget, and drew about 14,750 rows per class. The forest settings, tuned on the main configurations by the out-of-bag macro-F1 on the synthetic rows over 20 candidates, were 256 trees, 8 split variables per node and leaves of at least 2 rows. Tuned again on the configuration each arm chose, they stayed the same for the two central arms and for the federated arm of the pooled encoding, and changed for three arms: the federated arm of the phase-0 encoding (256 trees, 16 variables, leaves of 4) and the two rule arms (pooled: 128, 64 and 8, at the cap of three cycles; phase-0: 512, 32 and 2). That federated search was therefore run a second time with its new forest; its first run had chosen 32 fine and 4 coarse bins after 82 configurations.
+
+The central searches ran 133 configurations on the pooled encoding and 125 on the phase-0 encoding, and the federated searches 108 and 132. Only the federated search on the pooled encoding stopped because no coordinate changed. The other three reached the cap of three cycles, so their choices are the best found within that cap, not a converged optimum. The searches also moved between cycles: the fine bins chosen by the central search on the pooled encoding went from 96 in the first cycle to 16, and those of the federated search on the phase-0 encoding went from 24 to 384 and then to 128. Table~\ref{tab:mg_sel_chosen} gives the configuration each arm chose.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Configuration chosen by each selection at $\varepsilon = 1$ (18 seeds; validation scores of the versions run on test). Every configuration uses the order-1 tree; the searched arms also use the inverse-variance fusion. The share of Release~2 under the rule is the mean over the seeds (from 0.0014 to 0.0016), and the rows drawn under the rule are the mean over the seeds (pooled rule 14,740 to 14,757; phase-0 rule 14,739 to 14,762; MGs-eps1, rows of the rule 14,738 to 14,765)}
+\label{tab:mg_sel_chosen}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r l r r c c}
+\toprule
+\textbf{Encoding, selection} & $B_{\text{fine}}$ & $B_{\text{coarse}}$ & $\omega$ & $\alpha_{\text{smooth}}$ & \makecell{\textbf{Rows}\\\textbf{per class}} & \makecell{\textbf{Validation}\\\textbf{macro-F1 (SE)}} & \makecell{\textbf{Test}\\\textbf{macro-F1 (sd)}} \\
+\midrule
+pooled central & 16 & 4 & (0.333, 0.100, 0.567) & 3.16 & 2,766 & 0.3904 (0.0055) & 0.3824 (0.0159) \\
+pooled federated & 64 & 16 & (0.333, 0.267, 0.400) & 3.16 & 3,688 & 0.3887 (0.0052) & 0.3833 (0.0177) \\
+pooled rule & 2048 & 64 & (0.334, $\approx$0.0015, 0.665) & 1 & $\approx$14,750 & 0.2478 (0.0046) & 0.2388 (0.0147) \\
+phase-0 central & 32 & 12 & (0.334, 0.168, 0.498) & 1 & 390 & 0.3835 (0.0059) & 0.3749 (0.0210) \\
+phase-0 federated & 128 & 16 & (0.667, 0.100, 0.233) & 10 & 4,149 & 0.3783 (0.0066) & 0.3703 (0.0213) \\
+phase-0 rule & 2048 & 64 & (0.334, $\approx$0.0015, 0.665) & 1 & $\approx$14,750 & 0.2765 (0.0073) & 0.2719 (0.0265) \\
+MGs-eps1, its rows & 64 & 16 & (0.300, 0.100, 0.600) & 1 & 5,000 & 0.3724 (0.0056) & 0.3719 (0.0180) \\
+MGs-eps1, rows of the rule & 64 & 16 & (0.300, 0.100, 0.600) & 1 & $\approx$14,750 & 0.3732 (0.0049) & 0.3726 (0.0162) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The version of each configuration that ran on test is the one stored by the selection, with the shares of $\omega$ rounded to eight decimals. For three of the chosen configurations this rounding moves some noisy counts, so their test runs are new draws of the same configuration on the same seeds, and Table~\ref{tab:mg_sel_chosen} gives the validation score of that version. On the pooled validation rows, this version scores below the version that the search evaluated, by 0.0013 (pooled, federated), 0.0011 (phase-0, central) and 0.0004 (phase-0, federated) in paired differences over the seeds, less than the standard errors that steered the selection (deviation log, row C.12). All three differences are negative, as expected when the draw that a search picks among many was helped by its own noise.
+
+Figure~\ref{fig:res_mg_bins} shows the last sweep of the fine and the coarse bins of each search, with the other settings as at that step. Some curves are flat near their top and others are peaked. In the last sweep of the central search on the pooled encoding, 16 and 24 fine bins lie within one standard error of the best mean, and 64 fine bins score 0.3732 against 0.3904. In the federated search on the phase-0 encoding, every value from 128 to 1,024 fine bins lies within one standard error. The federated search on the pooled encoding has a single peak at 64 fine and 16 coarse bins (an estimate of 0.3904 from the noisy confusion matrices, against 0.3792 for 128 fine bins). A peak in one sweep can come from the noise of the draws that the sweep scored, so it is not by itself a feature of the data: on test, this choice (64 and 16 bins) and the central choice on the same encoding (16 and 4) do not differ.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{graphics/chapter4/mg_select_bins.pdf}
+\caption{Validation macro-F1 in the last sweep of the fine bins (left) and the coarse bins (right) of each search at $\varepsilon = 1$, with the other settings as at that step (18 seeds; bars: one standard error). Circles: central selection; squares: federated selection, whose values are the estimates from the noisy confusion matrices that it reads. Rings mark the value chosen in that sweep by the one-standard-error rule, dashed lines the best mean minus one standard error, and the dotted line, marked current, the bins of the main configuration MGs-eps1.}
+\label{fig:res_mg_bins}
+\end{figure}
+
+Two hypotheses were judged on validation. H3 fails: the maximin split, which equalises the signal-to-noise ratio of the three releases, gives Release~2 a share of at most 0.0023 and was never within one standard error of the best split in the central searches. H7 also fails: the rule of Release~1 scores 0.2478 on the pooled encoding and 0.2765 on the phase-0 encoding, against 0.3904 and 0.3846 for the central selections, 26 and 18 standard errors below them. The loss of the rule comes from its noise: each rule arm is 0.23 to 0.24 below its own noise-free release, against 0.024 to 0.061 for the searched arms (Table~\ref{tab:mg_sel_refs}). The bounds of Equation~\eqref{eq:bin_bounds} are therefore useful as the upper ends of the search, not as a choice.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Each configuration against its noise-free release and against the same forest on permuted labels at $\varepsilon = 1$: difference in macro-F1 with its 95\% interval (18 seeds)}
+\label{tab:mg_sel_refs}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} *{4}{>{\centering\arraybackslash}X}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Validation}} & \multicolumn{2}{c}{\textbf{Test}} \\
+\textbf{Configuration} & \textbf{minus no noise} & \textbf{minus permuted} & \textbf{minus no noise} & \textbf{minus permuted} \\
+\midrule
+pooled central & $-$0.0236 [$-$0.0259, $-$0.0211] & +0.2375 [+0.2301, +0.2447] & $-$0.0278 [$-$0.0293, $-$0.0263] & +0.2257 [+0.2210, +0.2305] \\
+pooled federated & $-$0.0385 [$-$0.0428, $-$0.0340] & +0.2263 [+0.2188, +0.2336] & $-$0.0472 [$-$0.0499, $-$0.0444] & +0.2223 [+0.2178, +0.2267] \\
+pooled rule & $-$0.2336 [$-$0.2404, $-$0.2268] & +0.0799 [+0.0749, +0.0846] & $-$0.2408 [$-$0.2451, $-$0.2364] & +0.0691 [+0.0659, +0.0722] \\
+phase-0 central & $-$0.0301 [$-$0.0329, $-$0.0273] & +0.2372 [+0.2300, +0.2443] & $-$0.0446 [$-$0.0463, $-$0.0431] & +0.2179 [+0.2135, +0.2223] \\
+phase-0 federated & $-$0.0611 [$-$0.0654, $-$0.0565] & +0.2228 [+0.2158, +0.2299] & $-$0.0527 [$-$0.0553, $-$0.0501] & +0.2111 [+0.2067, +0.2155] \\
+phase-0 rule & $-$0.2357 [$-$0.2424, $-$0.2288] & +0.1201 [+0.1144, +0.1254] & $-$0.2335 [$-$0.2376, $-$0.2294] & +0.1163 [+0.1131, +0.1198] \\
+MGs-eps1, its rows & n/a & n/a & $-$0.0732 [$-$0.0767, $-$0.0696] & +0.2178 [+0.2133, +0.2223] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every configuration is worse than its own noise-free release and better than the same forest on permuted labels, on validation and on test, so neither reference of the design is reached at $\varepsilon = 1$. On test, the searched configurations lose 0.028 to 0.053 to the noise, the rule arms 0.23 to 0.24, and MGs-eps1 0.073.
+
+\subsubsection*{Results on Test}
+Table~\ref{tab:mg_sel_test} gives the comparisons on test. Every arm is scored on the whole test split without noise, the federated arms included: their selection used noisy sums on validation only, and the scoring on test is a measurement of the study, not a step of the federation (Section~\ref{subsec:mg_selection}). Under the decision rule, no chosen configuration differs from MGs-eps1, with its own 5,000 rows per class or with the rows of the rule. The differences of the two pooled selections are $+0.0104$ and $+0.0114$, and their intervals over rows and over streams exclude zero, but both are smaller than the seed standard deviation of 0.0180 that the rule requires: a gain of about 0.01 from the selection is possible but not established. The phase-0 encoding is behind the pooled one by 0.0074 (central) and 0.0130 (federated), again inside the seed spread, and the federated selections do not differ from the central ones ($+0.0010$ and $-0.0046$). The rule arms are worse than the central selections and than MGs-eps1 by 0.1001 to 0.1435, and between the two rule arms the phase-0 one is better ($+0.0331$). The candidates with the best mean do not differ from the chosen ones; the largest gap, $+0.0203$ for the federated selection on the phase-0 encoding, is just below its seed standard deviation of 0.0213. No verdict changes under the bootstrap over whole streams. With 18 seeds the paired test has a power of 0.807 for a difference of one seed standard deviation, but of only 0.053 to 0.733 for the differences measured here, so smaller real differences are not excluded.
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.1cm} r c r l}
+\caption{Comparisons on the test split at $\varepsilon = 1$ (decision rule of Section~\ref{subsec:decision_rule}, 18 seeds). A dagger would mark a verdict that changes under the bootstrap over whole TCP streams; none does. $^{\ast}$The resamples reached their cap of 256,000}
+\label{tab:mg_sel_test} \\
+\toprule
+\textbf{$A$ against $B$} & $\Delta$ & \textbf{95\% CI} & \textbf{Seed sd} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\emph{Table~\ref{tab:mg_sel_test}, continued}} \\
+\toprule
+\textbf{$A$ against $B$} & $\Delta$ & \textbf{95\% CI} & \textbf{Seed sd} & \textbf{Verdict} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{5}{l}{\emph{Each selection against MGs-eps1}} \\
+MGs-eps1, rows of the rule vs MGs-eps1, its rows & +0.0006 & [$-$0.0001, +0.0013] & 0.0180 & no effect \\
+pooled central vs MGs-eps1, its rows & +0.0104 & [+0.0070, +0.0137] & 0.0180 & no effect \\
+phase-0 central vs MGs-eps1, its rows & +0.0030 & [$-$0.0004, +0.0063] & 0.0210 & no effect \\
+pooled federated vs MGs-eps1, its rows$^{\ast}$ & +0.0114 & [+0.0097, +0.0130] & 0.0180 & no effect \\
+phase-0 federated vs MGs-eps1, its rows & $-$0.0016 & [$-$0.0059, +0.0025] & 0.0213 & no effect \\
+pooled rule vs MGs-eps1, its rows & $-$0.1331 & [$-$0.1369, $-$0.1294] & 0.0180 & worse \\
+phase-0 rule vs MGs-eps1, its rows & $-$0.1001 & [$-$0.1035, $-$0.0968] & 0.0265 & worse \\
+pooled central vs MGs-eps1, rows of the rule & +0.0098 & [+0.0065, +0.0132] & 0.0162 & no effect \\
+phase-0 central vs MGs-eps1, rows of the rule & +0.0024 & [$-$0.0009, +0.0056] & 0.0210 & no effect \\
+pooled federated vs MGs-eps1, rows of the rule & +0.0108 & [+0.0092, +0.0124] & 0.0177 & no effect \\
+phase-0 federated vs MGs-eps1, rows of the rule & $-$0.0022 & [$-$0.0065, +0.0017] & 0.0213 & no effect \\
+pooled rule vs MGs-eps1, rows of the rule & $-$0.1337 & [$-$0.1375, $-$0.1300] & 0.0162 & worse \\
+phase-0 rule vs MGs-eps1, rows of the rule & $-$0.1007 & [$-$0.1040, $-$0.0974] & 0.0265 & worse \\
+\midrule
+\multicolumn{5}{l}{\emph{Phase-0 against pooled encoding}} \\
+phase-0 central vs pooled central & $-$0.0074 & [$-$0.0106, $-$0.0045] & 0.0210 & no effect \\
+phase-0 federated vs pooled federated & $-$0.0130 & [$-$0.0170, $-$0.0093] & 0.0213 & no effect \\
+phase-0 rule vs pooled rule & +0.0331 & [+0.0316, +0.0345] & 0.0265 & better \\
+\midrule
+\multicolumn{5}{l}{\emph{Federated selection and rule against the central selection}} \\
+pooled federated vs pooled central & +0.0010 & [$-$0.0020, +0.0038] & 0.0177 & no effect \\
+phase-0 federated vs phase-0 central & $-$0.0046 & [$-$0.0076, $-$0.0015] & 0.0213 & no effect \\
+pooled rule vs pooled central & $-$0.1435 & [$-$0.1476, $-$0.1396] & 0.0159 & worse \\
+phase-0 rule vs phase-0 central & $-$0.1030 & [$-$0.1060, $-$0.1001] & 0.0265 & worse \\
+\midrule
+\multicolumn{5}{l}{\emph{Best mean against the chosen configuration}} \\
+pooled central (best mean) vs pooled central & +0.0045 & [+0.0033, +0.0058] & 0.0159 & no effect \\
+phase-0 central (best mean) vs phase-0 central & +0.0033 & [+0.0021, +0.0045] & 0.0210 & no effect \\
+pooled federated (best mean) vs pooled federated & 0 & n/a & 0.0177 & same configuration \\
+phase-0 federated (best mean) vs phase-0 federated & +0.0203 & [+0.0181, +0.0226] & 0.0213 & no effect \\
+\end{longtable}
+}
+
+\subsubsection*{Cost of the Selection}
+The nominal $\varepsilon = 1$ of a configuration covers one fit. Table~\ref{tab:mg_sel_privacy} gives the cost of the searches. Composed over the distinct fits of a search, the search of one seed would spend between 2.68 and 7.37 on the training rows, and the federated selection spends 4.12 (pooled encoding) and 5.53 (phase-0 encoding) on the validation rows. A federation held to a total budget of 1 therefore cannot run these searches on its own data. The settings found here are a result of the study, which a deployment could reuse as fixed settings if its data resemble these.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Size and privacy cost of the searches at $\varepsilon = 1$ ($\delta = 10^{-5}$)}
+\label{tab:mg_sel_privacy}
+\begin{tabular}{l cc cc cc c}
+\toprule
+& \multicolumn{2}{c}{\textbf{Configurations}} & \multicolumn{2}{c}{\textbf{$\boldsymbol{\varepsilon}$, training rows,}} & \multicolumn{2}{c}{\textbf{$\boldsymbol{\varepsilon}$, training rows,}} & \textbf{$\boldsymbol{\varepsilon}$, validation} \\
+& & & \multicolumn{2}{c}{\textbf{central search}} & \multicolumn{2}{c}{\textbf{federated search}} & \textbf{rows} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+\textbf{Encoding} & \textbf{central} & \textbf{federated} & \textbf{18 seeds} & \textbf{one seed} & \textbf{18 seeds} & \textbf{one seed} & \textbf{federated} \\
+\midrule
+pooled & 133 & 108 & 48.7 & 7.37 & 42.0 & 6.63 & 4.12 \\
+phase-0 & 125 & 132 & 18.0 & 3.15 & 14.7 & 2.68 & 5.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{What the Selection Shows}
+Three points follow. First, the 64 fine and 16 coarse bins of MGs-eps1 have a basis at $\varepsilon = 1$: a search inside the federated protocol, with every number fixed in advance, chose them in one arm, and none of the other chosen configurations differs from them on test. They are one of a group of equivalent settings, which also holds the values from 16 to 128 fine bins chosen here. Second, the pooled statistics and the pooled validation split are not needed to reach this level: the phase-0 encoding takes its ranges and categories from the specifications, the federated selection reads only noisy sums, and neither differs on test from its pooled counterpart, although the federated selection has the privacy cost given above. Third, these results hold at $\varepsilon = 1$ only, three of the four searches stopped at their cap, and the resampling part of the standard errors on validation draws rows, not whole TCP streams, so it can understate the uncertainty when the packets of one stream are alike. Whether the chosen bins move with $\varepsilon$ was not tested.
+
+\FloatBarrier
 
 \section{Interpretation of Results}\label{sec:res_interpretation}
 
