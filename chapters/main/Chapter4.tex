@@ -835,7 +835,7 @@ These explanations are consistent with the measured results, but only the compar
 \section{Comparison with Literature}\label{sec:res_literature}
 
 \subsection{Published Results on the Same Dataset}
-Published scores on this dataset are far above the macro-F1 of this study, but they answer other questions, so a score can be read only together with its task, input and split. A study therefore enters Table~\ref{tab:res_lit} only if it trains or tests on this dataset and its full text could be read at the source. Three studies meet both conditions. The search is not systematic: 103 works cite the dataset paper (OpenAlex, snapshot of 2026-11-09), 36 of them mention MQTT and detection, and only the most likely ones were opened.
+Published scores on this dataset are far above the macro-F1 of this study, but they answer other questions, so a score can be read only together with its task, input and split. A study therefore enters Table~\ref{tab:res_lit} only if it trains or tests on this dataset and its full text could be read at the source. The works that cite the dataset paper were searched and screened with the protocol of Appendix~\ref{app:litsearch} (search~C): of the 113 citing works found in OpenAlex on 10 December 2026, 44 needed the full text to decide, 7 of these were read, and 3 of them use the dataset. With the dataset paper itself, four studies meet both conditions. Four more use the dataset, according to their abstract or to the comparison table of Zhang \textit{et al.}~\cite{zhang2026}, but their full texts could not be read, so no score of theirs is quoted; 33 citing works remain undecided for the same reason.
 
 \begin{table}[htbp]
 \centering
@@ -852,6 +852,8 @@ Alatram \textit{et al.}~\cite{alatram2023} & Attack against normal & Packets; th
 Zhang \textit{et al.}~\cite{zhang2026} & Binary, each attack against benign (DDoS variants of BF, Delay, Sub, WILL) & Packet payload: keywords from 30-packet windows, hashed to 8 integers & Contiguous part of the captures, balanced by selection & F1 (RF) 0.993 to 1.000 \\
 \midrule
 Parra and Bayas~\cite{parra2026} & Binary, normal against two flooding attacks & TCP flows in 1\,s windows; 4 statistics; no payload & Stratified 70/30 and 5-fold; no separation by capture stated & F1 0.846, AUC 0.876 (hold-out) \\
+\midrule
+Rudrakar \textit{et al.}~\cite{rudrakar2025} & The five attacks listed for the dataset; normal traffic not listed & Not described & Not described & F1 (KNN) 99.56\%; DT, RF, SVM 97.15\% to 98.39\%; averaging not stated \\
 \midrule
 This study & 6 classes, per packet (and the binary tasks below) & Packets; 59 encoded features without source IP, absolute time or stream index & By capture or by block of a capture; 30,000 balanced test packets & Macro-F1: real 0.448, SMOTE 0.505, MG-eps10 0.433; binary F1: 0.786, 0.821, 0.843 \\
 \bottomrule

@@ -37,3 +37,110 @@ Each command is run from the repository root as \texttt{python -m ppfeddata.cli 
     \item \textbf{Aggregation:} \texttt{scorecard}, \texttt{recommend}, \texttt{aggregate}, \texttt{compare-published}, \texttt{package} and \texttt{accept}.
     \item \textbf{Thesis material}, from the thesis folder: \texttt{python scripts/make\_mia\_bootstrap.py --repo <repository>} writes \texttt{analysis/mia\_bootstrap.json}, the intervals of the attack on the released tables (a re-run reproduces the point estimates exactly, and the interval endpoints move by at most 0.001 with the resampling seed); \texttt{scripts/make\_thesis\_tables.py} writes the appendix tables and \texttt{scripts/make\_thesis\_figures.py} writes five of the seven figures of Chapter~\ref{chap:results} from the result files; the other two, the macro-F1 by configuration and the partition heat map, are copies of the files of the same name in \texttt{results/figures/}, written by \texttt{aggregate} and by the B3 run.
 \end{enumerate}
+
+\chapter{Literature Search Protocol and Flow}\label{app:litsearch}
+
+The statements about prior work in Chapters~1, 2 and 4 rest on three searches that follow one protocol, written before any record was screened. The protocol, the raw records with the date of each run, every screening decision with its reason, the extraction tables and the counts of this appendix are kept in the folder \texttt{analysis/literature\_search} of the thesis. The searches were run on 10 December 2026 (UTC), and screening and full-text reading followed on 11 December 2026. One reviewer screened and extracted every record.
+
+\subsubsection*{Questions, Sources and Criteria}
+Table~\ref{tab:app_lit_protocol} gives the question, the sources, the search terms and the inclusion criteria of each search. Duplicates were removed by DOI and then by normalised title. A record without an abstract, or whose abstract left a criterion open, went to the full-text stage. A record whose full text could not be read was decided on its abstract only when the abstract settled every criterion; otherwise it stayed unresolved.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{1.3cm}L{3.6cm}L{5.4cm}L{4.6cm}}
+\caption{Questions, sources and inclusion criteria of the three searches}\label{tab:app_lit_protocol}\\
+\toprule
+\textbf{Search} & \textbf{Question} & \textbf{Sources and terms} & \textbf{Inclusion criteria} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Search} & \textbf{Question} & \textbf{Sources and terms} & \textbf{Inclusion criteria} \\
+\midrule
+\endhead
+A & Which empirical studies have the clients of a federated intrusion detection system train a generative model, and how do they protect it? & OpenAlex (title and abstract), arXiv, SpringerLink (title field), IEEE Xplore (all metadata), 2022--2026. All of: \texttt{federated}; \texttt{"intrusion detection"}; one of GAN, generative adversarial, VAE, variational autoencoder, diffusion, generative model, generative AI, synthetic, augmentation & Primary empirical study; federated learning over two or more clients; a generative model trained by the clients, federated or locally; used for intrusion or attack detection. Excluded: generators that only craft attacks, plain autoencoders used only as detectors, generation outside the clients \\
+\midrule
+B & Which studies build DP synthetic data from marginals or graphical models over data held by several parties? & OpenAlex (title and abstract), arXiv, 2019--2026. All of: differential privacy or differentially private; synthetic data, data synthesis, synthetic tabular, data release or synthetic dataset; federated, distributed, multi-party, vertically or horizontally partitioned; marginal(s), graphical model, PrivBayes, Private-PGM, MST, AIM, PrivSyn or Bayesian network & Primary study; DP synthetic data built from marginals, low-order statistics or a graphical model; data held by two or more parties and not pooled in the clear; an evaluation reported \\
+\midrule
+C & Which studies train or test a detector on DoS/\allowbreak DDoS-MQTT-IoT, and with which task, input and split? & OpenAlex: works citing the dataset paper~\cite{alatram2023} & The study trains or tests a detector on the dataset; its scores are quoted only if its full text was read at the source \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection*{Flow of Records}
+Table~\ref{tab:app_lit_flow} gives the count at every stage. Reasons for exclusion on title and abstract were, in search~A, not a primary study (193), no generator trained by the clients (254), not federated (181), not intrusion detection (28) and a generator that only crafts attacks (6); in search~B, not a primary study (22), not marginal or graphical-model synthesis (11) and data held by one party (8), plus one record of a study already listed; in search~C, not a primary detection study (42) and other data named in the abstract (27). In search~A, 462 of the 466 records found only by IEEE Xplore lack one of the three search concepts in their title and abstract, because IEEE Xplore also searches its index terms.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{6.4cm}L{2.9cm}L{2.5cm}L{2.9cm}}
+\caption{Flow of records through the three searches}\label{tab:app_lit_flow}\\
+\toprule
+\textbf{Stage} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Stage} & \textbf{A} & \textbf{B} & \textbf{C} \\
+\midrule
+\endhead
+Records identified & 942 (OpenAlex 361, arXiv 8, SpringerLink 13, IEEE Xplore 560) & 62 (OpenAlex 54, arXiv 8) & 115 (OpenAlex) \\
+After removing duplicates & 824 & 54 & 113 \\
+Added from other sources before screening & 0 & 1 & 0 \\
+Excluded on title and abstract & 662 & 42 & 69 \\
+Kept: criteria met on the abstract & 101 & 9 & 2 \\
+Kept: a criterion open or no abstract & 61 & 4 & 42 \\
+Full text sought & 26 (records naming DP or a cryptographic mechanism) & 13 & 44 \\
+Full text read & 10 & 7 & 7 \\
+Full text not read & 16 & 6 & 37 \\
+Excluded at full text & 3 & 2 & 4 \\
+Included from the search & 100 & 9 & 3 that use the dataset \\
+Included from other sources & 0 & 0 & 1 (the dataset paper) \\
+Included, of which read in full & 7 & 5 & 4 \\
+Unresolved & 59 & 2 & 33, and 4 that use the dataset but could not be read \\
+\bottomrule
+\end{longtable}
+}
+
+In search~A, the full text was sought only for the 26 kept records that name DP or a cryptographic mechanism in the title or abstract, because only these bear on the privacy statements of Chapter~2. Of the 100 included studies, 7 were read in full, 15 were decided on their abstract because the full text could not be read, and 78 were coded from their abstract. Salim \textit{et al.}~\cite{salim2025}, first added from earlier reading, was then found by IEEE Xplore and is counted as found by the search. In searches B and C every kept record was sought. Search~B added one study found through its software record~\cite{fu2026}. In search~C, the four studies excluded at full text name the dataset only in their related work or reference list.
+
+\subsubsection*{Protection in the Studies of Search A Read in Full}
+Table~\ref{tab:app_lit_privacy} lists, for the seven included studies of search~A read in full, where the generator is trained and how the client updates are protected. These rows support the statements of Section~\ref{subsec:review_gap} on secure aggregation.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{L{2.8cm}L{3.6cm}L{4.0cm}L{4.4cm}}
+\caption{Generator and protection in the included studies of search A read in full}\label{tab:app_lit_privacy}\\
+\toprule
+\textbf{Study} & \textbf{Generator, where trained} & \textbf{Differential privacy} & \textbf{Protection of the uplink} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Study} & \textbf{Generator, where trained} & \textbf{Differential privacy} & \textbf{Protection of the uplink} \\
+\midrule
+\endhead
+Yao \textit{et al.}~\cite{yao2024} & Improved GAN, federated & Gaussian noise on the uploaded model information & None; threshold secret sharing covers downlink synthetic data only \\
+\midrule
+He \textit{et al.}~\cite{he2023} & CGAN, federated & Local gradient noise, no numerical budget & None; blockchain consensus for integrity \\
+\midrule
+Salim \textit{et al.}~\cite{salim2025} & VAE, global aggregation & DP on the generator & None \\
+\midrule
+Jiao \textit{et al.}~\cite{jiao2025} & CGAN, trained locally & Noise on local CGAN gradients, no numerical budget & None; the term secure aggregation refers to the integrity of the global model \\
+\midrule
+Hamouda \textit{et al.}~\cite{hamouda2024} & WGAN-GP conditional GAN, federated & DP-SGD at $\varepsilon = 1.0$ on the downstream classifier & None \\
+\midrule
+Visuvanathan \textit{et al.}~\cite{visuvanathan2025} & VAE used as an encoder, hierarchical federated learning & Gaussian noise on encoded features, no budget & None for model updates; encrypted vehicle-to-everything messages, blockchain multisignature for integrity \\
+\midrule
+Farhadi~\cite{farhadi2026} & Autoencoder with a discriminator, trained locally and averaged & Gaussian noise on all updates, $\varepsilon = 1.92$, $\delta = 10^{-5}$; noise scale and accounting not stated & Encrypted updates mentioned, no scheme named \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection*{Changes to the Protocol After the Start}
+Each change is logged in the protocol file with its reason. The arXiv interface mis-groups long lists of alternatives, so a broader query was run there and the remaining terms and years were applied to titles and abstracts locally. IEEE Xplore refused scripted access, so search~A was run there in a web browser on 11 December 2026 and its 560 records were exported with their abstracts. Because IEEE Xplore also searches its index terms, the 180 new records that looked like reviews, had no abstract, showed all three concepts or used a near term (for example collaborative learning, autoencoder, attack or anomaly detection) were read, and the other 286 were coded by keyword rules with the first criterion that their title and abstract do not show; five of these codes were changed after their titles and abstracts were checked. The ACM Digital Library refused automated access and was not searched directly for search~B; its papers enter through OpenAlex. Semantic Scholar, planned for search~C, returned only rate-limit errors, so search~C uses OpenAlex alone. Records without an abstract whose title alone showed a review, a dataset description or another field were excluded at the title stage. Full texts read by the team before this search were not read again, and their extraction comes from that reading.
+
+\subsubsection*{Limits of the Searches}
+\begin{itemize}
+    \item One reviewer screened and extracted; there was no second screening, so no agreement between reviewers can be reported.
+    \item The ACM Digital Library was reached only through OpenAlex, and SpringerLink was searched on titles only. OpenAlex reduces search terms to their stems and IEEE Xplore also matches its index terms, which widens the matches; the extra records were removed at screening.
+    \item The full texts of 16 records of search~A, 6 of search~B and 37 of search~C could not be read: closed access, a CAPTCHA page, a login page, or a site that refuses automated access. Statements about the studies read do not cover them. For three of them~\cite{arikaran2026, ghadekar2025, gayathri2025}, the abstracts leave open whether the generator updates are protected cryptographically.
+    \item In search~A, 78 included studies are coded from their abstracts only, and 59 records remain unresolved.
+    \item The searches cover the records indexed by 10 December 2026, and by 11 December 2026 for IEEE Xplore.
+\end{itemize}
