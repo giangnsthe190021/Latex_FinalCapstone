@@ -1,0 +1,91 @@
+# Search A, title and abstract screening, records A181-A270 (codes as in A_screen_ta_1.txt)
+A181 inc  CNN with GAN in federated IoMT IDS
+A182 exc:R3 encoder-based detector, no generative model
+A183 exc:R1 review
+A184 exc:R1 overview article
+A185 exc:R1 review
+A186 exc:R1 bibliometric mapping
+A187 exc:R1 overview of trends
+A188 chk  cross-model IoT IDS analysis (no abstract)
+A189 exc:R3 federated PCA
+A190 exc:R3 contrastive augmentations, no generative model
+A191 exc:R1 systematic review
+A192 inc  improved GAN for collaborative IDS without exchanging data
+A193 inc  GAN augmentation in blockchain FL
+A194 exc:R3 evasion attacks and defences, no generative model trained by clients
+A195 exc:R3 no generative model
+A196 exc:R1 review
+A197 exc:R1 review
+A198 exc:R3 methodological framework, generative models only as future work
+A199 exc:R1 review
+A200 chk  multi-discriminator GAN detector: federation not stated
+A201 exc:R1 systematic review
+A202 exc:R3 no generative model
+A203 chk  quantum-inspired VAE in blockchain cloud security: federation not stated
+A204 chk  meta-learning cloud IDS (no abstract)
+A205 exc:R1 survey
+A206 exc:R3 no generative model
+A207 exc:R3 no generative model ("augmentation" of networks)
+A208 inc  client-side beta-VAE, VAE oversamples rare attacks
+A209 exc:R1 systematic review
+A210 chk  FL-based IDS for threat information sharing (no abstract)
+A211 inc  GAN with FL for IoMT attack detection
+A212 inc  GAN augmentation in blockchain FL
+A213 exc:R1 survey
+A214 chk  hierarchical federated generative learning in a smart home (no abstract): link to attack detection unknown
+A215 chk  VAE among many models: whether a VAE is trained by federated clients not stated
+A216 chk  adaptive synthetic data generation in split FL (no abstract): generator type unknown
+A217 exc:R5 GAN-generated poisoned data
+A218 chk  diffusion transformer drift model: federation not stated
+A219 exc:R3 no generative model
+A220 exc:R3 SMOTE
+A221 exc:R1 systematic review
+A222 exc:R1 dissertation
+A223 exc:R4 financial fraud detection
+A224 exc:R1 systematic review
+A225 chk  label poisoning defence (no abstract)
+A226 exc:R1 ethics analysis
+A227 chk  drone key exchange and IDS (no abstract)
+A228 exc:R3 no generative model
+A229 chk  deep federated IDS framework (no abstract)
+A230 exc:R3 GANs at the central server, not trained by the clients
+A231 exc:R1 dataset record
+A232 chk  federated ML for drones (no abstract)
+A233 chk  federated SVM (no abstract)
+A234 chk  data augmentation adding unknown attack types: method not stated
+A235 inc  federated conditional GAN for minority attacks
+A236 chk  summaries and synthetic data from IoT devices: task is protocol classification, link to attack detection to check
+A237 exc:R1 analysis of published papers
+A238 inc  Fed-GAT with WGAN augmentation (title; no abstract)
+A239 exc:R3 no generative model
+A240 chk  personalised federated IoMT attack detection (no abstract)
+A241 exc:R3 SMOTE
+A242 inc  federated TinyGAN for malware detection
+A243 inc  federated adversarial learning across V2X, IoT and grid
+A244 chk  trust-aware federated autoencoder (no abstract): variational or plain unknown
+A245 exc:R3 no generative model
+A246 exc:R3 no generative model
+A247 exc:R3 no generative model
+A248 exc:R3 SMOTE
+A249 exc:R5 GAN-based poisoning attacks
+A250 exc:R3 no generative model
+A251 chk  federated deep Q-learning (no abstract)
+A252 exc:R1 software package
+A253 exc:R3 rule-based synthetic injection, no generative model
+A254 exc:R3 no generative model
+A255 inc  LSTM with VAE classifier in federated framework
+A256 exc:R3 no generative model
+A257 exc:R3 no generative model
+A258 exc:R3 no generative model
+A259 chk  federated multi-objective threat detection (no abstract)
+A260 exc:R3 synthetic focal loss, no generative model
+A261 exc:R3 graph contrastive augmentation
+A262 exc:R3 no generative model
+A263 chk  deep generative models for attack detection: federation and evaluation not stated
+A264 exc:R1 review
+A265 exc:R1 book chapter
+A266 exc:R5 GAN attack simulation
+A267 exc:R1 literature-based analysis
+A268 chk  GAN in vehicle IDS: federation not stated
+A269 exc:R1 overview
+A270 exc:R1 review

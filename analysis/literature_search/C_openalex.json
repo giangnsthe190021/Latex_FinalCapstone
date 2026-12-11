@@ -1,0 +1,1878 @@
+{
+ "source": "OpenAlex",
+ "filter": "cites:W4377024351",
+ "run_at": "2026-12-10T21:29:57+00:00",
+ "count": 115,
+ "records": [
+  {
+   "openalex": "https://openalex.org/W4402035331",
+   "doi": "10.1016/j.iot.2024.101351",
+   "title": "CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT",
+   "year": 2024,
+   "type": "article",
+   "venue": "Internet of Things",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Sajjad Dadkhah",
+    "Euclides Carlos Pinto Neto",
+    "Raphael Ferreira",
+    "Reginald Chukwuka Molokwu",
+    "Somayeh Sadeghi",
+    "Ali Akbar Ghorbani"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) is increasingly integrated into daily life, particularly in healthcare, through the Internet of Medical Things (IoMT). IoMT devices support services like continuous health monitoring but raise significant cybersecurity concerns due to their vulnerability to various attacks. The complexity and data volume of IoMT network traffic requires advanced methods to enhance security and reliability. Machine Learning (ML) offers techniques to detect, prevent, and mitigate cyberattacks. However, existing benchmark datasets lack essential features for robust IoMT security solutions, such as a reduced number of real devices, a limited variety of attacks, and a lack of extensive profiling. We propose a realistic benchmark dataset for IoMT security solutions development and evaluation to address these gaps. We executed 18 attacks on an IoMT testbed with 40 devices (25 real and 15 simulated), using protocols like Wi-Fi, MQTT, and Bluetooth. Supporting technologies, including dedicated network traffic collectors and a Faraday Cage, ensured data quality. The attacks fall into five categories: DDoS , DoS , Recon, MQTT, and spoofing. We aim to establish a baseline that complements existing datasets, aiding researchers in creating secure healthcare systems using ML. Beyond simulating attacks, we capture the lifecycle of IoMT devices from network entry to exit through profiling, allowing classifiers to identify device anomalies. The resulting CICIoMT2024 dataset, published on the CIC dataset page, demonstrates that various methods can classify IoMT cyberattacks. This effort supports new IoMT security solutions and contributes to the broader field of cybersecurity in healthcare, ensuring more reliable IoMT device deployment."
+  },
+  {
+   "openalex": "https://openalex.org/W4387587680",
+   "doi": "10.1109/jiot.2023.3324053",
+   "title": "MalBoT-DRL: Malware Botnet Detection Using Deep Reinforcement Learning in IoT Networks",
+   "year": 2023,
+   "type": "article",
+   "venue": "IEEE Internet of Things Journal",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Mohammad Al-Fawa’reh",
+    "Jumana Abu-Khalaf",
+    "Patryk Szewczyk",
+    "James Jin Kang"
+   ],
+   "language": "en",
+   "abstract": "In the dynamic landscape of cyber threats, multi-stage malware botnets have surfaced as significant threats of concern. These sophisticated threats can exploit Internet of Things (IoT) devices to undertake an array of cyberattacks, ranging from basic infections to complex operations such as phishing, cryptojacking, and distributed denial of service (DDoS) attacks. Existing machine learning solutions are often constrained by their limited generalizability across various datasets and their inability to adapt to the mutable patterns of malware attacks in real world environments, a challenge known as model drift. This limitation highlights the pressing need for adaptive Intrusion Detection Systems (IDS), capable of adjusting to evolving threat patterns and new or unseen attacks. This paper introduces MalBoT-DRL, a robust malware botnet detector using deep reinforcement learning. Designed to detect botnets throughout their entire lifecycle, MalBoT-DRL has better generalizability and offers a resilient solution to model drift. This model integrates damped incremental statistics with an attention rewards mechanism, a combination that has not been extensively explored in literature. This integration enables MalBoT-DRL to dynamically adapt to the ever-changing malware patterns within IoT environments. The performance of MalBoT-DRL has been validated via trace-driven experiments using two representative datasets, MedBIoT and N-BaIoT, resulting in exceptional average detection rates of 99.80% and 99.40% in the early and late detection phases, respectively. To the best of our knowledge, this work introduces one of the first studies to investigate the efficacy of reinforcement learning in enhancing the generalizability of IDS."
+  },
+  {
+   "openalex": "https://openalex.org/W7167938297",
+   "doi": "10.3389/fdata.2026.1878260",
+   "title": "A dataset-centric review of IoT and IIoT intrusion detection: realism, evaluation biases, and future research directions",
+   "year": 2026,
+   "type": "review",
+   "venue": "Frontiers in Big Data",
+   "publisher": "Frontiers Media",
+   "authors": [
+    "D Harsha Vardhan Reddy",
+    "Kakelli Anil Kumar"
+   ],
+   "language": "en",
+   "abstract": "The rapid growth of IoT and IIoT expands the cyber-attack surface of interconnected and safety-critical systems, and, as such, IDSs have become a fundamental security mechanism. Although very impressive results have been reported for machine learning and deep learning-based IDS in benchmark datasets, these gains often do not generalize to real-world deployments owing to dataset design limitations, realism deficits, and evaluation biases, rather than inherent flaws in detection algorithms, which can lead to significant vulnerabilities in actual operational environments. This study presents a dataset-centric review of widely used intrusion detection datasets from the IIoT, IoT, and traditional network domains. A unified taxonomy differentiates datasets based on the domain context, traffic representation, protocol semantics, and attack modeling assumptions. Based on a common analytical framework, each dataset was reviewed regarding its realism, coverage of the threats, class imbalance, temporal continuity, and modern ML/DL-based evaluation of the IDS. The cross-dataset analysis conducted in this study shows that, in addition to the fact that model architecture and feature engineering play a major role, several studies indicate that the simplicity of the datasets, the class imbalance, and the repetitive attack patterns as well as the evaluation methods can affect accuracy of the IDS. This work further underlines the remaining gaps, such as zero-day and adaptive attacks, limited encrypted traffic, weak temporal evolution, poor support for federated learning, and sparse annotations for explainable IDSs. Finally, this study presents future directions for dataset design aligned with the requirements of next-generation IDSs by highlighting digital twin-based IIoT environments, edge-cloud collaborative data generation, sequential traffic modeling, and explainability-oriented annotations that can ensure robust, trustworthy, and deployment-ready IDS solutions."
+  },
+  {
+   "openalex": "https://openalex.org/W4391935965",
+   "doi": "10.1109/access.2024.3367357",
+   "title": "A Genetic Algorithm- and t-Test-Based System for DDoS Attack Detection in IoT Networks",
+   "year": 2024,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Makhduma F. Saiyed",
+    "Irfan Al‐Anbagi"
+   ],
+   "language": "en",
+   "abstract": "Internet and cloud-based technologies have facilitated the implementation of large-scale Internet of Things (IoT) networks. However, these networks are susceptible to emerging attacks. This paper proposes a novel lightweight system for detecting both high- and low-volume Distributed Denial of Service (DDoS) attacks in IoT networks, namely Genetic Algorithm (GA) and t-Test for DDoS Attack Detection (GADAD). The GADAD system employs edge-based technologies and has three phases. In the first phase, it creates and preprocesses an HL-IoT (High- and Low-volume attacks in IoT networks) dataset, which includes both high- and low-volume DDoS attacks. The second phase introduces a novel and lightweight method, called GAStats, for optimal feature selection using the GA and statistical parameters (Stats.). In the third phase, the system trains three tree-based Machine Learning (ML) models: Random Forest (RF), Extra-Tree (ET), and Adaptive Boosting (AdaBoost), along with other ML models, using both the self-generated HL-IoT dataset and the publicly available ToN-IoT dataset. The evaluation includes the assessment of key performance metrics such as accuracy, precision, recall, F1-score, Receiver Operating Characteristic Curve (ROC), computation time, and scalability analysis with overall system performance. The experimental results illustrate the efficacy of the feature selection method in optimizing the system's efficiency in detecting DDoS attacks in IoT networks, along with a reduction in computation time compared to existing state-of-the-art techniques."
+  },
+  {
+   "openalex": "https://openalex.org/W4392747470",
+   "doi": "10.1007/s10207-024-00828-w",
+   "title": "A survey on IoT application layer protocols, security challenges, and the role of explainable AI in IoT (XAIoT)",
+   "year": 2024,
+   "type": "article",
+   "venue": "International Journal of Information Security",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Vagner E. Quincozes",
+    "Silvio E. Quincozes",
+    "Juliano F. Kazienko",
+    "S D Gama",
+    "Omar Cheikhrouhou",
+    "Anis Koubâa"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) plays a fundamental role in contemporary society, necessitating an in-depth comprehension of its application layer protocols, intertwined technologies, security issues, and effective countermeasures. This survey delivers an exhaustive analysis of these protocols, emphasizing the escalating significance of Explainable Artificial Intelligence in IoT (XAIoT). To elucidate its practical implications, we conducted a case study examining a real-world scenario where XAIoT significantly bolstered IoT security. This case study demonstrated XAIoT's potential to enhance transparency and trustworthiness in IoT systems. Furthermore, the survey critically evaluates existing literature, pinpointing specific opportunities and gaps in the present state of IoT application layer security. For instance, our analysis revealed a pressing need for more robust security protocols and the integration of advanced machine learning techniques for anomaly detection in IoT applications. This survey, designed to provide a comprehensive perspective, seeks to stimulate additional innovation and research in the realm of secure and intelligent IoT applications. In doing so, it contributes to the ongoing dialogue on improving IoT security, offering valuable insights for researchers and practitioners alike."
+  },
+  {
+   "openalex": "https://openalex.org/W4405697399",
+   "doi": "10.3390/app142411966",
+   "title": "Enhancing IoT Network Security Using Feature Selection for Intrusion Detection Systems",
+   "year": 2024,
+   "type": "article",
+   "venue": "Applied Sciences",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "authors": [
+    "Muhannad Almohaimeed",
+    "Faisal Albalwy"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) connects people, devices, and processes in multiple ways, resulting in the rapid transformation of several industries. Apart from several positive impacts, the IoT presents various challenges that must be overcome. Considering that related devices are often resource-constrained and are deployed in insecure environments, the proliferation of IoT devices causes several security concerns. Given these vulnerabilities, this paper presents criteria for identifying those features most closely related to such vulnerabilities to help enhance anomaly-based intrusion detection systems (IDSs). This study uses the RT-IoT2022 dataset, sourced from the UCI Machine Learning Repository, which was specifically developed for real-time IoT intrusion detection tasks. Feature selection is performed by combining the concepts of information gain, gain ratio, correlation-based feature selection, Pearson’s correlation analysis, and symmetric uncertainty. This approach offers new insights into the tasks of detecting and mitigating IoT-based threats by analyzing the major correlations between several features of the network and specific types of attacks, such as the relationship between ‘fwd_init_window_size’ and SYN flood attacks. The proposed IDS framework is an accurate framework that can be integrated with real-time applications and provides a robust solution to IoT security threats. These selected features can be applied to machine learning and deep learning classifiers to further enhance detection capabilities in IoT environments."
+  },
+  {
+   "openalex": "https://openalex.org/W4391935968",
+   "doi": "10.1109/access.2024.3367113",
+   "title": "Protecting Smart-Home IoT Devices From MQTT Attacks: An Empirical Study of ML-Based IDS",
+   "year": 2024,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Rana Alasmari",
+    "Areej Abdullah Alhogail"
+   ],
+   "language": "en",
+   "abstract": "Smart homes are becoming more and more popular in the world, and they are mainly on Internet of Things (IoT) technologies to enable their functionality. However, since IoT devices have limited computing power and resources, implementing strong security measures is difficult, which makes the use of intrusion detection systems (IDS) an appropriate option. In this paper, we propose an optimized model with high performance for intrusion detection in Message Queue Telemetry Transport protocol (MQTT)-based IoT networks for smart homes. This is done by studying a total of 22 Machine Learning (ML) algorithms based on an extended two-stage evaluation approach that includes several aspects for optimizing and validating performance for finding the ideal model. Based on the empirical evaluation, the GLM classifier with the random over-sampling technique produces the best detection performance with 100% accuracy and an f-score of 100%, outperforming the previous studies. This paper also investigates the influence of automatic feature engineering technique on the performance of algorithms. With the automatic feature engineering technique, the performance increased by up to 38.9%, and the time consumed to classify attacks decreased by up to 67.7%. This shows that automatic feature engineering can improve performance and reduce detection time."
+  },
+  {
+   "openalex": "https://openalex.org/W4413100639",
+   "doi": "10.1016/j.dib.2025.111897",
+   "title": "MQTTEEB-D: A Real-World IoT Cybersecurity Dataset for AI-Powered Threat Detection in MQTT Networks",
+   "year": 2025,
+   "type": "data-paper",
+   "venue": "Data in Brief",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Abderrahmane Aqachtoul",
+    "Khaoula Karam",
+    "Abderrahmane Elamrani",
+    "Mehdi Najib",
+    "Najat Rafalia",
+    "Mohamed Bakhouya"
+   ],
+   "language": "en",
+   "abstract": "In this paper, we introduce the framework and its experimental design, which was used to elaborate the MQTTEEB-D dataset and to execute real-time MQTT-based attacks while collecting traffic data. The MQTTEEB-D dataset is a practical real-world data set for intrusion detection improvement in MQTT-based IoT networks. Unlike already existing datasets, which are constructed using simulated network traffic, MQTTEEB-D is obtained from a real-time IoT testbed, named MQTTEEB. Various cyberattacks, including Denial of Service (DoS), Slow DoS against Internet of Things Environments (SlowITe), Malformed Data Injection, Brute Force, and MQTT publish flooding, were carried out in real-time while allowing close monitoring of network traffic anomalies. Data was gathered using PyShark and organized into multiple CSV files. To ensure high data quality, we performed pre-processing steps, such as outlier removal, normalization, standardization, and class balance. Several processed forms of data (e.g., raw, cleaned, normalized, standardized), along with detailed metadata are also provided for being used, for instance, to develop and validate AI-driven intrusion detection models."
+  },
+  {
+   "openalex": "https://openalex.org/W4409106541",
+   "doi": "10.1016/j.adhoc.2025.103840",
+   "title": "IoT-CAD: A comprehensive Digital Forensics dataset for AI-based Cyberattack Attribution Detection methods in IoT environments",
+   "year": 2025,
+   "type": "article",
+   "venue": "Ad Hoc Networks",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Hania Mohamed",
+    "Nickolaos Koroniotis",
+    "Francesco Schiliro",
+    "Nour Moustafa"
+   ],
+   "language": "en",
+   "abstract": "Tracing and identifying attack characteristics, known as Cyberattack Attribution Detection (CAD), is in its early stages. It requires utilizing Deep Learning (DL) techniques to scan multiple devices to identify cyberattacks and detect their attributes effectively in IoT environments. Training and validation of these techniques require comprehensive datasets generated from heterogeneous data sources. However, there is a lack of high-quality and diverse IoT-based datasets involving cyberattack attributes. In this paper, a testbed and novel Internet of Things (IoT) forensics dataset suitable for CAD, called IoT-CAD, are introduced. The proposed dataset focuses on obtaining traces from Windows and Linux operating systems to encompass a plethora of sources, such as memory information, hard drives, processes, system calls, and network traffic. It incorporates traces from many IoT devices and realistic attack scenarios to ensure its relevance and applicability to real-world situations. After collecting, processing and analyzing the dataset, it is evaluated using Machine Learning (ML), Digital Forensics (DF), and Explainable AI (X-AI) techniques. The learning evaluation involves two approaches: Centralized learning for cyberattack detection; and Federated Learning (FL) for CAD. Also, network forensics is employed to investigate the network traffic to ensure that the dataset is realistic and accurately represents attack scenarios. Furthermore, X-AI techniques are used to assess the impact and contribution of each feature on the performances of the ML models, thus justifying the data features presented . This work can be considered a baseline for CAD methods in IoT environments. The dataset can be downloaded from https://shorturl.at/eTlLm ."
+  },
+  {
+   "openalex": "https://openalex.org/W4408791707",
+   "doi": "10.1109/access.2025.3554301",
+   "title": "Federated Learning With Sailfish-Optimized Ensemble Models for Anomaly Detection in IoT Edge Computing Environment",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Aravam Babu",
+    "Annasamy Bagubali"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) has transformed cyber-physical systems by enabling seamless connectivity and automation. However, IoT devices face resource constraints, making anomaly detection challenging. Traditional centralized approaches suffer from computational inefficiencies, increased latency, and privacy concerns, making them unsuitable for real-time anomaly detection in distributed IoT environments. To address these challenges, this paper proposes a privacy-preserving anomaly detection framework that integrates Federated Learning (FL) with an optimized Isolation Forest model. FL enables decentralized training on IoT devices, reducing the risk of data breaches. However, anomaly detection performance is often hindered by suboptimal parameter selection. To overcome this, the Sailfish Optimization Algorithm (SFO) is incorporated to fine-tune the Isolation Forest model’s parameters dynamically, balancing exploration and exploitation. This optimization enhances accuracy while maintaining data confidentiality. Additionally, the framework is evaluated against leading FL-based and traditional anomaly detection models, including Local Outlier Factor (LOF), Generative Adversaria (GAN), and Variational autoencoder (VAE), demonstrating superior performance in recall and F1-score. Extensive experiments on benchmark datasets confirm that the proposed method achieves higher anomaly detection efficiency with a lower error rate than existing methods. The results establish this framework as a scalable, privacy-preserving, and computationally efficient solution for anomaly detection in IoT edge environments, addressing critical limitations in security, latency, and data privacy in real-world applications."
+  },
+  {
+   "openalex": "https://openalex.org/W4408280903",
+   "doi": "10.1109/jiot.2025.3549784",
+   "title": "Next-Generation DDoS Attacks on IoT Deployments: Targeting the Advanced Features of MQTT v5.0 Protocol",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Internet of Things Journal",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Sujitha Lakshminarayana",
+    "P. Santhi Thilagam"
+   ],
+   "language": "en",
+   "abstract": "Message queuing telemetry transport (MQTT) has emerged as the widely adopted application layer protocol for IoT environments because of its lightweight header, minimal power, and bandwidth requirements. Despite its popularity, the earlier version of the protocol, MQTT v3.1.1, encounters performance issues in large-scale implementations and required an update to handle the growing requirements of modern IoT applications. In response to these concerns, MQTT v5.0 was released with several significant features designed to enhance the reliability, user experience, and performance of IoT systems. While the MQTT protocol features were intended to facilitate robust and efficient communications, adversaries could exploit these features to mount various types of attacks in IoT deployments. More specifically, the Denial-of-Service (DoS) attacks toward the MQTT protocol have recently gained a lot of attention from the research community. However, the existing works primarily focus only on exploring the possibilities of misusing the MQTT v3.1.1 protocol features to generate DoS attacks in IoT realms. In this work, we attempt to extensively investigate the advanced protocol features of MQTT v5.0 that can be exploited to launch DDoS attacks impacting the IoT paradigm. We present the first critical evaluation of Distributed DoS (DDoS) attacks on the MQTT v5.0 protocol by analyzing three significant features: 1) CONNECT properties; 2) user properties; and 3) flow control. Moreover, we systematically propose attack scenarios based on the adversary’s capabilities, thus illustrating the practicality of proposed attacks in real-world scenarios. Furthermore, we built a real-world testbed for IoT healthcare application to evaluate the severity of the identified attacks. The experimental results demonstrate the effectiveness of these attacks in impacting the availability of guaranteed IoT services to legitimate users, even in times of need. Additionally, we disclose the insightful findings of this work as takeaways and present research initiatives toward developing effective defense mechanisms for MQTT v5.0 protocol. We hope that such a discussion could pave the way for future research, contributing to MQTT v5.0 security and resiliency."
+  },
+  {
+   "openalex": "https://openalex.org/W7125674780",
+   "doi": "10.1186/s13635-026-00224-y",
+   "title": "A comparative security analysis of MQTT brokers against DoS attacks",
+   "year": 2026,
+   "type": "article",
+   "venue": "Journal on Information Security",
+   "publisher": "BioMed Central",
+   "authors": [
+    "Phuc-Hung Pham Le",
+    "Quy Ngoc Do",
+    "Toan Q. Dinh",
+    "Ho-Trong-Nguyen Pham",
+    "Luong Vuong Nguyen"
+   ],
+   "language": "en",
+   "abstract": "The growing use of Internet of Things (IoT) devices has increased the need for secure and reliable communication protocols, with MQTT being one of the most widely used. However, MQTT brokers are vulnerable to denial-of-service (DoS) attacks, which can disrupt data flow in IoT systems. This research compares three MQTT brokers, Mosquitto, HiveMQ, and EMQX, to evaluate their resilience against DoS attacks, specifically the MQTT publish flooding attack. Using a testing environment replicating real-world IoT scenarios, the brokers were subjected to simulated attacks, and their performance was measured based on five key metrics: latency, packet loss, throughput, CPU usage, and recovery time. The results show varying levels of resilience among the brokers. Mosquitto demonstrated quick recovery but suffered from high latency and moderate packet loss. HiveMQ maintained low latency but experienced high packet loss and failed to recover without manual intervention. EMQX balanced performance with the lowest packet loss and a reasonable recovery time, making it the most robust among the three. These findings provide insights into selecting suitable MQTT brokers for IoT deployments, emphasizing the importance of considering factors such as latency, message reliability, and recovery capability when dealing with potential DoS attacks."
+  },
+  {
+   "openalex": "https://openalex.org/W7152641059",
+   "doi": "10.1007/s11227-026-08485-7",
+   "title": "MQTTFlowLyzer: interpretable TabNet-based flow-level MQTT intrusion detection for IoT",
+   "year": 2026,
+   "type": "article",
+   "venue": "The Journal of Supercomputing",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Arefeh KouhiRonaghi",
+    "Arash Habibi Lashkari"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7160406764",
+   "doi": "10.1186/s42400-025-00495-x",
+   "title": "Adaptive DDoS attack detection via packet payload feature selection",
+   "year": 2026,
+   "type": "article",
+   "venue": "Cybersecurity",
+   "publisher": "Springer Nature",
+   "authors": [
+    "Fengjun Zhang",
+    "Yong Cui",
+    "Cui Gan",
+    "Lisheng Huang",
+    "Qinghua Li",
+    "Kai Shi"
+   ],
+   "language": "en",
+   "abstract": "Distributed Denial of Service attacks (DDoS) are a common and influential network malicious behavior. The timely and accurate detection of Distributed Denial-of-Service (DDoS) attacks constitutes a critically significant research imperative in cyber security. Most current research focuses on classification based on statistical characteristics of network traffic, but less considers the significance of packet payload feature for DDoS attack identification. This paper proposes an adaptive DDoS detection framework integrating machine learning with payload feature engineering. The methodology comprises three phases: 1) constructing a heterogeneous task classification system based on packet metadata analysis, 2) establishing a hierarchical keyword lexicon through payload decomposition and feature pattern mining, followed by feature vector transformation via numerical encoding, and 3) implementing supervised learning algorithms for discriminative model training and feature validity verification. This multilevel feature engineering approach demonstrates enhanced adaptability in DDoS attack pattern recognition compared to conventional detection paradigms. Test results on the public datasets CIC-DDoS-2019, ISCX-SlowDoS-2016 and DoS/DDoS-MQTT-IoT show that the average detection rate of the method in this paper reaches 98.9% for attack behaviors, and the false alarm rate is only 0.1%."
+  },
+  {
+   "openalex": "https://openalex.org/W4403420454",
+   "doi": "10.1109/mnet.2024.3481045",
+   "title": "Input and Output Matter: Malicious Traffic Detection With Explainability",
+   "year": 2024,
+   "type": "article",
+   "venue": "IEEE Network",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Wanshuang Lin",
+    "Chunhe Xia",
+    "Tianbo Wang",
+    "Yuan Zhao",
+    "Liang Xi",
+    "Song Zhang"
+   ],
+   "language": "en",
+   "abstract": "Deep learning-based models demonstrate a remarkable level of accuracy in network traffic identification. However, the black-box nature of neural networks often makes the identification results difficult to explain. Although some eXplainable Artificial Intelligence (XAI) methods have been applied to network traffic identification, most of them focus on model explainability and do not provide sufficient credibility. In emerging network systems that use proprietary protocols, low-credibility malicious traffic detection can result in severe consequences. Therefore, it is imperative to deeply understand network traffic features and trust the detection results. In this paper, we propose an explainable architecture for emerging network systems. This architecture enhances the explainability of malicious traffic detection from both input and output perspectives, aiming to understand network traffic data and improve the reliability of the results. The effectiveness of explaining inputs and outputs is verified through experimental analysis in case studies. Furthermore, we review the research on explainable models in the field of network traffic identification and summarize research opportunities."
+  },
+  {
+   "openalex": "https://openalex.org/W4410741201",
+   "doi": "10.1016/j.cose.2025.104526",
+   "title": "Identifying communication sequence anomalies to detect DoS attacks against MQTT",
+   "year": 2025,
+   "type": "article",
+   "venue": "Computers & Security",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Munmun Swain",
+    "Nikhil Tripathi",
+    "Kamalakanta Sethi"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7150079505",
+   "doi": "10.1016/j.iot.2026.101939",
+   "title": "MQTT Spectrum: A comprehensive and version-agnostic dataset for intrusion detection in MQTT-based IoMT deployments",
+   "year": 2026,
+   "type": "article",
+   "venue": "Internet of Things",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Sujitha Lakshminarayana",
+    "P. Santhi Thilagam"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4398781658",
+   "doi": "10.3390/s24113375",
+   "title": "Security Analysis for Smart Healthcare Systems",
+   "year": 2024,
+   "type": "article",
+   "venue": "Sensors",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "authors": [
+    "Mariam Ibrahim",
+    "Abdallah Al-Wadi",
+    "Ruba Elhafiz"
+   ],
+   "language": "en",
+   "abstract": "The healthcare industry went through reformation by integrating the Internet of Medical Things (IoMT) to enable data harnessing by transmission mediums from different devices, about patients to healthcare staff devices, for further analysis through cloud-based servers for proper diagnosis of patients, yielding efficient and accurate results. However, IoMT technology is accompanied by a set of drawbacks in terms of security risks and vulnerabilities, such as violating and exposing patients' sensitive and confidential data. Further, the network traffic data is prone to interception attacks caused by a wireless type of communication and alteration of data, which could cause unwanted outcomes. The advocated scheme provides insight into a robust Intrusion Detection System (IDS) for IoMT networks. It leverages a honeypot to divert attackers away from critical systems, reducing the attack surface. Additionally, the IDS employs an ensemble method combining Logistic Regression and K-Nearest Neighbor algorithms. This approach harnesses the strengths of both algorithms to improve attack detection accuracy and robustness. This work analyzes the impact, performance, accuracy, and precision outcomes of the used model on two IoMT-related datasets which contain multiple attack types such as Man-In-The-Middle (MITM), Data Injection, and Distributed Denial of Services (DDOS). The yielded results showed that the proposed ensemble method was effective in detecting intrusion attempts and classifying them as attacks or normal network traffic, with a high accuracy of 92.5% for the first dataset and 99.54% for the second dataset and a precision of 96.74% for the first dataset and 99.228% for the second dataset."
+  },
+  {
+   "openalex": "https://openalex.org/W4412467557",
+   "doi": "10.1007/s10472-025-09993-7",
+   "title": "A novel intrusion detection framework using ensemble learning in MQTT IoT applications",
+   "year": 2025,
+   "type": "article",
+   "venue": "Annals of Mathematics and Artificial Intelligence",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Mitesh S. Solanki",
+    "Shilpi Gupta"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4414229222",
+   "doi": "10.1109/ojcoms.2025.3610132",
+   "title": "Enhancing MQTT Intrusion Detection in IoT Using Machine Learning and Feature Engineering",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Open Journal of the Communications Society",
+   "publisher": "IEEE Communications Society",
+   "authors": [
+    "Iwan Handoyo Putro",
+    "Tohari Ahmad",
+    "Royyana Muslim Ijtihadie"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) has accelerated and broadened adoption, creating an extensive range of security issues, particularly in resource-constrained IoT protocols such as Message Queuing Telemetry Transport (MQTT). Being designed as a lightweight and security-limited protocol makes MQTT vulnerable to various types of attacks. Although studies on securing the Internet of Things (IoT) have grown substantially and obtained a degree of maturity in several areas, studies based on machine learning (ML) and feature engineering (FE) to identify and classify threats on MQTT-based networks remain limited. This work suggests the use of ML and FE approaches to improve the performance of MQTT-based intrusion detection systems (IDS). We assessed seven machine learning models: Stochastic Gradient Descent (SGD), Logistic Regression (LR), Random Forests (RF), Decision Tree (DT), Naïve Bayes (NB), k-Nearest Neighbors (k-NN), and XGBoost to detect and classify network traffic anomalies. Our proposed framework was built based on the Euclidean distance method to generate new features and outperform existing models. After applying the proposed framework, the k-NN model achieves an accuracy of 98.90% and maintains a well-balanced and high performance of precision (99.11%), recall (99.66%), and F-1 score (99.39%) metrics. As far as FPR improvement is concerned, the DT model indicates the best improvement, from 63.98% to 11.79%. The DT model also demonstrates a significant improvement in specificity percentage, increasing from 39.02% to 97.03%. The results of this study emphasize the necessity of embedding ML-based security mechanisms into MQTT networks to mitigate emerging cyber threats and enhance the overall security framework."
+  },
+  {
+   "openalex": "https://openalex.org/W4415071337",
+   "doi": "10.1016/j.iot.2025.101747",
+   "title": "Toward generating a large-scale IoT-Zwave intrusion detection dataset: Smart device profiling, intruders behavior, and traffic characterization",
+   "year": 2025,
+   "type": "article",
+   "venue": "Internet of Things",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "MohammadMoein Shafi",
+    "Arash Habibi Lashkari"
+   ],
+   "language": "en",
+   "abstract": "The rapid expansion of the Internet of Things (IoT) has introduced critical security challenges, making IoT ecosystems a prime target for cyber threats. Traditional security measures, relying on predefined signatures and static rules, struggle to detect sophisticated attacks that evolve dynamically. While machine learning and deep learning have improved IoT security, their effectiveness is fundamentally limited by the quality and diversity of available datasets. Existing IoT security datasets suffer from numerous shortcomings, including limited device diversity, inadequate threat coverage, the absence of real-world user and environment interaction, a lack of IoT-specific attacks, insufficient data volume, outdated threat scenarios, a lack of multimodal data, and a lack of support for multi-protocol analysis. To bridge this gap, we conducted a comprehensive analysis of the top 30 publicly available IoT smart home datasets, identifying 22 critical shortcomings that hinder their applicability in security research. To address these limitations, we introduce BCCC-IoT-IDS-Zwave-2025, the most extensive and diverse IoT smart home dataset to date, developed over five months using a large-scale testbed comprising more than 50 IoT devices and encompassing over 80 distinct attack scenarios. Unlike prior datasets that focus primarily on IP network-layer traffic, our dataset integrates multi-source data, including IP-based network traffic, IoT-Zwave communication signals, device activity, and MQTT-based traffic and logs, with attack scenarios specifically designed for each data source, enabling a holistic view of IoT threats. To further enhance IoT threat analysis, we developed IoT-ZwaveNetLyzer, the first dedicated traffic analyzer for Z-Wave networks, addressing the gap left by traditional PC-focused tools. Extensive experimental evaluations demonstrate the dataset’s effectiveness, with state-of-the-art classifiers achieving an average detection accuracy exceeding 95% and a false positive rate as low as 2.2% on average, establishing BCCC-IoT-IDS-Zwave-2025 as a cornerstone for future IoT security research and the development of advanced detection methodologies."
+  },
+  {
+   "openalex": "https://openalex.org/W4410589119",
+   "doi": "10.1038/s41598-025-02635-2",
+   "title": "Digital forensics and incident response management model for IoT based agriculture",
+   "year": 2025,
+   "type": "article",
+   "venue": "Scientific Reports",
+   "publisher": "Nature Portfolio",
+   "authors": [
+    "Santoshi Rudrakar",
+    "Parag H. Rughani",
+    "Lakshminarayana Sadineni"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) has been revolutionizing the agricultural industry by providing farmers with unprecedented opportunities to monitor and control their crops, livestock, and farm equipment in real-time, which is named as IoT based Agriculture (Ag-IoT). Ag-IoT relies on the use of communication technology, internet, and other wireless technologies which makes it prone to various cyber attack and cyber crimes. To address the growing security and forensic challenges in Ag-IoT, we propose a Digital Forensics and Incident Response Management Model (DFIRMM). The proposed model focuses on the identification, analysis, and mitigation of security incidents, along with support for the investigation of digital forensics tailored to the unique requirements of Ag-IoT. The proposed model is validated through a case study on MQTT enabled smart agriculture network with machine learning based analysis. We believe this proposed model will redefine how security incidents are handled in smart agriculture industries and impact their growth."
+  },
+  {
+   "openalex": "https://openalex.org/W7140304736",
+   "doi": "10.1007/s43926-026-00322-w",
+   "title": "A systematic literature review on IoT application layer protocol testing and future research directions",
+   "year": 2026,
+   "type": "review",
+   "venue": "Discover Internet of Things",
+   "publisher": "Springer Nature",
+   "authors": [
+    "Maryam Asgari Araghi",
+    "Ferhat Khendek"
+   ],
+   "language": "en",
+   "abstract": "With the proliferation and the critical role of Internet of Things (IoT) in various domains, rigorous testing techniques are required for improving their quality. Several review studies have examined IoT topology and analyzed different layers of the IoT architecture. These assessments include synthesis on the application layer protocols, but do not specifically study the application layer protocol standalone. As a result, this work focuses on unique application-layer protocol-specific testing approaches, using different tools and frameworks, and systematically analyzes the challenges in an in-depth manner. There is a need for a specific and deeper analysis of the application layer IoT protocol testing state of the art. This paper aims to bridge this gap by conducting a Systematic Literature Review (SLR) to provide a deeper and concise picture of the state of the art in testing IoT application layer protocols. We consider studies published between 2010 and 2025, resulting in 47 primary studies selected from 822 retrieved papers after systematic screening. These studies have been retrieved from eight major digital libraries. Following the Preferred Reporting Items for Systematic Review and Meta-Analysis (PRISMA) guidelines, we discuss and synthesize our findings on the different types of testing, explore the most promising approaches, frameworks and tools, trends, highlight the main challenges, and identify open research issues and directions in testing IoT application layer protocols."
+  },
+  {
+   "openalex": "https://openalex.org/W7162295892",
+   "doi": "10.3390/telecom7030058",
+   "title": "Unsupervised Deep Learning-Based Network Traffic Anomaly Detection for DDoS Mitigation in Smart Microgrid Communication Infrastructure",
+   "year": 2026,
+   "type": "article",
+   "venue": "Telecom",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "authors": [
+    "Behar Haxhismajli",
+    "Galia Ilieva Marinova",
+    "Edmond Hajrizi",
+    "Besnik Qehaja"
+   ],
+   "language": "en",
+   "abstract": "Smart microgrids depend on continuous communication between controllers, sensors, and actuators over industrial protocols like Modbus TCP, message queuing telemetry transport (MQTT), and distributed network protocol 3 (DNP3), which were designed without built-in security mechanisms. The gateway that aggregates this traffic represents a single point of failure and is vulnerable to distributed denial-of-service (DDoS) attacks. Most existing detection methods require labeled attack data for training, a condition rarely met in operational technology (OT) environments. This paper presents an unsupervised convolutional neural network–long short-term memory (CNN-LSTM) model trained exclusively on normal microgrid gateway traffic to predict the next traffic window; anomalies are flagged when the prediction error exceeds a threshold derived from the training distribution. A dual-branch architecture processes metric time-series through LSTM layers and flow aggregate features through CNN layers, fusing both representations for prediction. The model is evaluated against three protocol-specific DDoS attack scenarios—Modbus supervisory control and data acquisition (SCADA) flooding, MQTT publish storm, and DNP3 response flooding—none of which are seen during training. Compared against an isolation forest baseline and an autoencoder baseline under identical unsupervised conditions, the CNN-LSTM achieves higher precision and recall on all attack types. The framework is deployed within a web-based monitoring platform that supports real-time detection and anomaly logging."
+  },
+  {
+   "openalex": "https://openalex.org/W4405030644",
+   "doi": "10.1016/j.jer.2024.12.003",
+   "title": "Enhancing IoMT network security using ensemble learning-based intrusion detection systems",
+   "year": 2024,
+   "type": "article",
+   "venue": "Journal of Engineering Research",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Mariam Ibrahim",
+    "Abdallah Al-Wadi"
+   ],
+   "language": "en",
+   "abstract": "An Intrusion Detection System (IDS) is crucial for protecting Internet of Medical Things (IoMT) networks by detecting malicious traffic. This paper examines the use of ensemble learning to enhance IDS effectiveness in IoMT environments. We employ base models including Random Forest (RF), XGBoost (XGB), AdaBoost (ADA), Multi-Layer Perceptron (MLP), Logistic Regression (LR), and K-Nearest Neighbors (KNN). The performance of the integrated ensemble model is evaluated using metrics such as accuracy, precision, recall, and F1-score. Our results demonstrate that the weighted voting ensemble of LR, ADA, and XGB achieved high performance, completing tasks in 12.42 seconds with an accuracy of 0.9960. The confusion matrix results further confirm its efficacy in accurate classification."
+  },
+  {
+   "openalex": "https://openalex.org/W4404178982",
+   "doi": "10.1109/access.2024.3494052",
+   "title": "MU-IoT: A New IoT Intrusion Dataset for Network and Application Layer Attacks Analysis",
+   "year": 2024,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Urikhimbam Boby Clinton",
+    "Nazrul Hoque"
+   ],
+   "language": "en",
+   "abstract": "As the growth of IoT networks increases exponentially, the number of cyber attacks is also increasing on IoT networks day-by-day. This results in the vital requirement of cyber security mechanisms to secure IoT networks from cyberattacks. To build such a security mechanism, researchers and cybersecurity practitioners need relevant IoT datasets. However, until now, only a few publicly available IoT network intrusion datasets exist in the literature. Moreover, these datasets lack coverage of IoT network traffic containing IoT application layer protocols like AMQP, XMPP, STOMP, etc. and various IoT-based attacks. So, in this work, we generate a new realistic and comprehensive IoT network intrusion dataset called MU-IoT for IoT cybersecurity. The network traffic contained in the MU-IoT dataset is collected from the Manipur University (MU) IoT Smart Lab, which is our own IoT network testbed. The testbed includes more than 30 devices, which include both physical and emulated IoT devices, and general-purpose devices such as laptops, desktops, servers, etc., that are usually present in a Smart Lab. The dataset contains normal network traffic generated from various applications and attack network traffic comprised of 16 attack types, including IoT-based attacks, which are categorized into six categories. From the testbed, we collected 22.8 GB of raw network data and extracted 15.8 GB of preprocessed network data by using our own feature extraction approach. The preprocessed network data contains 121 flow-based features and 3 class labels of more than 34.8 million records. Additionally, this dataset covers extensive IoT-specific application protocols and a variety of normal network behaviours, which is a notable advantage over existing datasets. The MU-IoT dataset can be utilized to develop and validate machine learning-based Intrusion Detection and Mitigation Systems (IDMS). Moreover, the MU-IoT dataset helps to validate the centralized and federated learning-based IDMS. In addition, we also include the prior exploratory data analysis with the ranking of the features given by various feature selection algorithms as well as from our own feature ranking approach and the performance given by some common machine learning algorithms, as a future reference to the research community. The MU-IoT dataset is publicly available in the linkhttps://manipuruniv.ac.in/CSDmuIOTdataset/."
+  },
+  {
+   "openalex": "https://openalex.org/W4388281493",
+   "doi": "10.1016/j.iot.2023.100976",
+   "title": "Flow and unified information-based DDoS attack detection system for multi-topology IoT networks",
+   "year": 2023,
+   "type": "article",
+   "venue": "Internet of Things",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Makhduma F. Saiyed",
+    "Irfan Al‐Anbagi"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7118193744",
+   "doi": "10.32604/cmc.2025.075027",
+   "title": "An Overall Optimization Model Using Metaheuristic Algorithms for the CNN-Based IoT Attack Detection Problem",
+   "year": 2026,
+   "type": "article",
+   "venue": "Computers, materials & continua/Computers, materials & continua (Print)",
+   "publisher": "",
+   "authors": [
+    "Le Thi Hong Van",
+    "Le Duc Thuan",
+    "Phạm Văn Hưởng",
+    "Nguyễn Hiếu Minh"
+   ],
+   "language": "en",
+   "abstract": "Optimizing convolutional neural networks (CNNs) for IoT attack detection remains a critical yet challenging task due to the need to balance multiple performance metrics beyond mere accuracy. This study proposes a unified and flexible optimization framework that leverages metaheuristic algorithms to automatically optimize CNN configurations for IoT attack detection. Unlike conventional single-objective approaches, the proposed method formulates a global multi-objective fitness function that integrates accuracy, precision, recall, and model size (speed/model complexity penalty) with adjustable weights. This design enables both single-objective and weighted-sum multi-objective optimization, allowing adaptive selection of optimal CNN configurations for diverse deployment requirements. Two representative metaheuristic algorithms, Genetic Algorithm (GA) and Particle Swarm Optimization (PSO), are employed to optimize CNN hyperparameters and structure. At each generation/iteration, the best configuration is selected as the most balanced solution across optimization objectives, i.e., the one achieving the maximum value of the global objective function. Experimental validation on two benchmark datasets, Edge-IIoT and CIC-IoT2023, demonstrates that the proposed GA- and PSO-based models significantly enhance detection accuracy (94.8%–98.3%) and generalization compared with manually tuned CNN configurations, while maintaining compact architectures. The results confirm that the multi-objective framework effectively balances predictive performance and computational efficiency. This work establishes a generalizable and adaptive optimization strategy for deep learning-based IoT attack detection and provides a foundation for future hybrid metaheuristic extensions in broader IoT security applications."
+  },
+  {
+   "openalex": "https://openalex.org/W7127444050",
+   "doi": "10.4108/eetiot.10464",
+   "title": "A Q-Learning and Blockchain Framework for Secure Dynamic Bandwidth Allocation in Heterogeneous IoT",
+   "year": 2026,
+   "type": "article",
+   "venue": "EAI Endorsed Transactions on Internet of Things",
+   "publisher": "European Alliance for Innovation",
+   "authors": [
+    "Ahmed Saeed Obied",
+    "Ahmad Shahidan Abdullah",
+    "Hind Mowafaq Taha",
+    "Sanaa Abd Tarish"
+   ],
+   "language": "en",
+   "abstract": "The rapid expansion of the Internet of Things (IoT) has intensified the challenge of achieving dynamic bandwidth allocation while maintaining security across heterogeneous devices and communication protocols. Conventional static allocation schemes lack adaptability, while existing learning-based or blockchain-based approaches typically optimize performance or trust in isolation. To address this gap, this paper proposes a hybrid framework that integrates Q-learning–based adaptive bandwidth allocation with a lightweight, permissioned blockchain-based trust mechanism. The framework is evaluated through MATLAB-based simulations involving 100 heterogeneous IoT devices under dynamic traffic conditions and adversarial behavior. Performance is compared against multiple baselines, including static allocation, learning-only and blockchain-only schemes, classical scheduling algorithms (WFQ and DRR), and a deep reinforcement learning approach (DQN). The results reveal clear trade-offs among bandwidth utilization, fairness, energy consumption, and security. Static and classical schedulers provide predictable fairness but remain vulnerable to malicious activity. Learning-only and deep reinforcement learning approaches improve adaptability but lack intrinsic trust awareness, while blockchain-only enforcement enhances security at the expense of responsiveness. By coupling adaptive decision-making with trust validation, the proposed hybrid framework achieves a balanced operating point, offering stable bandwidth utilization, improved energy efficiency, and robust attack resilience under noisy and uncertain conditions. These findings highlight the importance of aligning learning mechanisms with trust-aware constraints for secure and scalable bandwidth management in heterogeneous IoT networks."
+  },
+  {
+   "openalex": "https://openalex.org/W7142318381",
+   "doi": "10.1016/j.comcom.2026.108500",
+   "title": "Enabling ML-driven threat detection: An analysis of IoT network traffic datasets",
+   "year": 2026,
+   "type": "article",
+   "venue": "Computer Communications",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Punit Saswadkar",
+    "Tejas Vasavada"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7154700264",
+   "doi": "10.1007/s42979-026-04949-y",
+   "title": "Impact of Abandon and Forensic State on the Stability of Internet of Things Against Malware Attacks",
+   "year": 2026,
+   "type": "article",
+   "venue": "SN Computer Science",
+   "publisher": "Springer Nature",
+   "authors": [
+    "Om Prakash",
+    "Avadhesh Kumar",
+    "Rudra Pratap Ojha"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7163919774",
+   "doi": "10.1016/j.pmcj.2026.102254",
+   "title": "Intelligent threat detection for MQTT protocol in resource constrained edge computing",
+   "year": 2026,
+   "type": "article",
+   "venue": "Pervasive and Mobile Computing",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Hamza Allaga",
+    "Abderrazak Farchane",
+    "Mohamed Biniz"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7167795245",
+   "doi": "10.1016/j.comnet.2026.112570",
+   "title": "cAPTure dataset: How fast can you detect APT threats?",
+   "year": 2026,
+   "type": "article",
+   "venue": "Computer Networks",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Tommaso Puccetti",
+    "Simona De Vivo",
+    "Davide Zhang",
+    "Pietro Liguori",
+    "Roberto Natella",
+    "Andrea Ceccarelli"
+   ],
+   "language": "en",
+   "abstract": "High-quality datasets are essential for machine learning-based intrusion detection systems, which are considered a promising defense for cyber-physical systems against Advanced Persistent Threats (APTs). However, existing datasets often are not built to capture the long, multi-stage nature of real APT campaigns, and they are labeled as general cyber-attacks rather than explicitly as APTs. To address this gap, we propose a methodology for creating a semi-synthetic, labeled dataset that reflects the complex attack paths typical of APTs targeting cyber-physical environments. Our approach integrates realistic network traffic gathered from a real testbed with multi-step APT attack scenarios modeled on the well-established MITRE ATT&CK framework and CVE exploits repository. The cAPTure dataset provides a rich basis for evaluating intrusion detection systems, enabling an evaluation methodology that relates false positive rate and time-to-detection, two metrics that are crucial for practical, real-world NIDS deployment."
+  },
+  {
+   "openalex": "https://openalex.org/W7204208878",
+   "doi": "10.1007/s12065-026-01256-6",
+   "title": "An efficient intrusion detection system for securing MQTT-based IoT environment using particle swarm optimization, LGBM and XGB",
+   "year": 2026,
+   "type": "article",
+   "venue": "Evolutionary Intelligence",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Asimkiran Dandapat",
+    "Bhaskar Mondal"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7213281201",
+   "doi": "10.3389/frai.2026.1934767",
+   "title": "Attention-enhanced deep learning model for MQTT intrusion detection in internet of medical things",
+   "year": 2026,
+   "type": "article",
+   "venue": "Frontiers in Artificial Intelligence",
+   "publisher": "Frontiers Media",
+   "authors": [
+    "Siddhartha Singhal",
+    "Kakelli Anil Kumar"
+   ],
+   "language": "en",
+   "abstract": "Introduction: The increasing utilization of the Message Queuing Telemetry Transport (MQTT) protocol in IoMT has created a high demand for efficient intrusion detection systems (IDSs). Methods: This study proposes a protocol-specific intrusion detection system (IDS) that employs a hybrid deep learning architecture consisting of a one-dimensional convolutional neural network along with a multi-head self-attention mechanism (CNN-MHSA). The architecture employs a convolutional feature-extraction module to derive local traffic features and a multi-head self-attention mechanism to capture long-range feature correlations. The proposed approach is evaluated on the CICIoMT2024 dataset, focusing mainly on the MQTT attack scenarios that are framed as a binary classification problem, in which five distinct MQTT attack variants (DoS-Connect Flood, DDoS-Connect Flood, DoS-Publish Flood, DDoS-Publish Flood, and Malformed Data) were consolidated into a single attack class against benign traffic. Results: The test results show an accuracy of 99.40%, an F1-score of 99.52%, and an AUC of 0.9998, respectively, for the proposed method. Discussion: The results indicate that the proposed CNN-MHSA framework offers a robust benchmark for secure healthcare communication and can successfully identify MQTT threats in IoMT networks."
+  },
+  {
+   "openalex": "https://openalex.org/W4402473500",
+   "doi": "10.1109/jiot.2024.3459015",
+   "title": "Spatial Data Transformation and Vision Learning for Elevating Intrusion Detection in IoT Networks",
+   "year": 2024,
+   "type": "article",
+   "venue": "IEEE Internet of Things Journal",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Van-Linh Nguyen",
+    "Hao-Ping Tsai",
+    "Hyundong Shin",
+    "Trung Q. Duong"
+   ],
+   "language": "en",
+   "abstract": "Network intrusion detection systems (NIDSs) are vital for identifying security attacks and predicting early invasion attempts, which is essential for protecting the Internet. Recently, deep learning (DL) has made significant achievements in enhancing intrusion detection accuracy. Nevertheless, the practical implementation of high-complexity DL models is limited by the constrained computational capabilities of the Internet of Things (IoT) devices, e.g., home routers and IoT gateways. This article introduces a novel NIDS approach explicitly tailored for IoT networks, leveraging a lightweight DL model. During the data preprocessing phase, we use a spatially enriched data conversion technique to decrease the dimensionality of high-dimensional raw traffic variables. This helps to offset the problem of increased model complexity. Furthermore, when spatial relationships often exist in the data, we can simplify the learning architecture by utilizing state-of-the-art vision transformer techniques in the computer vision field that can substantially reduce model complexity. The experimental results indicate that the proposed method achieves outstanding accuracy up to 99.57% with high-volume traffic input. Moreover, the proposed method reaches substantial reductions in learnable parameters by 55.35% and 82.07%, along with a remarkable decrease in floating point operations (FLOPs) by 93.56% and 99.28% compared to existing studies. The outstanding achievement highlights the proposed method’s ability to balance model complexity and accuracy performance, making it extremely appropriate for deployment on IoT gateways with limited resources."
+  },
+  {
+   "openalex": "https://openalex.org/W4415821156",
+   "doi": "10.1109/access.2025.3628066",
+   "title": "FL-MU: A Benchmark Dataset for Federated Intrusion Detection in IoT Networks",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Linthoingambi Takhellambam",
+    "Urikhimbam Boby Clinton",
+    "Nazrul Hoque",
+    "Khumukcham Robindro Singh",
+    "Monowar H. Bhuyan"
+   ],
+   "language": "en",
+   "abstract": "Due to the tremendous deployment of sensors, actuators, and remote devices, Internet of Things (IoT) networks have gained popularity across a wide range of application domains. As a result, the number of attackers and the dynamics of IoT network attacks are also increasing proportionately. Moreover, IoT networks generate a huge amount of sensitive data that must be carefully protected to prevent potential exploitation and exploration by adversaries. The advent of Federated Learning (FL) paved the way for enhancing data privacy and security of IoT data. Although several FL-based security systems have been developed for IoT networks, many lack effectiveness and efficiency. This limitation is due to the unavailability of up-to-date benchmark IoT network intrusion datasets that accurately reflect real-world IoT network traffic, encompassing a wide range of IoT protocols and recent, diverse attack types. This discrepancy significantly hinders the development, validation, and comparative evaluation of existing security solutions. To meet this critical need, we develop a practical IoT network intrusion dataset called FL-MU using client-specific IoT network testbeds. Each client testbed comprises more than 30 devices communicating over seven different IoT communication protocols. The FL-MU dataset includes eleven types of attacks, comprising over 19 million instances with 121 features. The effectiveness of the dataset is established on multiple state-of-the-art FL-based Intrusion Detection Systems (IDSs). The FL-based IDS models exhibit superior performance when trained on our FL-MU dataset as compared to other existing datasets. This highlights the quality and suitability of the developed FL-MU dataset for training robust and accurate FL-based security systems. The FL-MU dataset and the related implementation codes are made available at the Kaggle repository: https://doi.org/10.34740/kaggle/dsv/13106381, contributing to the research community for the advancement of IoT security."
+  },
+  {
+   "openalex": "https://openalex.org/W4416813462",
+   "doi": "10.1007/s10664-025-10766-3",
+   "title": "On detection latencies of network intrusion detectors – discussion and application",
+   "year": 2025,
+   "type": "article",
+   "venue": "Empirical Software Engineering",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Tommaso Puccetti",
+    "Andrea Ceccarelli"
+   ],
+   "language": "en",
+   "abstract": "The ever-evolving landscape of attacks and the growing complexity of ICT systems make crafting anomaly-based intrusion and error detectors difficult: they must accurately detect attacks and promptly perform detections. Although improving and comparing the detection capability is the focus of most research works, the timeliness of the detection is less considered and often insufficiently evaluated or discussed. In this paper, we argue the relevance of measuring the temporal latency of attacks, and we propose an evaluation approach for detectors to ensure a trade-off between correct and in-time detection. Briefly, the approach relates the false positive rate to the temporal latency of attacks, ultimately leading to guidelines for configuring a detector. We discuss and apply the strategy to compose datasets for intrusion detection that can support the computation of our metrics. We exercise our approach by evaluating different intrusion and error detectors in three industrial cases: i) an embedded railway on-board system that optimizes public mobility, ii) an edge device for the Industrial Internet of Things, and iii) an IoT network that monitors an industrial facility. Results show that considering latency in addition to traditional metrics like the false positive rate, precision, and recall gives an additional fundamental perspective on the actual performance of the detector and should be considered when assessing and configuring intrusion detectors."
+  },
+  {
+   "openalex": "https://openalex.org/W4401441883",
+   "doi": "10.1109/sose62659.2024.10620925",
+   "title": "Mapping Cyber Attacks on the Internet of Medical Things: A Taxonomic Review",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "International Conference on System of Systems Engineering",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Venkatesh Kondeti",
+    "Hayretdin Bahşi"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Medical Things (IoMT) constitutes the core technology of various contemporary healthcare applications, such as remote patient monitoring, telemedicine, and surgical robotics. Due to their complex system-of-system nature, IoMT systems are prone to numerous cyber attacks with implications ranging from physical harm to data theft. This study surveys the literature to identify the cyber attack categories and their taxonomy to induce a knowledge base for systematic threat modelling methods. Contrary to similar studies, we paid attention to review papers demonstrating solid attack techniques and tactics in healthcare systems. The knowledge base consisting of attacks, their categories, and taxonomy can be utilized by system developers to identify security requirements at the early stage of development."
+  },
+  {
+   "openalex": "https://openalex.org/W4413556793",
+   "doi": "10.1109/tits.2025.3588244",
+   "title": "Intrusion Detection for Future ITS: Integrated Knowledge Graph and Artificial Intelligence",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Transactions on Intelligent Transportation Systems",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Li Jin",
+    "Jiawei Zha",
+    "Guoan Zhang",
+    "Hao Zhu",
+    "Wei Duan",
+    "Qiang Sun"
+   ],
+   "language": "en",
+   "abstract": "The increasing connectivity and automation in the Internet of vehicles (IoV) have significantly heightened the risk of network attacks, making intrusion detection systems (IDS) a crucial component of security measures in intelligent transportation systems (ITS). To address this challenge, we propose an advanced intrusion detection method integrating knowledge graph (KG) and artificial intelligence (AI) techniques, termed IDS-IKGAI, to enhance the security of IoV infrastructures. In our proposed scheme, we first preprocess an intrusion detection dataset specific to IoV, i.e., feature selection and extraction, that can be represented as triples using the resource description framework (RDF). These RDF triples are used to construct a knowledge graph, capturing the semantic relationships among the features. Next, we map the knowledge graph to a vector space, to build a labeled dataset for machine learning. To train and predict potential intrusions, the random forest (RF) and light gradient boosting machine learning (LightGBM) algorithms are investigated. Experimental evaluations demonstrate the effectiveness of our proposed scheme, with around F1 scores of 99.99% for RF and 99.93% for LightGBM, outperforming conventional benchmark models."
+  },
+  {
+   "openalex": "https://openalex.org/W4391023508",
+   "doi": "10.3233/jifs-235529",
+   "title": "An optimal secure defense mechanism for DDoS attack in IoT network using feature optimization and intrusion detection system",
+   "year": 2024,
+   "type": "article",
+   "venue": "Journal of Intelligent & Fuzzy Systems",
+   "publisher": "IOS Press",
+   "authors": [
+    "J. S. Prasath",
+    "V. Irine Shyja",
+    "P. Chandrakanth",
+    "Boddepalli Kiran Kumar",
+    "Adam Raja Basha"
+   ],
+   "language": "en",
+   "abstract": "Now, the Cyber security is facing unprecedented difficulties as a result of the proliferation of smart devices in the Internet of Things (IoT) environment. The rapid growth in the number of Internet users over the past two decades has increased the need for cyber security. Users have provided new opportunities for attackers to do harm. Limited security budgets leave IoT devices vulnerable and easily hacked to launch distributed denial-of-service (DDoS) attacks, with disastrous results. Unfortunately, due to the unique nature of the Internet of Things environment, most security solutions and intrusion detection systems (IDS) cannot be directly adapted to the IoT with acceptable security performance and are vulnerable to various attacks that do not benefit. In this paper we propose an optimal secure defense mechanism for DDoS in IoT network using feature optimization and intrusion detection system (OSD-IDS). In OSD-IDS mechanism, first we introduce an enhanced ResNet architecture for feature extraction which extracts more deep features from given traffic traces. An improved quantum query optimization (IQQO) algorithm for is used feature selection to selects optimal best among multiple features which reduces the data dimensionality issues. The selected features have given to the detection and classification module to classify the traffic traces are affected by intrusion or not. For this, we design a fast and accurate intrusion detection mechanism, named as hybrid deep learning technique which combines convolutional neural network (CNN) and diagonal XG boosting (CNN-DigXG) for the fast and accurate intrusion detection in IoT network. Finally, we validate the performance of proposed technique by using different benchmark datasets are BoNeSi-SlowHTTPtest and CIC-DDoS2019. The simulation results of proposed IDS mechanism are compared with the existing state-of-art IDS mechanism and analyze the performance with respects to different statistical measures. The results show that the DDoS detection accuracy of proposed OSD-IDS mechanism is high as 99.476% and 99.078% for BoNeSi-SlowHTTPtest, CICDDoS2019, respectively."
+  },
+  {
+   "openalex": "https://openalex.org/W7117461860",
+   "doi": "10.1038/s41598-025-28516-2",
+   "title": "ISAAF: an IoT security and attack prevention framework using AI-driven predictive analytics",
+   "year": 2025,
+   "type": "article",
+   "venue": "Scientific Reports",
+   "publisher": "Nature Portfolio",
+   "authors": [
+    "Khaoula Karam",
+    "Abderrahmane Aqachtoul",
+    "Abderrahmane Elamrani",
+    "Mehdi Najib",
+    "Najat Rafalia",
+    "Idriss Moumen"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) is reshaping domains, such as healthcare, agriculture, and industry by enabling real-time connectivity among constrained devices. However, the lightweight Message Queuing Telemetry Transport (MQTT) protocol exposes these systems to severe cyber threats, including DoS, Bruteforce, Malformed, Flood, and Slowite attacks. While machine learning (ML) and deep learning (DL) models trained on simulated benchmarks, such as MQTTset, have shown promise, evaluation results indicate that these models achieved high accuracy in controlled environments but failed to generalize to real-world traffic. To address this limitation, MQTTEEB-D was introduced as a novel real-world intrusion dataset collected from an operational IoT testbed. Building on MQTTEEB-D, a layered and AI-driven security framework is introduced for real-time intrusion detection and automated mitigation. For instance, Decision Tree (DT) and Gated Recurrent Unit (GRU) accuracies, using MQTTset, dropped to 8% and 21% when tested on real data. However, after retraining both models on MQTTEEB-D, the results showed a noticeable improvement; DT reached 87% and GRU 86.5% accuracy. The framework was deployed and tested in real-sitting scenarios and experimental results demonstrated efficient attacks' detection and mitigation with near-real-time responsiveness. Overall, the findings confirm that the proposed framework and its related services provide a scalable, deployable, and cross-domain security solution for real-world IoT applications."
+  },
+  {
+   "openalex": "https://openalex.org/W4409505454",
+   "doi": "10.35882/ve158618",
+   "title": "Quality of Service (QoS) Analysis of MQTT Protocol for Smart Farming Monitoring System Optimization",
+   "year": 2025,
+   "type": "article",
+   "venue": "Jurnal Teknokes",
+   "publisher": "Poltekkes Kemenkes Surabaya",
+   "authors": [
+    "Adi Adi"
+   ],
+   "language": "en",
+   "abstract": "So far, plantation conditions that have only been monitored manually can now be monitored automatically, making it easier to monitor the condition of the plantation. This study proposes a system for monitoring the condition of the plantation by implementing the MQTT communication protocol based on smart farming. Message Queue Telemetry Transport (MQTT) is a machine-to-machine connectivity protocol designed as messaging and provides a publish/subscribe architecture. In this study, MQTT is implemented using a mosquitto broker which functions to regulate the sending of messages between Publishers and Subscribers. With the scheme of increasing the number of publishers (1 to 4 publishers) in each test, the MQTT protocol has the largest average throughput during the condition of 4 publishers which is 13093.5070 bps and the smallest in the condition of 1 publisher 4281.7529 bps, the average packet delivery ratio is the largest in the condition of 4 publishers which is 99.8328% and the smallest when 1 publisher is 99.5615%, the average packet loss is the largest when the condition of 1 publisher is 0.4385% and the smallest when 4 publishers is 0.1672%, And the average largest delay during the condition of 1 publisher is 161.5244 ms and the smallest when 4 publishers is 59.0415 ms."
+  },
+  {
+   "openalex": "https://openalex.org/W4386014027",
+   "doi": "10.58291/komets.v1i1.98",
+   "title": "Automatic fish feeders for fish farming in aquariumsbased on the Internet of Things (IOT)",
+   "year": 2023,
+   "type": "article",
+   "venue": "Jurnal Komputer dan Elektro Sains",
+   "publisher": "Sultan Publisher",
+   "authors": [
+    "Michael Angello Handoko Putra",
+    "H. Ali Imron",
+    "Tommy Adhitya",
+    "Budi Wibowo"
+   ],
+   "language": "en",
+   "abstract": "In fish farming, there is a lot of time in feeding irregularly or many farmers who have many fish aquariums but have difficulty in feeding because of the inefficiency of very little time and resulting in many fish causing stress and some fish that die. This research presents an innovation that changes the way to care for fish in an aquarium. Using Internet of Things (IoT) technology and Arduino Uno, this automatic fish feeding system was created with a focus on energy efficiency and fish welfare. With an internet connection, farmers can control and monitor the feeders through an app. The system also optimizes the use of electrical energy and monitors the environmental conditions of the aquarium in real time. This research offers a stunning innovation, combining technology and sustainability to better care for fish."
+  },
+  {
+   "openalex": "https://openalex.org/W4386119527",
+   "doi": "10.58291/komets.v1i2.109",
+   "title": "TOKCER BANTALAN : Tongkat Cerdas Alat Bantu Jalan Penyandang Tunanetra Menggunakan Arduino Mega 2560 dengan Sensor Ultrasonic HC SR-04 dan Water Level",
+   "year": 2023,
+   "type": "article",
+   "venue": "Jurnal Komputer dan Elektro Sains",
+   "publisher": "Sultan Publisher",
+   "authors": [
+    "Ririn Solekha",
+    "Maimun Zaki",
+    "Laila Aida Fatimah",
+    "Rahmat Hidayat"
+   ],
+   "language": "en",
+   "abstract": "Technology can be used in various fields that can support research, of course the results of this research can be useful and beneficial as a form of community service. Even today, technology plays a role in helping people with special needs (disabilities) experience difficulties. . One example is blind people who experience difficulties due to limited vision so that sticks are used as a solution to be used as walking aids for people with disabilities in facilitating their daily activities. Therefore, the authors designed a tool called \"TOKCER BANTALAN : A Smart Stick for the Blind Auxiliary Tool\" with the research method being carried out starting from the stage of conducting a literature study which is a process of reviewing the literature on references related to the research being carried out. . After that, preparation includes technical and non-technical aspects such as basic preparation related to hardware devices, software tools that support research. Then proceed with the process of testing the tools including the program and analysis of the results of the research conducted. The results of this study are walking aids for the blind using the Arduino Mega 2560 microcontroller equipped with an ultrasonic sensor HC-SR 04 that can detect distances < 50 cm, a water level sensor that can detect standing water with a distance of ≤ 40 mm, and is equipped with a panel solar power as input power to be able to run the tool. In addition, this tool will automatically issue sound notifications when it detects objects and puddles blocking the way for the blind. It is hoped that this research will make it easier for the blind to carry out daily activities"
+  },
+  {
+   "openalex": "https://openalex.org/W4403271405",
+   "doi": "10.1016/j.comnet.2024.110804",
+   "title": "Malware communication in smart factories: A network traffic data set",
+   "year": 2024,
+   "type": "article",
+   "venue": "Computer Networks",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Bernhard Brenner",
+    "Joachim Fabini",
+    "Magnus Offermanns",
+    "Sabrina Semper",
+    "Tanja Zseby"
+   ],
+   "language": "en",
+   "abstract": "Machine learning-based intrusion detection requires suitable and realistic data sets for training and testing. However, data sets that originate from real networks are rare. Network data is considered privacy sensitive and the purposeful introduction of malicious traffic is usually not possible. In this paper we introduce a labeled data set captured at a smart factory located in Vienna, Austria during normal operation and during penetration tests with different attack types. The data set consists of 173 GB of Packet Capture (PCAP) files, which represent 16 days (395 h) of factory operation. It includes Message Queuing Telemetry Transport (MQTT), OPC Unified Architecture (OPC UA), and Modbus/TCP traffic. The captured malicious traffic was originated by a professional penetration tester who performed two types of attacks: (a) aggressive attacks that are easier to detect and (b) stealthy attacks that are harder to detect. Our data set includes the raw PCAP files and extracted flow data. Labels for packets and flows indicate whether packets (or flows) originated from a specific attack or from benign communication. We describe the methodology for creating the data set, conduct an analysis of the data and provide detailed information about the recorded traffic itself. The data set is freely available to support reproducible research and the comparability of results in the area of intrusion detection in industrial networks."
+  },
+  {
+   "openalex": "https://openalex.org/W4414126826",
+   "doi": "10.1007/s10586-025-05589-2",
+   "title": "Smoke and mirrors: A variational optuna autoencoder with reinforcement learning for intrusion detection in IoT networks",
+   "year": 2025,
+   "type": "article",
+   "venue": "Cluster Computing",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Isaac Osei Asante",
+    "Libing Wu"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7131065780",
+   "doi": "10.1109/ici2st68465.2025.00014",
+   "title": "Enhanced Reconnaissance Attacks Detection for IoT Privacy Protection",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "International Conference on Information Systems and Software Technologies (ICI2ST)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "David Cevallos-Salas",
+    "José Estrada-Jiménez",
+    "Danny S. Guamán"
+   ],
+   "language": "en",
+   "abstract": "Internet of Things (IoT) networks operate in constrained environments, making them extremely vulnerable to high-impact attacks. However, these attacks are not executed immediately but depend on information gathered from a prior reconnaissance attack. From a privacy perspective, successful reconnaissance attacks involve the exfiltration of sensitive information, causing an impact even if a subsequent attack based on them fails. Therefore, it is crucial to implement efficient classifiers capable of detecting reconnaissance attacks as a first-line defense control. This paper presents a set of enhanced binary and standalone multiclass classifiers designed to detect reconnaissance attacks in IoT networks. Leveraging an effective feature selection strategy, binary classifiers distinguish between normal traffic and traffic from reconnaissance attacks for robust attack containment. Meanwhile, standalone multiclass classifiers differentiate between normal traffic and traffic from ping sweep, general scan, and vulnerability scan attacks to support effective incident response. All classifiers were trained on the new CIC-BCCC-NRC TabularIoTAttack-2024 dataset using five traditional Machine Learning (ML) algorithms and a proposed Deep Neural Network (DNN). Notably, our proposed DNN achieves an F1-score of 0.997 for binary classification and 0.977 for multiclass classification, performing statistically significantly higher than traditional ML classifiers in both cases, without relying on computationally expensive architectures."
+  },
+  {
+   "openalex": "https://openalex.org/W4386014060",
+   "doi": "10.58291/komets.v1i1.96",
+   "title": "Designing a Water Temperature control and Monitoring System for Vaname Shrimp cultivation based on the Internet of Things ( IoT )",
+   "year": 2023,
+   "type": "article",
+   "venue": "Jurnal Komputer dan Elektro Sains",
+   "publisher": "Sultan Publisher",
+   "authors": [
+    "Suka Hermawan",
+    "Santi Rahmawati",
+    "Qhansa Aditia",
+    "Budi Wibowo",
+    "Andrie Yuswanto"
+   ],
+   "language": "en",
+   "abstract": "Vannamei shrimp cultivation (Litopenaeus Vannamei) is one of the rapidly growing industries in fisheries. Optimal water quality, including the appropriate water temperature, is a crucial factor in maintaining the growth and health of vannamei shrimp. Therefore, this research aims to design and implement a monitoring and water temperature control system using a microcontroller in vannamei shrimp cultivation. The research method involves the development of a system prototype consisting of water temperature sensors, microcontrollers, and temperature control modules. The water temperature sensor is used to measure the water temperature in the vannamei shrimp cultivation pond, while the microcontrollers are responsible for acquiring temperature data from the sensor and controlling the temperature control modules based on predetermined parameters. The research results show that the monitoring and water temperature control system using microcontrollers can accurately measure the water temperature with high precision. The obtained temperature data can be displayed in real-time through the microcontroller's screen or accessed via computer-based applications. Moreover, the system is also capable of adjusting the temperature according to the setpoint, utilizing LEDs lights (red, green, yellow) US indicators for activating and deactivating the heating and cooling device. in field trials, this system was implemented in vannamei shrimp cultivation ponds of a specific size."
+  },
+  {
+   "openalex": "https://openalex.org/W4390691404",
+   "doi": "10.48185/jitc.v4i2.890",
+   "title": "A SURVEY ON PROMISING DATASETS AND RECENT MACHINE LEARNING APPROACHES FOR THE CLASSIFICATION OF ATTACKS IN INTERNET OF THINGS",
+   "year": 2023,
+   "type": "article",
+   "venue": "Journal of Information Technology and Computing",
+   "publisher": "SABA Publishing",
+   "authors": [
+    "Adeniyi U. Adedayo",
+    "Akinyemi Moruff OYELAKIN"
+   ],
+   "language": "en",
+   "abstract": "Securing Internet of Things (IoT) against attacks is a very interesting area of research. A cyberattack refers to as any form of malicious activity that targets IT systems, networks and/or people with a view to gaining illegal access to systems and data they contain. Attacks are in various forms as found in computer systems, networks and the cyber space. The immense increment in the amount of internet applications and the appearance of modern networks has created the need for improved security mechanisms. A good example of such modern technology is Internet of Things (IoTs). An IoT is a system that uses the Internet to facilitate communication between sensors and devices. Several approaches have been used to build attacks detection system in the past. The approaches for classifying attacks have been categorised as signature-based and Machine learning based. However, ML techniques have been argued to be more efficient for the identification of attacks or intrusions when compared to signature-based approaches. This study sourced for relevant literature from notable repositories and then surveyed some of the recent datasets that are very promising for ML-based studies in attack classification in IoT environments. The study equally provided a survey of evolving ML-based techniques for the classification of attacks in IoT networks. The study provided clear directions to researchers working in this area of researches by making the necessary information available more easily for the researcher to go about achieving improved ML-based approaches in this area."
+  },
+  {
+   "openalex": "https://openalex.org/W4391341435",
+   "doi": "10.1109/incit60207.2023.10413160",
+   "title": "Performance Evaluation of OPC UA and MQTT for ETAT Smart Lab (ESL)",
+   "year": 2023,
+   "type": "conference-paper",
+   "venue": "",
+   "publisher": "",
+   "authors": [
+    "Narongsak Putpuek",
+    "Apiradee Putpuek",
+    "Sansern Phawandee"
+   ],
+   "language": "en",
+   "abstract": "The Eastern Economic Corridor (EEC) serves as a key and central strategic initiative within the broader Thailand 4.0 framework. The ETAT project aims to establish dedicated engineering education and training centers for participating universities, providing essential support and skills development opportunities for engineers and young professionals. As one of the project partners, Rajabhat Rajanagarindra University (RRU) has undertaken the development of the ETAT Smart Lab to design a smart agricultural system that incorporates the Internet of Things (IoT), programmable logic controllers (PLCs), and Raspberry Pi. In this study, we focus on the ETAT Smartlab environment, specifically on the task of transferring data from RS-485 Modbus sensors to the PLCnext platform using both OPC UA and MQTT protocols. Our method for evaluating performance in this context focuses on measuring the time stamp differences between the source and destination endpoints. The research shows that the OPC UA protocol provides superior performance for transmitting sensor data to ETAT Smart Lab."
+  },
+  {
+   "openalex": "https://openalex.org/W4401508681",
+   "doi": "10.1109/dcoss-iot61029.2024.00118",
+   "title": "(POSTER) A Graph Dataset for Security Enforcement in IoT Networks : GRASEC-IoT",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Djameleddine Hamouche",
+    "Reda Kadri",
+    "Mohamed‐Lamine Messai",
+    "Hamida Seba"
+   ],
+   "language": "en",
+   "abstract": "The security of Internet of Things (IoT) networks has become a major concern in recent years, as the number of connected objects continues to grow, thereby opening up more potential for malicious attacks. Supervised Machine Learning (ML) algorithms, which require a labeled dataset for training, are increasingly employed to detect attacks in IoT networks. However, existing datasets focus only on specific types of attacks, resulting in ML-based solutions that struggle to generalize effectively. In this work, we address this limitation by introducing a new dataset that comprehensively covers most known attacks on IoT networks. We present GRASEC-IoT, a graph-based dataset specifically tailored for IoT networks, which provides structural information on attack patterns. This enables the utilization of Graph Neural Networks (GNNs), which have shown remarkable effectiveness across various domains. The dataset, its environment and scripts of attacks are publicly available [1]."
+  },
+  {
+   "openalex": "https://openalex.org/W4398775120",
+   "doi": "10.1109/urtc60662.2023.10534968",
+   "title": "Enhancing DoS Attack Recovery in MQTT Brokers for IoT Systems through Efficient Scheduling Algorithms",
+   "year": 2023,
+   "type": "conference-paper",
+   "venue": "IEEE MIT Undergraduate Research Technology Conference (URTC)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Pranav Sitaraman"
+   ],
+   "language": "en",
+   "abstract": "The exponential rise in the use of IoT devices has produced a growing risk of Denial of Service (DoS) attacks on IoT infrastructure. DoS attacks can prevent critical services from reaching legitimate users by targeting communication protocols such as Message Queuing Telemetry Transport (MQTT). Prior research has touched on algorithms to detect DoS attacks on the MQTT protocol, but the discussion of broker recovery from DoS attacks is not prevalent in the literature. This paper proposes the use and adaptation of efficient scheduling algorithms for minimizing tardy processing time to enhance the on-time delivery of backed-up queries to MQTT brokers following DoS attacks."
+  },
+  {
+   "openalex": "https://openalex.org/W4403677012",
+   "doi": "10.1109/colcom62950.2024.10720312",
+   "title": "On the feasibility of using an encoder-only model for anomaly detection: the BERTAD approach",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "IEEE Colombian Conference on Communications and Computing (COLCOM)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Juan F. Chaves-Tibaduiza",
+    "Angela I. Becerra-Muñoz",
+    "Angel Robledo-Giron",
+    "Oscar Maurício Caicedo Rendón"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things has provided the necessary infrastructure for connected devices to collaborate and share information intelligently. Detecting anomalies in the traffic generated by the ’things’ is pivotal to providing cybersecurity in the Edge-Cloud continuum since vulnerabilities and security risks increase as more and more devices are integrated into daily life. Recent approaches perform anomalous IoT traffic detection using diverse machine-learning techniques, but they do not leverage the capability provided by generative artificial intelligence - particularly large language models - to analyze high-dimensional data. This paper presents an approach called BERTAD to investigate the feasibility of using the encoder-only architecture to detect anomalous traffic in IoT. BERTAD includes a model based on the Bidirectional Encoder Representations from Transformers for detecting anomalies in IoT. Also, it encompasses a benchmark that compares BERTAD to several traditional machine learning and deep learning models. Results revealed that BERTAD is a promising solution for facing anomalies in IoT traffic. BERTAD, an encoder-only solution, achieved outstanding Precision and Accuracy and good Matthew’s Correlation Coefficient, corroborating its capability to detect anomalies appropriately. Those results were higher or similar to those obtained by Recurrent and Convolutional Neural Networks, Random Forest, and Extreme Gradient Boosting machine learning techniques."
+  },
+  {
+   "openalex": "https://openalex.org/W4405361507",
+   "doi": "10.1109/mascots64422.2024.10786579",
+   "title": "Mitigation of Covert Communications in MQTT Topics Through Small Language Models",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "Proceedings - International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Camilla Cespi Polisiani",
+    "Marco Zuppelli",
+    "Maria Carla Calzarossa",
+    "Luca Caviglione",
+    "Massimo Guarascio"
+   ],
+   "language": "en",
+   "abstract": "Modern IoT ecosystems face many security issues. An aspect often neglected concerns covert channels, which allow for exfiltrating data or preventing detection. To this aim, the Message Queuing Telemetry Transport (MQTT) protocol can be abused to create various hidden communication paths, mainly due to its textual nature. Alas, simpler detection metrics could be ineffective and their optimization requires a vast number of test cases. Therefore, this paper proposes to use a small language model trained over real MQTT topics to automatically generate the required test cases. Results indicate the need for optimizations to make popular detection metrics usable “in the wild”."
+  },
+  {
+   "openalex": "https://openalex.org/W4386119575",
+   "doi": "10.58291/komets.v1i2.102",
+   "title": "Pengumpan ikan otomatis untuk budidaya ikan di akuarium berbasis Internet of Things (IOT)",
+   "year": 2023,
+   "type": "article",
+   "venue": "Jurnal Komputer dan Elektro Sains",
+   "publisher": "Sultan Publisher",
+   "authors": [
+    "Abdulrahman Muhammad",
+    "Afuani Huyan",
+    "Mahendra Putra",
+    "Sapto Daya Hadi Saputra",
+    "Budi Wibowo"
+   ],
+   "language": "en",
+   "abstract": "Feeding carp manually results in disruption of fish growth so that fish yields are not optimal. If the feed is given too much then the rest of the fish feed will become a source of bacteria. Therefore, it is necessary to design an Internetof Things (IoT)-based carp feeder monitoring sistem that can work automatically based on the time and amount of fish feed that has been determined. In this study, the research method used is the waterfall method. The IoT-based automatic carp feeder monitoring sistem uses a Wemos D1 R1 microcontroller, RTC, LCD, servo motor, ultrasonic sensor, buzzer and Blynk. The results of this study are tools for monitoring automatic feeding at a predetermined time. Fish feed was given twice a day at 6:00 and 18:00 with feed weight 2% of the total fish biomass. Ultrasonic sensor accuracy in reading fish feed distance is 95.63%, accuracy in feeding fish is 90.47%, buzzer accuracy for warning if fish feed is running low is 100%. The amount of fish feed consumed for 3 weeks automatically was 152 grams and 107 grams manually. The difference in fish changes for manual feed is 10 grams and automatically is 15 grams."
+  },
+  {
+   "openalex": "https://openalex.org/W4410366094",
+   "doi": "10.5772/intechopen.1010437",
+   "title": "Real-Time Communication Protocols for IoT and Wireless Sensor Networks: A Short Survey",
+   "year": 2025,
+   "type": "book-chapter",
+   "venue": "IntechOpen eBooks",
+   "publisher": "IntechOpen",
+   "authors": [
+    "Valentin Stângaciu"
+   ],
+   "language": "en",
+   "abstract": "Researchers in the real-time systems field have been focusing mainly on transferring the real-time principles to new technologies such as Internet of Things or Industry 4.0. Most of their contribution was made in aspects regarding sensing, environment monitoring, resource management, and scheduling, while the field of communication protocols received less attention. In the case of Internet of Things or wireless sensor networks, real-time support should not only be provided at a local or node level, but also at the whole system level including the communication layers. This implies that the whole network should communicate with respect to application defined time constraints. In order to achieve this goal, even the components of the network nodes need to function in a timely manner. This chapter will address the state of the art regarding real-time communication protocols for different layers with focus on real-time aspects for Internet of Things, regarding both inter- and intra-node communication. The study will identify the current research gaps and propose future research directions and approaches."
+  },
+  {
+   "openalex": "https://openalex.org/W4412986440",
+   "doi": "10.1109/ccdc65474.2025.11091131",
+   "title": "MVAE: Intrusion Detection Method for Biflow MQTT Traffic In IoT Networks",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Chinese Control and Decision Conference (CCDC)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Zhenyu Yin",
+    "Shang Liu",
+    "Guangyuan Xu",
+    "Feiqing Zhang"
+   ],
+   "language": "en",
+   "abstract": "As industrial IoT technology continues to advance and become more widely adopted, an increasing number of smart devices are equipped with network connectivity and data transmission capabilities. Due to the complexity and diversity of industrial Internet of Things(IoT) scenarios, the message transmission of IoT devices is very different from that of traditional Internet scenarios. The scale and openness of IoT networks make them extremely vulnerable to security vulnerabilities and attacks, such as malicious traffic attacks. However, most existing abnormal traffic detection systems do not consider the attack methods of Message Queuing Telemetry Transport(MQTT) abnormal traffic. In order to bridge this gap, in this paper, we proposed an intrusion detection method combining a Bidirectional Flow Integration (BiFi) algorithm and a MQTT Variational Autoencoder (MVAE) model to address the unique challenges of MQTT traffic in IoT networks. BiFi efficiently integrates bidirectional traffic to represent complete communication sessions, while MVAE reduces data dimensionality and classifies abnormal traffic. Extensive experiments demonstrate that MVAE outperforms traditional models, showcasing its effectiveness in identifying MQTT-based attacks. This work contributes to enhancing cybersecurity in IoT environments with efficient detection mechanisms."
+  },
+  {
+   "openalex": "https://openalex.org/W4413371037",
+   "doi": "10.1007/978-3-032-01241-8_4",
+   "title": "Creation and Use of a Representative Dataset for Advanced Persistent Threats Detection",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Lecture notes in computer science",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Tommaso Puccetti",
+    "Simona De Vivo",
+    "Davide Zhang",
+    "Pietro Liguori",
+    "Roberto Natella",
+    "Andrea Ceccarelli"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4413556589",
+   "doi": "10.1109/tii.2025.3593979",
+   "title": "Large-Scale Cross-Modal Ranked Search in Secure Intelligent Computing",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Transactions on Industrial Informatics",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Jianwei Li",
+    "Zhiquan Liu",
+    "Yanman Li",
+    "Xixian Wang"
+   ],
+   "language": "en",
+   "abstract": "With the development of intelligent industrial computing, cross-modal search technology has become crucial in fields, such as the Internet of things and industrial networks. Existing solutions, while supporting cross-modal retrieval and ensuring data privacy, suffer from high training complexity, low search efficiency, and vulnerability to attacks. To tackle these issues, this article presents a large-scale cross-modal search scheme designed for fast, efficient, and secure ranked retrieval. Specifically, we use collective matrix factorization to train heterogeneous data features and obtain unified feature vectors, simplifying the training process. Second, we design a label classification algorithm that employs homomorphic encryption and locality sensitive hash to improve search efficiency. In addition, we improve a secure method utilizing the$k$-nearest neighbor algorithm to compute Euclidean distances, which effectively identifies results closest to the query data and resists linear analysis attacks. Both theoretical analysis and experimental results show that our proposed scheme not only protects the privacy of cross-modal data, but also offers high efficiency and practicality."
+  },
+  {
+   "openalex": "https://openalex.org/W4414197359",
+   "doi": "10.1109/lcn65610.2025.11146389",
+   "title": "Dynamic Adaptation of In-Band Network Monitoring via Meta Learning",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Conference on Local Computer Networks",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Mingyuan Zang",
+    "Eder Ollora Zaballa",
+    "Lars Dittmann",
+    "Jie Wu"
+   ],
+   "language": "en",
+   "abstract": "Wide Area Network (WAN) management faces significant complexity in characterizing heterogeneous traffic from diverse services, which complicates unified feature extraction for operational tasks like anomaly detection. Key challenges persist in difficulty of creating generic feature sets across diverse traffic patterns and insufficient historical data for machine learning (ML) generalization. Meta-learning algorithms can be applied to learn dynamic feature sets to improve model generalizability on a limited number of data records. However, prior research focuses on algorithm design, with a lack of study on its application to in-band network monitoring. This work proposes a workflow to adaptively collect new feature sets and promptly learn from them. An adaptive in-band feature selection and extraction method is proposed for programmable switch. Meta learning algorithm is introduced for prompt decision in controller based on few-shot records. Evaluation results have shown that it outperforms prior methods in accuracy and inference time on public datasets."
+  },
+  {
+   "openalex": "https://openalex.org/W7164029209",
+   "doi": "10.1109/iipem65914.2025.11548093",
+   "title": "Intrusion Detection and Prevention in MQTT-Based IoT Networks: A Comprehensive Review",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "International Conference on Intelligent & Innovative Practices in Engineering & Management (IIPEM)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Isha",
+    "Isha Batra"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) has transformed sectors such as healthcare, transportation, and smart cities by enabling large-scale device connectivity. Among existing IoT communication protocols, Message Queuing Telemetry Transport (MQTT) is widely deployed due to its lightweight architecture and low overhead. However, its limited authentication and encryption features expose MQTT-enabled systems to significant security threats. This paper presents a comprehensive review of recent Intrusion Detection and Prevention Systems (IDS/IPS) developed for MQTT-based IoT networks, with a focus on machine learning, deep learning, hybrid, and federated learning approaches. MQTT-specific datasets, including MQTTset, DoS/DDoS-MQTT-IoT, and MQTT-IoT-IDS2020, are analyzed and compared with general IoT security datasets such as UNSW-NB15 and CICIDS2017. The review identifies key research challenges, including dataset quality constraints, scalability limitations, and insufficient model interpretability. The findings highlight the necessity for lightweight, adaptive, and explainable IDS/IPS frameworks capable of providing real-time protection in resource-constrained IoT environments. These observations motivate the development of the hybrid and interpretable security model proposed in this work."
+  },
+  {
+   "openalex": "https://openalex.org/W4392060897",
+   "doi": "10.1504/ijwet.2024.138107",
+   "title": "A Distributed Framework for Distributed Denial-of-Service Attack Detection in Internet of Things Environments Using Deep Learning",
+   "year": 2024,
+   "type": "article",
+   "venue": "International Journal of Web Engineering and Technology",
+   "publisher": "Inderscience Publishers",
+   "authors": [
+    "Dalton Ndirangu",
+    "Lawrence Nderu",
+    "Wawire Amisi Silas"
+   ],
+   "language": "en",
+   "abstract": "Internet of things (IoT) networks dominate industries, homes, organisations, and other aspects of life owing to their automation capabilities. However, IoT networks are vulnerable to attacks, especially distributed denial-of-service (DDoS) attacks, as they tend to have low computational capabilities and are highly diverse. While current research shows the potential of utilising deep learning methods to detect DDoS attacks, there is a lack of a framework that can be used to deploy an effective deep learning algorithm to detect DDoS attacks in heterogeneous IoT environments. Accordingly, this paper developed a DDoS detection framework based on the CNN-BiLSTM model, which can be deployed in a distributed network and includes adequate pre-processing. Simulations were also done to demonstrate the application of the framework and its effectiveness."
+  },
+  {
+   "openalex": "https://openalex.org/W4393145560",
+   "doi": "10.1007/978-981-97-0052-3_2",
+   "title": "IoT Communication Models and Modes of Connectivity",
+   "year": 2024,
+   "type": "book-chapter",
+   "venue": "Internet of things",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Ajay Prasad",
+    "Prachi Kapoor",
+    "Thipendra P. Singh"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4401192957",
+   "doi": "10.1002/ett.5024",
+   "title": "Secure and efficient device‐to‐device communication in IoT : The DMBSOA ‐enhanced MQTT protocol",
+   "year": 2024,
+   "type": "article",
+   "venue": "Transactions on Emerging Telecommunications Technologies",
+   "publisher": "Wiley",
+   "authors": [
+    "Bharathi Shantha Loganathan",
+    "Sathya Priya Jaganathan"
+   ],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) plays a crucial role in enhancing technology by facilitating data transfer, storage, control, and management across networks. Secure communication within IoT environments remains a significant challenge. This research aims to enhance IoT security by integrating Message Queuing Telemetry Transport (MQTT) and MQTT‐Sensor Network (MQTT‐SN) protocols with the Dual Mutation‐Based Seagull Optimization Algorithm (DMBSOA). MQTT, known for its lightweight and dependable messaging, is widely used in the IoT community but is vulnerable to cyber‐attacks, particularly concerning privacy and authentication. DMBSOA, inspired by seagulls' foraging behavior, optimizes MQTT settings to enhance security, reliability, and performance. The proposed model dynamically adjusts key parameters such as transmission frequency, Quality of service (QoS) levels, and message size to improve energy consumption, throughput, end‐to‐end delay, and packet delivery ratio. A comprehensive system model is presented, comprising publisher, subscriber, and broker nodes, with security mechanisms integrated into the broker to ensure data integrity, authentication, and encryption. MQTT operates over Transmission Control Protocol/Internet Protocol (TCP/IP), while MQTT‐SN uses User Datagram Protocol (UDP), catering to resource‐constrained devices and low‐power modes. The proposed technique attained throughput (68 kB), energy consumption (120 mJ), security level (96%), energy efficiency (98.80%), path loss (22 dB), end‐to‐end delay (35 ms), processing time (230 s) and packet delivery ratio (0.98). The DMBSOA‐optimized MQTT protocol demonstrates superior performance compared to these models, highlighting its potential to meet the evolving demands of IoT security. This research underscores the effectiveness of DMBSOA in enhancing MQTT protocol security and efficiency, providing a promising solution for secure IoT communication."
+  },
+  {
+   "openalex": "https://openalex.org/W4404031023",
+   "doi": "10.1109/icccnt61001.2024.10723835",
+   "title": "Incident Response in Smart Agriculture: An MQTT Case Study",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "International Conference on Computing, Communication and Networking Technologies (ICCCNT)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Santoshi Rudrakar",
+    "Parag H. Rughani",
+    "Lakshminarayana Sadineni"
+   ],
+   "language": "en",
+   "abstract": "The integration of Internet of Things (IoT) technology into agriculture has significantly enhanced farm management and productivity. The Message Queuing Telemetry Transport (MQTT) protocol, pivotal in this transformation, facilitates communication among IoT devices and decision making systems. Being a cost-effective and time-effective system, Ag-IoT is prone to attacks due to its inherent vulnerabilities and weak security policies. When security incidents happen, robust response mechanisms help to contain the impact of the incident to prevent severe impacts on the network. This article presents an incident response model for a smart agriculture system to address incident response challenges. We conducted a case study on MQTT based agriculture system with the help of two publicly available IoT datasets based on the proposed model. We conducted a series of experiments to statistically analyze the datasets for more insights and also used four widely used machine learning algorithms to detect malicious traffic. This study also proposes a set of Quality of Service based recommendations for effective incident response. Finally, we believe that this work provides an insightful approach to incident response in smart agriculture systems to address the prevailing security incidents."
+  },
+  {
+   "openalex": "https://openalex.org/W4396782986",
+   "doi": "10.2139/ssrn.4822479",
+   "title": "Congestion of Intelligent Driver Model Integrating Fault-Tolerant Control to Boycott Cyber-Attacks in “Vehicle-Road-Cloud” Architecture Under C-V2x Environment",
+   "year": 2024,
+   "type": "preprint",
+   "venue": "SSRN Electronic Journal",
+   "publisher": "RELX Group (Netherlands)",
+   "authors": [
+    "Guanghan Peng",
+    "Huili Tan",
+    "Yuanlong Sun"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4400768247",
+   "doi": "10.5120/ijca2024923505",
+   "title": "A Packet Scripting Model for Real-Time Detection of Cyber Attacks",
+   "year": 2024,
+   "type": "article",
+   "venue": "International Journal of Computer Applications",
+   "publisher": "Foundation of Computer Science",
+   "authors": [
+    "Samera Uga Otor",
+    "Beatrice Obianiberi Akumba",
+    "Adekunle Adedotun Adeyelu",
+    "Joshua Ingya"
+   ],
+   "language": "en",
+   "abstract": "The dangers of cyberattacks have impacted many businesses and individuals by causing damage to computer systems and networks through malware infiltration, disruption of business activities, and stealing of credentials from users. More often, antiviruses and firewalls have been the first line of defense in the past decades. However, they have proven to be unreliable in recent years due to the evolution of cyber threats, threat landscape in general and zero-day attacks which are new threats developed by hackers, and so, are not known to traditional security defenses. This paper developed a packet scripting model to analyze packets and detect attacks in real-time. The model incorporates the functionalities of TCPdump for packet analysis and Snort which utilizes custom rules to detect attacks in real-time. Practical implementation was achieved through a controlled virtual sandbox environment consisting of virtual machines in a hypervisor, mimicking real-world scenarios for accurate evaluation. Finally, the model's performance was assessed using the real time captured packets to test how well it responds to network traffics. Furthermore, the custom rules were evaluated using an existing bench mark data set to determine how well the rules perform. Results show detection accuracy among others of above 90% for both model dataset and existing dataset."
+  },
+  {
+   "openalex": "https://openalex.org/W4402065702",
+   "doi": "10.23940/ijpe.24.07.p5.451459",
+   "title": "IoT malware Detection and Dynamic Analysis of MQTT Simulated Network",
+   "year": 2024,
+   "type": "article",
+   "venue": "International Journal of Performability Engineering",
+   "publisher": "Totem Publisher",
+   "authors": [
+    "Sharma Ajeet Kumar",
+    "Kumar Rakesh"
+   ],
+   "language": "en",
+   "abstract": "The growth of Internet of Things (IoT) devices has created opportunities in multiple sectors, but has also created the threat of growing attacks. Malicious actors are taking advantages of the lightweight nature of IoT devices and targeting them to perform attacks. This paper presents a novel approach to detect malicious traffic at an early stage to block attacks at the entry point of network so devices could be protected from getting infected. An optimized Machine Learning(ML) based algorithm is proposed specifically designed for light weighted IoT devices. The IoT- 23 dataset is used in this study to create a model and test the performance. The proposed model detects diverse categories of IoT malwares, creating security threats and challenges to IoT systems. MQTT (Message Queuing Telemetry Transport) is utilized to simulate behavior of IoT devices. Attack and normal traffic is passed to the IoT network to record latency and throughput in both scenarios. Performance of five different classifiers is compared with the proposed algorithm and had outstanding results with an accuracy 99.98%. The detection model takes around 52.89 seconds and processes 3965.27 samples per second. Utilization of CPU during the entire process is observed around 3.5%. Future research directions and suggestions have also been given to enhance the security of IoT environment."
+  },
+  {
+   "openalex": "https://openalex.org/W4412883399",
+   "doi": "10.52783/jisem.v9i4s.12346",
+   "title": "A Survey on Machine Learning Based Approaches for Detecting and Preventing Distributed DoS Attacks in IoT",
+   "year": 2024,
+   "type": "article",
+   "venue": "Journal of Information Systems Engineering & Management",
+   "publisher": "Lectito Journals",
+   "authors": [
+    "Akhilesh Nagar"
+   ],
+   "language": "en",
+   "abstract": "For quicker reaction times, the data-driven infrastructure known as the Internet of Things(IoT) heavily relies on intelligent sensing devices. IoT devices are now susceptible to more expansive risk surfaces due to the changing cyber threats landscape, which could result in data breaches. Distributed Denial of Service (DDoS) assaults are major cyber-attacks among the many possible attacks because of their capacity to render services unusable by flooding systems with traffic. Strong DDoS detection technologies specifically designed for IoT are essential for the long-term growth of every sector that IoT serves. Since IoT devices frequently lack the built-in security features seen in more established computing platforms. As a consequence, DDoS analysis and defence are a growing area of research nowadays. The foundations of IoT, privacy and data security issues related to machine learning and IoT devices are reviewed in this paper. To limit our usage and understand the importance of protecting IoT devices in our lives, the paper also highlights current DDoS attacks and examines their effects on IoT devices. To defend against and lessen DDoS attacks on IoT devices, a strong authentication system built on machine learning techniques is needed. As a result, this review paper examines and reports on risk mitigation techniques for enhancing IoT adaptability as well as security and privacy issues."
+  },
+  {
+   "openalex": "https://openalex.org/W7217914563",
+   "doi": "",
+   "title": "A Parallel Rank Based Multi-Class Ensemble Classification Framework on ISOT Cyber Threat Detection",
+   "year": 2024,
+   "type": "article",
+   "venue": "International Journal of Intelligent Systems and Applications in Engineering",
+   "publisher": "",
+   "authors": [
+    "Lakshmi Prasanna B.",
+    "M. Satyanarayana Reddy"
+   ],
+   "language": "en",
+   "abstract": "A group of internet-connected compromised devices forming a network is called a Botnet. This network can consist of personal computers, servers, IoT devices, and mobile devices. Botnets are one of the most common network security threats, used for malicious activities such as data theft, spamming, collecting personal information from users, and launching Distributed Denial of Service (DDoS) attacks. The growing popularity of IoT and mobile devices has made them an attractive target for attackers, as they often have unpatched security vulnerabilities. In today's world, computer networks play a crucial role in the information and communication technology era, connecting heterogeneous devices for data communication and sharing. However, the large number of Internet-connected devices makes them vulnerable to massive security attacks. Most widely-used IoT devices lack security design, making them vulnerable to recent attacks that exploit these weaknesses and recruit the devices to cause severe harm. Parallel multi-class classification refers to the process of performing classification tasks simultaneously on multiple classes or categories of data using parallel computing techniques. In traditional multi-class classification, a model is trained to classify data into one of several mutually exclusive classes. However, in some scenarios, it may be advantageous to perform these classifications in parallel, especially when dealing with a large number of classes or when speed and efficiency are crucial. Parallel multi-class classification can be implemented using parallel processing or distributed computing frameworks to train and evaluate multiple classifiers concurrently."
+  },
+  {
+   "openalex": "https://openalex.org/W4386119522",
+   "doi": "10.58291/komets.v1i2.105",
+   "title": "Remote Control Car System using Bluetooth HC-05 with Android Smartphone",
+   "year": 2023,
+   "type": "article",
+   "venue": "Jurnal Komputer dan Elektro Sains",
+   "publisher": "Sultan Publisher",
+   "authors": [
+    "Muhammad Akbar Sudrajat",
+    "Rahmat Hidayat"
+   ],
+   "language": "en",
+   "abstract": "Remote control car is a miniature car with a smaller size, which is controlled directly by remote or joystick using the HC-05 bluetooth module with the android smartphone application. Making a remote control car using Wemos R1 D1 as a microcontroller and four DC motors to drive the wheels of a remote control car. At this writing it was done to test the remote control car system with an application created using the MIT APP Inventor. In this test it was found that the remote control car system can work well at a distance of 0-20 meters and there is a difference in delay for each command used."
+  },
+  {
+   "openalex": "https://openalex.org/W4387941783",
+   "doi": "10.25195/ijci.v49i2.418",
+   "title": "UNDERGROUND CRUDE OIL PIPELINE LEAKAGE DETECTION USING DEXINED DEEP LEARNING TECHNIQUES AND LAB COLOR SPACE",
+   "year": 2023,
+   "type": "article",
+   "venue": "Iraqi Journal for Computers and Informatics",
+   "publisher": "University of Information Technology and Communications",
+   "authors": [
+    "Muhammad H. Obaid"
+   ],
+   "language": "en",
+   "abstract": "Computer vision plays a big role in pipeline leakage detection systems and is one of the latest techniques. Still, it requires a powerful image-processing algorithm to detect objects. The purpose of this work is to develop and implement spill detection in oil pipes caused by leakage using images taken by a drone equipped with a Raspberry Pi 4. The acquired images are sent to the base station along with the global positioning system (GPS) location of the captured images via the message queuing telemetry transport Internet of Things (MQTT IoT) protocol. At the base station, images are processed to identify contours by dense extreme inception networks for edge detection(DexiNed) deep learning techniques based on holistically-nested edge detection(HED) and extreme inception (Xception) networks. This algorithm is capable of finding many contours in images. To find a contour with black color, the CIELAB color space (LAB) has been used. The proposed algorithm removes small contours and computes the area of the remaining contours. If the contour is above the threshold value, it is considered a spill; otherwise, it will be saved in a database for further inspection. For testing purposes, three different spill areas were implemented with spill sizes of (1 m^2,2 m^2 ,and 3 m^2). Images have been captured at three different heights (5 m, 10 m, and 15 m) by the drone used to capture the images. The result shows that effective detection has been obtained at 10 meters high. To monitor the entire system, a web application has been integrated into the base station."
+  },
+  {
+   "openalex": "https://openalex.org/W4389435895",
+   "doi": "10.30534/ijatcse/2023/031262023",
+   "title": "A Hybrid Intrusion Detection Model to Alleviate Denial of Service and Distributed Denial of Service Attacks in Internet of Things",
+   "year": 2023,
+   "type": "article",
+   "venue": "International Journal of Advanced Trends in Computer Science and Engineering",
+   "publisher": "The World Academy of Research in Science and Engineering",
+   "authors": [],
+   "language": "en",
+   "abstract": "The Internet of Things (IoT) refers to a network of interconnected smart devices. The growth of IoT devices has increased the vulnerability of the network to attacks, such as Denial of Service (DoS) and Distributed Denial of Service (DDoS). Denial-of-Service (DoS) attacks are malicious activities aimed at rendering a computer network, system, or online service unavailable to legitimate users. This research addresses the growing vulnerability of IoT networks to DoS/DDoS attacks by developing a hybrid intrusion detection model to detect these attacks. The model integrates Kalman Filter (KF) with Artificial Neural Network (KF-ANN), Random Forest (KF-RF), Support Vector Machine (KF-SVM) and K-Nearest Neighbor (KF-KNN) machine learning models. The Kalman filter is an efficient tool for estimating the state of a system especially in the midst of uncertainty. Kalman filter was used to estimate the state of the system while the machine learning models were used to make predictions based on the estimated state to detect attacks in IoT. The model was tested using the DoS/DDoS Message Queueing Telemetry Protocol (MQTT) IoT dataset. Results shows Receiver Operative Curve Area Under the Curve (ROC-AUC) of 0.99% for KF-ANN and KF-RF, 0.98% and 0.97% for KF-KNN and KF-SVM. Detection accuracy of approximately 0.96%, 0.94% and 93% for KF-RF and KF-ANN, KF-KNN and KF-SVM respectively"
+  },
+  {
+   "openalex": "https://openalex.org/W4402860102",
+   "doi": "10.5753/sbseg_estendido.2024.243399",
+   "title": "Detecção de Intrusões na Internet das Coisas (IoT): Um Ambiente de Experimentação para Obtenção de Dados Reais sobre Protocolos Emergentes",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "publisher": "Brazilian Computer Society",
+   "authors": [
+    "Isadora F. Spohr",
+    "Douglas Rodrigues Fideles",
+    "Silvio E. Quincozes",
+    "Juliano F. Kazienko",
+    "Vagner E. Quincozes"
+   ],
+   "language": "pt",
+   "abstract": "A comunicação eficiente entre dispositivos da Internet das Coisas (IoT), especialmente em ambientes com recursos computacionais limitados, é um desafio constante. Novos protocolos, como o Zenoh e o Data Distribution Service (DDS), têm surgido para atender a essas demandas, oferecendo alto desempenho e recursos avançados para sistemas distribuídos e em larga escala. No entanto, a literatura carece de datasets públicos para protocolos como Zenoh e XRCE-DDS (eXtremely Resource Constrained Environments), limitando as pesquisas em desempenho e segurança. Este trabalho apresenta o desenvolvimento de um dataset detalhado sobre a performance desses protocolos em diversos cenários de comunicação, fornecendo um recurso valioso para futuras pesquisas em comunicação em tempo real em sistemas IoT."
+  },
+  {
+   "openalex": "https://openalex.org/W4407900874",
+   "doi": "10.1063/5.0257199",
+   "title": "Semantic modeling of the “Publisher-Subscriber” scheme of the IoT network for choosing broker settings",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "AIP conference proceedings",
+   "publisher": "American Institute of Physics",
+   "authors": [
+    "Olga Isaeva",
+    "Никита Владимирович Кулясов",
+    "Sergey Isaev"
+   ],
+   "language": "en",
+   "abstract": "This article reviews the features of informational interaction of the Internet of things’ elements within the scheme “Publisher-Subscriber” via Message Queuing Telemetry Transport protocol. We have formalized a semantic description and have built the ontology of the subject area in order to study the IoT network’s architectural solutions, define criteria of analysis for the devices’ network activity and the physical phenomena properties under their supervision. The study has been conducted using the example of the Krasnoyarsk Scientific Center’s IoT designed for monitoring of technological premises with telecommunication equipment, consisting of measurement devices, telecommunication environment, virtual and physical servers and applied software solutions. Each piece of the objects in the ontology has its own digital presentation in the data bases, contains the results of measurements, statistical and spectral characteristics of data and serves practical task solution."
+  },
+  {
+   "openalex": "https://openalex.org/W4408109717",
+   "doi": "10.1007/978-981-96-2417-1_10",
+   "title": "An Enhanced Firewall for IoT Security",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Lecture notes in computer science",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Sai Veerya Mahadevan",
+    "Yuuki Takano",
+    "Atsuko Miyaji"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4410464726",
+   "doi": "10.52783/jisem.v10i47s.9228",
+   "title": "A Survey on Machine Learning Based Approaches for Detecting and Preventing Distributed DoS Attacks in IoT",
+   "year": 2025,
+   "type": "article",
+   "venue": "Journal of Information Systems Engineering & Management",
+   "publisher": "Lectito Journals",
+   "authors": [
+    "Akhilesh Nagar"
+   ],
+   "language": "en",
+   "abstract": "For quicker reaction times, the data-driven infrastructure known as the Internet of Things (IoT) heavily relies on intelligent sensing devices. IoT devices are now susceptible to more expansive risk surfaces due to the changing cyber threats landscape, which could result in data breaches. Distributed Denial of Service (DDoS) assaults are major cyber-attacks among the many possible attacks because of their capacity to render services unusable by flooding systems with traffic. Strong DDoS detection technologies specifically designed for IoT are essential for the long-term growth of every sector that IoT serves. Since IoT devices frequently lack the built-in security features seen in more established computing platforms. As a consequence, DDoS analysis and defence are a growing area of research nowadays. The foundations of IoT, privacy and data security issues related to machine learning and IoT devices are reviewed in this paper. To limit our usage and understand the importance of protecting IoT devices in our lives, the paper also highlights current DDoS attacks and examines their effects on IoT devices. To defend against and lessen DDoS attacks on IoT devices, a strong authentication system built on machine learning techniques is needed. As a result, this review paper examines and reports on risk mitigation techniques for enhancing IoT adaptability as well as security and privacy issues."
+  },
+  {
+   "openalex": "https://openalex.org/W4413034805",
+   "doi": "10.52783/jisem.v9i4s.12410",
+   "title": "A Machine Learning Based Approaches for Detecting and Preventing Distributed DoS Attacks in IoT",
+   "year": 2024,
+   "type": "article",
+   "venue": "Journal of Information Systems Engineering & Management",
+   "publisher": "Lectito Journals",
+   "authors": [
+    "Akhilesh Nagar"
+   ],
+   "language": "en",
+   "abstract": "For quicker reaction times, the data-driven infrastructure known as the Internet of Things (IoT) heavily relies on intelligent sensing devices. IoT devices are now susceptible to more expansive risk surfaces due to the changing cyber threats landscape, which could result in data breaches. Distributed Denial of Service (DDoS) assaults are major cyber-attacks among the many possible attacks because of their capacity to render services unusable by flooding systems with traffic. Strong DDoS detection technologies specifically designed for IoT are essential for the long-term growth of every sector that IoT serves. Since IoT devices frequently lack the built-in security features seen in more established computing platforms. As a consequence, DDoS analysis and defence are a growing area of research nowadays. The foundations of IoT, privacy and data security issues related to machine learning and IoT devices are reviewed in this paper. To limit our usage and understand the importance of protecting IoT devices in our lives, the paper also highlights current DDoS attacks and examines their effects on IoT devices. To defend against and lessen DDoS attacks on IoT devices, a strong authentication system built on machine learning techniques is needed. As a result, this review paper examines and reports on risk mitigation techniques for enhancing IoT adaptability as well as security and privacy issues."
+  },
+  {
+   "openalex": "https://openalex.org/W4415627945",
+   "doi": "10.1007/978-3-032-03740-4_32",
+   "title": "Enhancing TabNet Classification with CTGAN Synthesized Data for Intrusion Detection in Medical MQTT-Based IoT Network",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Lecture notes in networks and systems",
+   "publisher": "Springer International Publishing",
+   "authors": [
+    "Aditi Kesarwani",
+    "Nitya Pasrija",
+    "Gaurav Indra",
+    "Alongbar Wary"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4416874482",
+   "doi": "10.1109/issrew67781.2025.00066",
+   "title": "Security Resilience Evaluation of Mqtt-Based Iot Brokers Considering Denial of Service Attacks",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Valdson José da Silva",
+    "Diego R. Gomes",
+    "Eduardo F. Felix",
+    "Bruno Jesus",
+    "Milton V. M. Lima",
+    "Fernando Aires"
+   ],
+   "language": "en",
+   "abstract": "The usage of IoT devices is increasing in various environments such as hospitals, homes, and agriculture. Consequently, many devices with vulnerabilities are being introduced into these contexts. Within this ecosystem, the MQTT communication protocol stands out, with the broker playing a crucial role in managing communication and data exchange between connected devices. A broker acts as an intermediary between devices that publish and consume data, making it an ideal target for denial-of-service (DoS) attacks. The main objective of this paper is to evaluate the behavior of some of the most widely used MQTT brokers in scenarios involving denial-of-service attacks. Three MQTT brokers were analyzed: EMQX, Mosquitto, and VerneMQ. The evaluation was conducted using specific metrics such as response time, CPU usage, and RAM usage. The brokers were subjected to DoS attacks, including Flooding CONNECT, PayloadBased Flooding, and QoS-Based Flooding. The results indicated that the Mosquitto broker presented the best average CPU and memory performance and better response time metrics for Payload-Based Flooding and QoS-Based Flooding attacks in most requests. Conversely, EMQX exhibited better performance in response time metrics during the Flooding CONNECT attack."
+  },
+  {
+   "openalex": "https://openalex.org/W4417132502",
+   "doi": "10.1109/wf-iot64238.2025.11270541",
+   "title": "BACnet/MQ: A Message Queue-Integrated Communication Protocol for IoT-Enabled Building Automation Systems",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "IEEE World Forum on Internet of Things (WF-IoT)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Lulu Li",
+    "Xiaolin Zhou",
+    "Jing Fu",
+    "Xintong Pan",
+    "Lanfeng Gou",
+    "Jichao Leng"
+   ],
+   "language": "en",
+   "abstract": "IoT technology plays a vital role in building automation systems(BAS), yet traditional BAS communication protocols face significant challenges in cross-subnet communication, device scalability, and secure dynamic addressing. Existing optimization solutions like Building Automation and Control Networks/Secure Connect (BACnet/SC) or Message Queuing Telemetry Transport (MQTT)-based approaches either increase specialized hardware costs or abandon BACnet’s object model, raising system complexity. To address these challenges, we propose BACnet/MQ, a novel building automation protocol integrating message queuing technology. By deeply embedding AMQP into the BACnet protocol stack, we construct a four-layer architecture. The system implements device UUID identification for cross-subnet addressing while maintaining backward compatibility through protocol gateways, and enhances dynamic addressing via an improved Ad-hoc On-demand Distance Vector Routing (AODV) algorithm for multipath transmission. We developed a prototype test platform for building automation communication and control systems. Experimental results demonstrate that the system fully supports standard BACnet object models and services, successfully integrates traditional protocols with modern message queuing technologies, and enables cross-subnet device communication. This research provides a feasible technical pathway for the evolution of building automation systems toward IoT-based smart building architectures."
+  },
+  {
+   "openalex": "https://openalex.org/W7117987542",
+   "doi": "10.1109/telfor67910.2025.11314317",
+   "title": "Kernel-Level DDoS Protection Using eBPF in Iot Networks",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Telecommunications Forum (TELFOR)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Kristina Živanović",
+    "Pavle V. Vuletic"
+   ],
+   "language": "en",
+   "abstract": "This paper presents an in-kernel mechanism implemented using the Extended Berkeley Packet Filter for IoT system Denial of Service attack detection and prevention. The proposed mechanism detects attacks that exploit MQTT vulnerabilities and is executed in XDP (eXpress Data Path) of Linux-based kernel before the packet reaches the kernel socket buffers and before it enters the system network stack. Protection mechanisms are implemented on the message broker as the central point for all MQTT traffic, making it the most effective location to detect potential DoS attacks before they affect the connected IoT devices. Experimental results prove that the approach is lightweight and capable of detecting and preventing DoS attacks."
+  },
+  {
+   "openalex": "https://openalex.org/W7130367624",
+   "doi": "10.1109/iconstem65670.2025.11374818",
+   "title": "A Design and Development of Enhanced MQTT Security Protocol and Blockchain Sharding in Edge Computing Networks",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "International Conference on Science Technology Engineering and Mathematics (ICONSTEM)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "K. Malathi",
+    "G P Susanna Wesley",
+    "Ala’a Al-Shaikh",
+    "B Suresh",
+    "Swathi Dendi",
+    "C Geetha"
+   ],
+   "language": "en",
+   "abstract": "To improve authentication, data integrity, and energy efficiency in Internet of Things (IoT) - Power Line Communication (PLC) systems, we designed to enhanced MQTT security & blockchain sharding for edge computing networks EMSPBE Model. The EMSPBE architecture introduces a multi-layered security model that consists of a data verifier biolog that also provides payload confidentiality through an AES encrypted payload. Communication takes place within a Brokerbased MQTT system and is governed by a User Managed Access (UMA) framework, which enables granular access control while minimizing latency. A Remote Hub System (RHS) serves as an edge node conducting local data analytics to minimise cloud dependency. A modified MQTT protocol, PrioMQTT, for timely data prioritisation and address scalability and transaction demand through Blockchain sharding for efficient consensus and enhanced data privacy. To optimise routing and lessen delays within the IoT-PLC network, a Node Shortest Path (NSP) Algorithm improves selection paths with recalibrated routes. In the performance analysis of QoS scenarios, for QoS-0, it recorded a connection setup duration of 0.41 ms, slightly higher than DMIEI (0.22 ms). In QoS-1, the latency was 0.77 ms compared to a maximum of 0.64 ms for the other methods. For QoS-2, the latency of 1.37 ms has high CPU efficiency at just 12 % usage compared to higher utilisation from RSMID (15 %), MCLIA (22 %), and DMIEI (32 %). EMSPBE utilised only 85 MB of memory. A message under 10,000 bytes, EMSPBE achieved a latency of$3-5 \\text{ms}$, and it maintained competitive latencies ($20-28 \\text{ms}$for 50,000 bytes and 4549 ms for 80,000 bytes)."
+  },
+  {
+   "openalex": "https://openalex.org/W7130585090",
+   "doi": "10.1109/fllm67465.2025.11391235",
+   "title": "Comprehensive Attack Detection in MQTT IoT Systems Using Integrated Datasets",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "International Conference on Foundation and Large Language Models (FLLM)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Oumayma Zeddini",
+    "Karl Waedt"
+   ],
+   "language": "en",
+   "abstract": "The security of MQTT-based IoT systems is of particular importance in critical infrastructure, where protocol vulnerabilities can lead to severe operational, safety, and economic consequences. Existing protection measures are often inadequate for identifying advanced threats such as network covert channels, which enable hidden malicious communications within legitimate traffic. This paper presents an approach for covert channel detection in MQTT communications that combines dataset integration, advanced feature extraction, and explainable artificial intelligence. Multiple publicly available datasets are mapped and merged into a unified resource, improving data quality and coverage of relevant attack scenarios. Features are engineered to capture both explicit and latent characteristics of covert channel activity in MQTT traffic. Machine learning models are trained and evaluated on this enriched dataset, while explainability methods are employed to interpret model predictions and identify the factors driving detection outcomes. Experimental results show that the proposed approach achieves high detection accuracy while providing interpretable insights, making it a valuable tool for industrial control systems and other critical infrastructure applications."
+  },
+  {
+   "openalex": "https://openalex.org/W7154063508",
+   "doi": "10.3390/fi18040203",
+   "title": "eMQTT Traffic Generator for IoT Intrusion Detection Systems",
+   "year": 2026,
+   "type": "article",
+   "venue": "Future Internet",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "authors": [
+    "Jorge Ortega-Moody",
+    "César Isaza",
+    "Kouroush Jenab",
+    "Karina Anaya",
+    "Adrian Leon",
+    "Cristian Felipe Ramirez-Gutierrez"
+   ],
+   "language": "en",
+   "abstract": "The development of effective Intrusion Detection Systems (IDS) for Internet of Things (IoT) environments is constrained by the absence of realistic, large-scale datasets, particularly for the Message Queuing Telemetry Transport (MQTT) protocol, which is prevalent in industrial IoT. Existing datasets are frequently limited in scope, imbalanced, or do not capture MQTT-specific attack patterns, thereby impeding the training of accurate machine learning models. To address this gap, the extensible Message Queuing Telemetry Transport (eMQTT) Traffic Generator is introduced as a modular platform capable of simulating both legitimate MQTT communication and targeted denial-of-service (DoS) attacks. The framework features a scalable and reproducible architecture that incorporates protocol-aware attack modeling, automated traffic labeling, and direct export of datasets suitable for machine learning applications. The system produces standardized, configurable, repeatable, and publicly accessible datasets, thereby facilitating reproducible research and scalable experimentation. Experimental validation demonstrates that the simulated traffic aligns with established DoS behavior models. Two high-volume datasets were generated: one representing normal MQTT traffic and another emulating CONNECT-flooding attacks. Machine learning classifiers trained on these datasets exhibited strong performance, with gradient boosting models achieving over 95% accuracy in distinguishing benign from malicious traffic. This work offers a practical solution to the scarcity of datasets in IoT security research. By providing a controlled, extensible, and reproducible traffic-generation platform alongside validated datasets, eMQTT enables systematic experimentation, supports the advancement of IDS solutions, and enhances MQTT security for critical IoT infrastructures."
+  },
+  {
+   "openalex": "https://openalex.org/W7154592508",
+   "doi": "10.1016/j.pmcj.2026.102224",
+   "title": "Elevating anomaly detection in IoT: A novel feature engineering framework for high-fidelity threat identification",
+   "year": 2026,
+   "type": "article",
+   "venue": "Pervasive and Mobile Computing",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Seyed Hossein Ahmadpanah",
+    "Meghdad Mirabi"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7155504859",
+   "doi": "10.3390/technologies14050253",
+   "title": "Neuro-Fuzzy Approach for Detecting DDoS Attacks in IoT Environments Applied to Biosignal Monitoring",
+   "year": 2026,
+   "type": "article",
+   "venue": "Technologies",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "authors": [
+    "Angela Parra Fernandez",
+    "Marcia M. Bayas"
+   ],
+   "language": "en",
+   "abstract": "Distributed denial-of-service (DDoS) attacks pose a critical threat to the availability of the Internet of Medical Things (IoMT). This paper proposes an intrusion detection system (IDS) based on a hybrid neuro-fuzzy-inspired approach to identify DDoS attacks in IoMT environments. The architecture combines an ensemble of decision trees, a sigmoidal smoothing mechanism, and a multilayer neural meta-classifier, enabling the modeling of nonlinear relationships between legitimate and malicious traffic without requiring explicit fuzzy rules or a formal fuzzy inference mechanism. The evaluation was conducted using the public DoS/DDoS-MQTT-IoT dataset, which was extended by incorporating legitimate traffic generated by electrocardiography (ECG) monitoring devices to approximate real operational IoMT conditions. The model was validated using stratified cross-validation and bootstrap procedures. In the extended IoMT scenario including ECG traffic, the proposed approach achieved an area under the ROC curve (AUC) of 0.904 and an F1 score of 0.823. Finally, the IDS was integrated into an intrusion detection and prevention system (IDPS) capable of detecting anomalous traffic patterns within three seconds and automatically blocking malicious IP addresses after repeated detections."
+  },
+  {
+   "openalex": "https://openalex.org/W7155823426",
+   "doi": "10.2139/ssrn.6474080",
+   "title": "A Survey on Graph Neural Networks For DDoS Detection",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "SSRN Electronic Journal",
+   "publisher": "RELX Group (Netherlands)",
+   "authors": [
+    "Ahmed Saidane",
+    "Ali El Kamel",
+    "Habib Youssef"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7160058145",
+   "doi": "10.1109/ccic68129.2026.11486056",
+   "title": "A Privacy-Preserving Federated Hybrid Intrusion Detection System for MQTT-Based IoT Networks Using SHAP–Mutual Information Feature Selection",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "Contemporary Computing Innovations Conference (CCIC)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Suryadev V",
+    "G. Kirubavathi"
+   ],
+   "language": "en",
+   "abstract": "The exponential expansion of IoT ecosystems has also exposed lightweight protocols like MQTT, which remain susceptible to DDoS, reconnaissance, credential theft, and bruteforce attacks. Centralized deep-learning-based intrusion detection strategies typically require collecting sensitive raw traffic, which exposes privacy and introduces single-point failure risk. In this work, we present a privacy-preserving IDS that combines Federated Learning with a novel SHAP-based Hybrid Feature Selection (HFS) mechanism, which blends SHAP and Mutual Information. The corresponding architecture stores raw data on edge devices but only exchanges model information, in line with the zero-trust ideology. Our hybrid sampling strategy captures globally discriminative features, specifically TCP flag indicators, header lengths, and packet-flow metrics, that significantly reduce dimensionality and computational cost for resource-limited IoT devices. Fed Stacking Ensemble with RF and SVM trained by class-weighted FedAvg for non-iid imbalance Experiments on the MQTT-IoT-IDS2020 dataset show an accuracy of 98.5%, strong recall on minority classes such as brute-force, and faster convergence using only the top-15 features selected. Compared with centralized deep learning and other federated baselines, our framework offers the best trade-off among privacy, interpretability, and efficiency. These results show that the system is a practical and scalable way to secure MQTT-driven IoT infrastructures."
+  },
+  {
+   "openalex": "https://openalex.org/W7160101209",
+   "doi": "10.1109/akgec68790.2026.11485662",
+   "title": "TláLoc-Box: An IoT-Based Real-Time Monitoring System for Water Quality in the Atoyac and Alseseca Rivers",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "International Conference on Advancements and Key Challenges in Green Energy and Computing (AKGEC)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Monika Parmar",
+    "Carlos Hazel Martínez González",
+    "Arlette Esmeralda Pérez Romero"
+   ],
+   "language": "en",
+   "abstract": "Water pollution in the Atoyac and Alseseca rivers of Puebla, Mexico poses the serious environmental and public health risks due to industrial waste, untreated sewage, and a lack of real-time monitoring. This work addresses this issue by deploying a network of IoT-enabled environmental monitoring stations, known as Tláloc-Box. These autonomous units are equipped with terrestrial and underwater sensors to measure key parameters such as air quality, water temperature, turbidity, pH, and gas concentration. Data is transmitted via Wi-Fi to the ThingSpeak platform for real-time visualization and further processed for mobile applications using Google Sheets and Glide App. The system enables early detection of pollutants, supports rapid response, and encourages public engagement. Its low cost, scalability, and open-data approach make it a replicable model for sustainable water management in other developing regions. The work aligns with UN Sustainable Development Goals, particularly in clean water, sustainable communities, and innovative infrastructure."
+  },
+  {
+   "openalex": "https://openalex.org/W7160434469",
+   "doi": "10.1016/j.iot.2026.101959",
+   "title": "Securing the constrained edge: Cross-layer threat detection for IoT protocols using a lightweight classifier",
+   "year": 2026,
+   "type": "article",
+   "venue": "Internet of Things",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Hamza Allaga",
+    "Abderrazak Farchane",
+    "Said Hakimi",
+    "Mohamed Biniz"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7164899706",
+   "doi": "10.5753/sbrc_estendido.2026.22847",
+   "title": "IoT-Zoo: A Container-Based Framework for Heterogeneous IoT Device Profiles and Reproducible Traffic Capture",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC)",
+   "publisher": "",
+   "authors": [
+    "Vagner E. Quincozes",
+    "Diego Kreutz",
+    "Silvio E. Quincozes"
+   ],
+   "language": "en",
+   "abstract": "The validation of networking and security solutions for the Internet of Things (IoT) requires realistic and reproducible experimental data. However, existing platforms often achieve scalability by replicating a limited set of device types, which restricts profile diversity and fails to capture the heterogeneity of real-world IoT environments. In this paper, we present IoT-Zoo, a container-based testbed designed to support reproducible experimentation through heterogeneous, dataset-driven IoT device profiles. Built upon Containernet, IoT-Zoo automates the deployment of multi-domain scenarios and supports real application protocols such as MQTT and RTSP. The platform provides a single-command interface for environment provisioning and automated traffic capture (PCAP), enabling the generation of consistent traffic baselines and reducing the operational effort required to evaluate networking and security solutions."
+  },
+  {
+   "openalex": "https://openalex.org/W7164940455",
+   "doi": "10.48550/arxiv.2606.15653",
+   "title": "IoT-Zoo: A Container-Based Framework for Heterogeneous IoT Device Profiles and Reproducible Traffic Capture",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "arXiv",
+   "publisher": "arXiv",
+   "authors": [
+    "Vagner E. Quincozes",
+    "Diego Kreutz",
+    "Silvio E. Quincozes"
+   ],
+   "language": "en",
+   "abstract": "The validation of networking and security solutions for the Internet of Things (IoT) requires realistic and reproducible experimental data. However, existing platforms often achieve scalability by replicating a limited set of device types, which restricts profile diversity and fails to capture the heterogeneity of real-world IoT environments. In this paper, we present IoT-Zoo, a container-based testbed designed to support reproducible experimentation through heterogeneous, dataset-driven IoT device profiles. Built upon Containernet, IoT-Zoo automates the deployment of multi-domain scenarios and supports real application protocols such as MQTT and RTSP. The platform provides a single-command interface for environment provisioning and automated traffic capture (PCAP), enabling the generation of consistent traffic baselines and reducing the operational effort required to evaluate networking and security solutions."
+  },
+  {
+   "openalex": "https://openalex.org/W7165121010",
+   "doi": "10.1109/icieam69213.2026.11549803",
+   "title": "Stacking Ensemble Approach to MQTT Protocol Intrusion Detection in IoT Networks",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "International Conference on Industrial Engineering, Applications and Manufacturing (ICIEAM)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Nikita S. Drozdev",
+    "Andrey F. Balaev",
+    "Natalia Yu. Khorovodova"
+   ],
+   "language": "en",
+   "abstract": "The growing number of IoT devices based on the MQTT protocol has led to increased pressure on network infrastructure. The application of machine learning (ML) in intrusion detection systems (IDS) enables the detection of zeroday network attacks. Analysis of existing research has shown that the stacking ensemble model can achieve high performance in binary threat classification. To evaluate the effectiveness of stacking in detecting various threat classes and compare it with other ML models, a study was conducted. The MQTTset dataset, containing legitimate traffic and five types of malicious traffic, was selected for model training and testing. The dataset underwent preprocessing, and significant features were selected for model construction. Seven ML models were chosen for comparative evaluation of the stacking model. Training and testing results demonstrated that the stacking model showed superior performance in terms of Accuracy, F1-Score, and Recall with macro-averaging in multi-class threat classification across six and four classes compared to classical ML models. The proposed solution offers an advanced method for enhancing network security in MQTT-based IoT infrastructures, providing reliable threat detection capabilities."
+  },
+  {
+   "openalex": "https://openalex.org/W7165526746",
+   "doi": "10.1109/access.2026.3705409",
+   "title": "MaID-Agent: A Hybrid Masqueraded Intrusion Detection System Enhanced by Agent",
+   "year": 2026,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Abhishek Chaudhary",
+    "Seongkwang Kim",
+    "Sunoh Choi"
+   ],
+   "language": "en",
+   "abstract": "The deployment of MQTT/IoT and the emergence of fine-tuned large language models (LLMs) enable a new evasion opportunity for attackers: a masquerade attack that uses a language model to generate fake-normal (F) traffic which mimics the activities of a normal broker and thereby dilutes the malicious (M) fraction seen by IDSs. Our analysis shows that existing single-modality detectors fail at representation in the presence of such camouflage and that this problem cannot be addressed merely through re-training. We formulate the fake-normal threat model and introduce MaID-Agent, a two-tier solution where in Tier-1, a multi-view representation that combines three independent features, temporal (TranAD), payload semantic (FAISS), and character-morphological (CharSVD) using an Adaptive Weighting Network (AWN) trained under an F-aware classification rule that maps both F and M instances into the same positive category. In Tier-2, we call an agent on the thin slice where there is uncertainty, resulting in F/M disambiguation and per-sensor evidence and autonomous actions including {IGNORE, BLOCK_ALERT, UPDATE_DB}. MaID-Agent is validated against seven single-modality IDSs across five seeds with respect to malicious-to-camouflage ratios ranging between 8:8 and 15:1 on MQTTSet and DDMI. While the recall performance of all the baseline detectors monotonically drops with increasing malicious-to-camouflage ratios. TranAD’s recall drops to 0.356 (MQTTSet) and 0.200 (DDMI) at ratio 15:1. MaID-Agent restores to 0.986 (MQTTSet) and 0.988 (DDMI). The recovery is due to morphology (MQTTSet) and payload semantic (DDMI) feature, a clear demonstration of the effectiveness of multimodality rather than ensembling. In the Tier-2, the agent fills the decision-to-action gap based on the verdict provided by Tier-1 at sub-100ms amortized per-packet costs. These findings highlight the importance of a combination of multimodal detection with an agent for building robust IDS systems capable of operating under new and emerging adversarial conditions, ultimately paving the way for more resilient IoT security frameworks in the face of evolving threats."
+  },
+  {
+   "openalex": "https://openalex.org/W7166290346",
+   "doi": "10.21203/rs.3.rs-9775045/v1",
+   "title": "Quantifying the Security-Performance Trade-off in Constrained IoT: A Multi-Vector MQTT Attack Framework with Hybrid Defense-in-Depth Evaluation",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "Research Square",
+   "publisher": "",
+   "authors": [
+    "Thant Zin Moe",
+    "Julia Binti Juremi",
+    "Manimegalai Rajenderan"
+   ],
+   "language": "en",
+   "abstract": "The Message Queuing Telemetry Transport (MQTT) protocol is the de facto standard for machine-to-machine (M2M) communication in Internet of Things (IoT) deployments. However, existing security research treats protocol-level vulnerabilities and physical-layer attack vectors as isolated domains, leaving a critical and unexplored intersection: the chained, multi-vector threat in which a physical Human Interface Device (HID) intrusion serves as the initial foothold for a subsequent MQTT network compromise. This paper presents a reproducible experimental framework that designs, executes, and defends against exactly this attack chain using three low-cost hardware components: a Raspberry Pi Pico (RP2040), ESP8266 NodeMCU, and Arduino UNO (ATmega328P) as a representative legacy device. Three mitigation strategies: Simple Authentication, Access Control Lists (ACLs), and Transport Layer Security v1.2 (TLS) are systematically evaluated. Results reveal that while TLS eliminates confidentiality threats, it imposes a 1,133% connection latency overhead on 32-bit devices and causes catastrophic memory exhaustion on 8-bit microcontrollers. ACLs achieve zero unauthorized injections with negligible latency impact. These findings motivate a novel Hybrid Defense-in-Depth Architecture, a Hierarchical CIA model, and a Delegated Trust Model with a Secure Edge Gateway providing empirical guidance for industrial IoT security architects and educators."
+  },
+  {
+   "openalex": "https://openalex.org/W7166551790",
+   "doi": "10.1109/tbdata.2026.3707977",
+   "title": "IIoT-VulnSet: A Comprehensive Dataset for Vulnerabilities and Attacks in Industrial IoT Protocols",
+   "year": 2026,
+   "type": "article",
+   "venue": "IEEE Transactions on Big Data",
+   "publisher": "IEEE Computer Society",
+   "authors": [
+    "Ahmed Mohamed Reda",
+    "Nour Moustafa",
+    "Erandi Lakshika"
+   ],
+   "language": "en",
+   "abstract": "The Industrial Internet of Things (IIoT) improves productivity and enables real-time monitoring across industrial systems. Nevertheless, this increased connectivity broadens the attack surface, exposing critical infrastructure controlled by IIoT to a wider range of cyber threats. Vulnerabilities in IIoT systems have serious consequences, as a flaw can disrupt production, compromise safety, or affect the stability of critical infrastructures. Consequently, there is a pressing need for efficient vulnerability assessment methods to identify and mitigate vulnerabilities in IIoT systems. A comprehensive dataset capturing the vulnerabilities of IIoT protocols is therefore indispensable, as it establishes the basis for developing and advancing robust vulnerability assessment methods. Nonetheless, existing publicly available datasets exhibit narrow protocol diversity and limited representation of vulnerabilities. This deficiency significantly constrains the development of rigorous vulnerability assessment methods for IIoT systems. To bridge this gap, we present IIoT-VulnSet, a comprehensive dataset encompassing vulnerabilities in multiple IIoT communication protocols, including Modbus, DNP3, MQTT, OPC UA, and S7 Comm. IIoT-VulnSet offers heterogeneity by incorporating diverse industrial protocols and enhances vulnerability representation by explicitly linking attack vectors to the corresponding exploited vulnerabilities, thereby enabling exhaustive and in-depth vulnerability assessment across diverse IIoT protocols. We further assessed the dataset’s utility by applying deep learning and traditional machine learning models, demonstrating its effectiveness in supporting the design and evaluation of advanced IIoT vulnerability assessment methods."
+  },
+  {
+   "openalex": "https://openalex.org/W7168238629",
+   "doi": "10.1007/s10586-026-06282-8",
+   "title": "Attention-based intrusion detection in MQTT-IoT network: a federated learning and deep reinforcement learning approach",
+   "year": 2026,
+   "type": "article",
+   "venue": "Cluster Computing",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Munmun Swain",
+    "Kamalakanta Sethi",
+    "Nikhil Tripathi"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7168658639",
+   "doi": "10.1016/j.comnet.2026.112558",
+   "title": "KMS-MQTT: Robust, efficient and lightweight key management scheme over MQTT v5.0 using cryptography and network steganography",
+   "year": 2026,
+   "type": "article",
+   "venue": "Computer Networks",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Mohammed Nafi",
+    "Pascal Poizat"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7169627907",
+   "doi": "10.1109/icicds70526.2026.11604796",
+   "title": "Secure Data Aggregation and Transmission Mechanisms in IoT Sensor–Cloud Systems: A Review Study",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "International Conference on Innovations in Cybersecurity and Data Science (ICICDS)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "M. Gokul",
+    "Natarajan Vijayaraj"
+   ],
+   "language": "en",
+   "abstract": "IoT sensor-cloud systems allow for ongoing data collection and analytics in the cloud in various applications, like Smart Cities, Healthcare, Industrial monitoring, and Energy management. They have a distributed architecture, which gives them better scalability and analytical power, but also poses a number of security concerns due to the fact that sensor data flows from resource-poor devices through gateways, brokers, edge nodes, and cloud platforms. In this review two related security areas are explored - secure data aggregation and secure data transmission. Aggregation mechanisms lower the communication overhead and ensure confidentiality, integrity and privacy in intermediate processing, whereas transmission mechanism increases the level of authentication, authorization, protection of messages and access control in the communication systems built on the broker. The security strength, computation cost, communication cost and scalability are used to compare representative mechanisms. It is seen in the review that the privacy preserving aggregation techniques like homomorphic and MPC based aggregation have more security overhead while MQTT authentication has more scalability with a narrow protection scope. Another salient finding of the study is on scalability concerns due to device growth, broker state, gateway workload, and topic growth. There are several areas of research that need to be addressed: lightweight privacy-preserving aggregation, efficient verifiable processing, scalable identity and key management, adaptive MQTT security, and standardized benchmarking."
+  },
+  {
+   "openalex": "https://openalex.org/W7203493946",
+   "doi": "10.3389/fcomp.2026.1840175",
+   "title": "Integrating explainable AI with generative models for IoT intrusion detection systems: a systematic review",
+   "year": 2026,
+   "type": "review",
+   "venue": "Frontiers in Computer Science",
+   "publisher": "Frontiers Media",
+   "authors": [
+    "Jameela Hassan",
+    "Manal Abdullah",
+    "Dania Aljeaid"
+   ],
+   "language": "en",
+   "abstract": "Introduction The rapid expansion of the Internet of Things (IoT) has increased cybersecurity exposure and highlighted limitations of intrusion detection systems (IDS), including class imbalance and inadequate representation of minority attack types. Generative models address data limitations, while explainable artificial intelligence (XAI) improves transparency; however, their joint use remains underexplored. Methods We conducted a PRISMA-guided systematic review of studies published from 2014 to 2025 and retrieved from IEEE Xplore, ACM Digital Library, SpringerLink, and ScienceDirect. Eligible studies were categorized as (i) generative augmentation pipelines, (ii) XAI-enhanced IDS models, or (iii) hybrid generative-explainable frameworks. Results Twenty-one studies were included. GANs and conditional GANs dominated generative IDS research. Approximately 39% of GAN-based and 52% of cGAN-based studies incorporated post-hoc XAI methods such as SHAP and LIME. None of the reviewed InfoGAN-based IoT IDS studies integrated formal XAI mechanisms. Discussion Existing research remains fragmented, with gaps in interpretability, cross-dataset robustness, explanation stability, real-time scalability, and deployment readiness. Future work should develop transparent, robust, and efficient generative-XAI IDS frameworks for IoT security."
+  },
+  {
+   "openalex": "https://openalex.org/W7204883179",
+   "doi": "10.1007/s44227-026-00125-z",
+   "title": "A Dynamic Game-Theoretic Trust Tree Framework for Trust-Aware Routing Against Non-Cooperative Nodes in the Internet of Things",
+   "year": 2026,
+   "type": "article",
+   "venue": "The International journal of networked and distributed computing",
+   "publisher": "Springer Nature",
+   "authors": [
+    "Mahsa Novinara",
+    "Nahideh Derakhshanfard",
+    "Ali Asghar Pourhaji Kazem",
+    "Neda Dadashkhani",
+    "Parisa Khoshvaght",
+    "Anas H. Al-Daher"
+   ],
+   "language": "en",
+   "abstract": "Routing in Internet of Things (IoT) networks becomes increasingly challenging when non-cooperative nodes participate in packet forwarding, as they reduce delivery reliability, increase communication delay, and consume network resources inefficiently. Existing trust-based and game-theoretic routing approaches generally rely on static trust evaluation or fixed hierarchical structures, limiting their ability to adapt to dynamic network conditions. To address these limitations, this paper proposes a dynamic game-theoretic trust-tree framework for trust-aware routing in IoT networks. The proposed framework constructs and continuously updates a hierarchical trust tree through a two-player bargaining game, where routing decisions are made using a trust-aware utility function that jointly considers packet forwarding reliability, residual energy, communication cost, and node trustworthiness. Unlike conventional hierarchical trust models, the proposed framework dynamically reorganizes the trust hierarchy according to node behavior, enabling adaptive parent selection and more reliable packet forwarding. The routing framework is mathematically formulated and evaluated using The ONE simulator under different network scenarios. Experimental results show that the proposed method improves the packet delivery ratio by approximately 13–16%, reduces the average end-to-end delay by nearly 18%, and decreases routing overhead by about 15% compared with representative trust-based routing approaches. These findings demonstrate that integrating dynamic trust-tree construction with game-theoretic decision-making provides an efficient, scalable, and reliable routing solution for IoT environments containing non-cooperative nodes."
+  },
+  {
+   "openalex": "https://openalex.org/W7212188852",
+   "doi": "10.2139/ssrn.7435682",
+   "title": "IoT DDoS Defense under Resource Constraints: A Structured Review of Security Performance and Deployment-resource Reporting",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "SSRN Electronic Journal",
+   "publisher": "RELX Group (Netherlands)",
+   "authors": [
+    "Aritrik Ghosh"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7212308325",
+   "doi": "10.51795/9786526531730",
+   "title": "Indústria 4.0 Soluções tecnológicas viáveis baseadas em Internet das Coisas e Inteligência Artificial",
+   "year": 2026,
+   "type": "book",
+   "venue": "Pedro e João Editores eBooks",
+   "publisher": "",
+   "authors": [
+    "Luciano Ferreira da Silva"
+   ],
+   "language": "pt",
+   "abstract": "Esta obra consiste em uma seleção dos estudos de maior destaque da Especialização em Computação Aplicada à Indústria 4.0, projeto apoiado pela SUFRAMA, com recursos da Lei nº 8.387, de 23 de 1991, no âmbito do PPI-Indústria 4.0, coordenado pelo CITS-Amazônia, aprovado pelo CAPDA/SUFRAMA e executado pelo Departamento de Ciência da Computação (DCC) da Universidade Federal de Roraima (UFRR). No total, foram 46 estudos desenvolvidos, sendo 29 da ênfase de Inteligência Artificial e 17 de Internet das Coisas. Desse universo, selecionamos 30 trabalhos, que contemplam temas de importância fundamental para subsidiar o desenvolvimento da Indústria 4.0, brasileira. Como ponto de partida, assumimos que não temos como falar em tecnologias sem pensar em conectividade e segurança. Por essa razão, abrimos o livro com os estudos sobre \"Redes e Segurança da informação\". No estudo do Capítulo 01, \"Abordagem baseada em visão computacional e análise multivariada para segurança patrimonial na Indústria 4.0\", é feita a apresentação de um sistema de vigilância inteligente para segurança patrimonial universitária, integrando Visão Computacional e análise multivariada para identificar padrões de risco. No Capítulo 02, \"Segurança na Indústria 4.0: Detecção de anomalias em redes Modbus/TCP por meio de um IDS Híbrido K-Means/DBSCAN\", foi avaliada a viabilidade de um IDS híbrido não supervisionado para detecção de anomalias industriais. Propõe-se uma arquitetura em cascata integrando K-Means e DBSCAN.No Capítulo 03, \"Resiliência cibernética na Indústria 4.0: Detecção de ataques de desfiguração via modelos Transformer\", os pesquisadores avaliaram a eficácia de modelo transformer na detecção automática de ataques de desfiguração. No Capítulo 04, \"Detecção de mensagens de phishing utilizando Random Forest e Processamento de Linguagem Natural em Ambientes da Indústria 4.0\", foi proposto um sistema inteligente para"
+  },
+  {
+   "openalex": "https://openalex.org/W7220154796",
+   "doi": "",
+   "title": "TinyLLM-Assisted Real-Time MQTT Intrusion Detection with Conformal Alerting, Cross-Attack Generalization, and Evidence-Based Forensic Narratives",
+   "year": 2026,
+   "type": "article",
+   "venue": "Journal of Information Technology and Informatics Engineering",
+   "publisher": "",
+   "authors": [
+    "Logan Smith",
+    "Diana Qi",
+    "Riley Scott",
+    "Alan Zheng"
+   ],
+   "language": "en",
+   "abstract": "MQTT intrusion detectors are often evaluated with random row partitions even when packet order and capture identifiers make those partitions optimistic. This study evaluates a leakage-aware, real-time pipeline on 222,567 labelled packets from four MQTTEEB-D acquisition loops. Nine packet fields were combined with strictly past context over 8- and 32-packet windows, while absolute time and message-order proxies were excluded. Model selection used an earlier validation interval; a separate calibration interval supported temperature scaling and split-conformal prediction sets and alert thresholds; the last 33,404 packets formed the test interval. The selected Causal HGB achieved macro-F1 0.761 (95% block-bootstrap interval 0.719–0.788) and attack-versus-legitimate AUROC 0.851. At a calibration budget of 25 false alerts per day, observed test recall was 4.3%; raw packet-level false alerts were 7.8 per day and 5-second-collapsed false incidents were 3.9 per day, normalized over the 6.1-hour test interval. Loop holdout, leave-one-attack-out, imbalance, field-corruption, drift, and leakage analyses exposed the gap between within-interval discrimination and deployment generalization. TinyLLM, defined here as a Tiny Language Layer for MQTT, paired a protocol-token SGD classifier with a deterministic evidence renderer. Across 600 audited alerts, exact slot fidelity was 100.0% with unsupported numeric-claim rate 0.0%. The resulting design joins measured detection, explicit uncertainty, and packet-verifiable forensic prose without free-form report generation."
+  },
+  {
+   "openalex": "https://openalex.org/W7221050982",
+   "doi": "10.1109/icitcom70739.2026.11714330",
+   "title": "Lightweight Adaptive Protocol-Aware Detection and Mitigation of MQTT-Based DDoS Attacks in Resource-Constrained IoT Networks",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "International Conference on Information Technology and Computing (ICITCOM)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Donovan Putra Adidarma",
+    "Febriant Pangan",
+    "Daniel Anugrah",
+    "Christopher Limawan"
+   ],
+   "language": "en",
+   "abstract": "The rapid growth in adoption of Internet of Things (IoT) has rendered Message Queuing Telemetry Transport (MQTT) as one of the most popular communication protocols. However, the inherent nature of lightweight MQTT protocol makes it vulnerable to attacks on the application layer such as Distributed Denial of Service (DDoS) attacks, which can completely bring down a constrained network. Current approaches to mitigate attacks, including Machine Learning-based and static rate limiting methods, are prone to inefficiency due to high computational cost and lack of adaptability. We present the concept of Lightweight Adaptive Detection and Mitigation, where an adaptive multi-layered approach involving a combination of three layers of detection: adaptive thresholding (using a dual Exponential Moving Average [EMA] estimator), frozen-baseline analysis with robust deviation method, and Rate-of-Change analysis, are used along with a Weighted Confidence score with mitigation, and tested using a testbed consisting of Eclipse Mosquitto and a list of DDoS attacks against MQTT. Results show superior performance of the proposed adaptive mechanism when compared to the current static rate limit approaches in terms of broker reliability and CPU/ram overhead with 40.15 percentage point improvement in recall, while keeping false positive rate minimal at 2.50%."
+  },
+  {
+   "openalex": "https://openalex.org/W7221534441",
+   "doi": "10.12720/jait.17.10.1888-1903",
+   "title": "GPU-accelerated Fine-grained Multi-class Intrusion Detection for IoMT Networks: A 51-Class Benchmark with Latency-aware Evaluation",
+   "year": 2026,
+   "type": "article",
+   "venue": "Journal of Advances in Information Technology",
+   "publisher": "Engineering and Technology Publishing",
+   "authors": [
+    "Ali Haider",
+    "Omar Bin Samin",
+    "Ammar Bathich",
+    "Haleem Farman",
+    "Sohaib Bin Altaf Khattak"
+   ],
+   "language": "en",
+   "abstract": "While this connectivity is transforming clinical care, it also presents a massive attack surface, one that is still largely unprotected, which can be exploited with Denial-of-Service (DoS) and Distributed DoS attacks and via reconnaissance, Message Queuing Telemetry (MQTT) protocol abuse, Address Resolution Protocol (ARP) spoofing, and malformed-data injection. The original test and evaluation of the Cloud-Integrated Cloud-of-Things Medical Things 2024 dataset focused only on Central Processing Unit based classifiers with two coarse taxonomies and omitted the fine-grained taxonomy of Wi-Fi/MQTT and the use of Graphics Processing Unit (GPU) based classifiers, which were not evaluated. This paper builds on these gaps by comparing six machine learning classifiers implemented using NVIDIA Rapid Analytics on Platforms in Data Science (RAPIDS) to others that are machine learning—XGBoost with Compute Unified Device Architecture (CUDA) support, and CatBoost with GPU acceleration and evaluating them against 7,160,831 training samples in all fifty-one attack classes. The accuracy, precision, recall, F1-Score, per-sample inference latency, and novel composite metric latency-adjusted accuracy index are used to evaluate performance, which combines the predictive performance with the suitability for real-time deployment in Internet of Medical Thing (IoMT) gateway scenarios. The highest accuracy (83.63%) and per-sample latency (0.0018 ms) are achieved by GPU RF, and CatBoost achieves the best detection per class with 81.24% accuracy and a weighted F1-Score of 0.807. The label-encoding vocabulary mismatch between training and test is a practically relevant failure mode that is shown to collapse XGBoost to near-random performance. The models that are linear and distance-based in nature do not perform well on the 51-class problem, indicating that non-linear ensemble models are required to discriminate between attacks in clinical IoMT environments. Overall, the findings provide a sound basis for the scalable and latency-efficient use of GPU-accelerated ensemble learning for real-time ID in IoMT systems."
+  },
+  {
+   "openalex": "https://openalex.org/W7223112953",
+   "doi": "10.5753/sbseg.2026.26912",
+   "title": "Attack-to-Defense IoT: A Physical IoT Security Testbed for Labeled Dataset Generation and Machine Learning-Based Attack Detection",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "publisher": "Brazilian Computer Society",
+   "authors": [
+    "Hebert Silva",
+    "Mateus Lopes",
+    "João Luisi",
+    "Tiago A. O. Demay",
+    "Regina Moraes"
+   ],
+   "language": "en",
+   "abstract": "The increasing adoption of Internet of Things (IoT) technologies has significantly expanded the attack surface of Cyber-Physical Systems (CPS), making realistic experimental environments essential for cybersecurity research. This work presents a low-cost and reproducible IoT cybersecurity testbed designed for realistic attack execution, multimodal labeled dataset generation, and Machine Learning (ML)-based intrusion detection. The proposed environment integrates ESP32-based embedded devices, MQTT/TLS communication, AWS cloud services, automated telemetry extraction pipelines, and supervised ML models. The infrastructure supports realistic attack scenarios including MQTT flooding, Sliver Command and Control (C2) beaconing, Denial-of-Service attacks, network scanning, and brute-force attacks against embedded services. The generated datasets combine PCAP-derived network traffic, MQTT telemetry, and sensor-generated events into a unified multimodal representation for intrusion detection experiments. Experimental results indicate that supervised ML algorithms, particularly Random Forest, are effective for detecting volumetric attacks and heterogeneous malicious traffic patterns in constrained IoT environments. The proposed platform contributes a reproducible physical infrastructure for IoT cybersecurity experimentation and establishes a foundation for future research involving Federated Learning (FL), TinyML, and distributed intrusion detection for CPS."
+  },
+  {
+   "openalex": "https://openalex.org/W7224687413",
+   "doi": "",
+   "title": "УДОСКОНАЛЕННЯ МЕТОДУ ВИЯВЛЕННЯ АТАК НА MQTT-СЕГМЕНТ IoT-МЕРЕЖІ РОЗУМНОГО БУДИНКУ З АДАПТАЦІЄЮ ДО НОВОЇ МЕРЕЖІ ЗА ЛЕГІТИМНИМ ТРАФІКОМ",
+   "year": 2026,
+   "type": "article",
+   "venue": "Cybersecurity Education Science Technique",
+   "publisher": "Borys Grinchenko Kyiv Metropolitan University",
+   "authors": [
+    "Дмитро Ніщеменко",
+    "Nataliia Salo",
+    "Kateryna Nesterenko",
+    "Сергій Мамченко"
+   ],
+   "language": "uk",
+   "abstract": "The MQTT protocol is the main means of message exchange between sensors, actuators and the gateway of a smart home, so attacks on the MQTT broker directly affect the availability and integrity of the IoT system. Known machine-learning methods for detecting such attacks report an accuracy of 99–100% when training and testing are performed on traffic from the same testbed, whereas in practice a detector is deployed in a network whose traffic was not used for training and must operate at a given false alarm rate. The paper improves the method of attack detection in the MQTT segment of an IoT network: it relies on window-level protocol features of broker traffic that do not depend on network identifiers and absolute time, and on normalising the features and the decision threshold by the legitimate traffic of the target network without using its attack labels: the features are normalised by the median and the interquartile range of legitimate calibration windows, and the threshold is set as an order statistic of their scores for the given false alarm rate. The research methodology uses four independent datasets (MQTTset, MQTT-IoT-IDS2020, MQTTEEB-D, MQTT_UAD): reproduction of known approaches under their authors' conditions, evaluation of packet features with a chronological split and in another network, and evaluation of the improved method for 12 \"training network – target network\" pairs at a false alarm rate of 1%. The improved method achieves a mean attack detection rate of 0.710 (median 0.905) versus 0.532 for threshold-only calibration, 0.549 for a detector trained only on legitimate traffic of the target network and at most 0.124 for packet features; the result holds for window sizes of 5–30 s and calibration on 10–50% of the time. The method is implemented in C as an IoT gateway module that processes traffic in 180–400 ns per packet with a 21 KB model."
+  },
+  {
+   "openalex": "https://openalex.org/W7235720183",
+   "doi": "10.48550/arxiv.2611.20812",
+   "title": "The Cybersecurity Dataset Observatory: Which Data for AI in Cybersecurity?",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "arXiv",
+   "publisher": "arXiv",
+   "authors": [
+    "Francesco Cerasuolo",
+    "Gabriele Mangiacapre",
+    "Antonio Pescapè"
+   ],
+   "language": "en",
+   "abstract": "AI is increasingly used for cybersecurity tasks such as intrusion and malware detection, in enterprise, industrial, vehicular and mobile networks. Its effectiveness depends on data: models need representative network traffic, both to be trained and to be evaluated realistically. Public datasets of cybersecurity network traffic, however, are scattered across laboratory pages, repositories and aggregators, and are continuously released, corrected and withdrawn: 92 of the 234 datasets we catalog were released in 2023 or later. At this pace, surveys that list them are outdated soon after publication, since they describe the field only as it was when they were written. We present the Cybersecurity dataset observatory, a public and continuously updated catalog of cybersecurity datasets based on network traffic. New datasets are added as they are found or submitted, every record is periodically re-checked against its original source, to which it links rather than hosting the data, and every change is recorded in a public change log. This paper documents the first release: we define a traffic-centered scope and a seven-axis taxonomy, and review 234 datasets (204 original captures and 30 derivatives) across 14 domains. The review shows a field that grows quickly but unevenly, where 91 datasets distribute only processed records, a few laboratories produce a large share of the data, and UAV, wireless and V2X networks have little public evidence, while 5G has few real captures. We then relate the catalog to common uses in AI research, outline a procedure for selecting datasets, and discuss benchmark pitfalls and open gaps."
+  },
+  {
+   "openalex": "https://openalex.org/W7236694469",
+   "doi": "10.1016/j.adhoc.2026.104497",
+   "title": "Leakage-aware protocol-gated temporal intrusion detection with shortcut control and prototype reliability for Message Queuing Telemetry Transport",
+   "year": 2026,
+   "type": "article",
+   "venue": "Ad Hoc Networks",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Muhammad Mudasira",
+    "Kamran Ahmad Awan",
+    "Faten  Sae Alamri",
+    "Abeer Rashad Mirdad",
+    "Tanzila Saba"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7238821885",
+   "doi": "10.1038/s41598-026-80251-4",
+   "title": "Training-free statistical detection of MQTT DoS/DDoS attacks using Hellinger distance",
+   "year": 2026,
+   "type": "article",
+   "venue": "Scientific Reports",
+   "publisher": "Nature Portfolio",
+   "authors": [
+    "Kolusu Sunitha",
+    "Kareemulla Shaik"
+   ],
+   "language": "en",
+   "abstract": "Message queuing telemetry transport (MQTT) is very popular in Internet of Things (IoT) applications due to its lightweight publish-subscribe model and minimal communication overhead. But, the broker-centric architecture of MQTT results in its susceptibility to denial-of-service (DoS) and distributed denial-of-service (DDoS) attacks. Current detection methods are primarily based on sequence modeling or machine learning methods that require labeled data, intensive training and the adaptation of the models to changing attack patterns. This paper suggests a light-weight statistical framework for detecting MQTT DoS/DDoS attacks by using probability distribution modelling and Hellinger distances. The proposed framework builds on a baseline communication profile based on a simple subset of non-particularly critical MQTT traffic and detects anomalous behavior based on distributional deviations in MQTT control-message types over a set observation window. A threshold for distinguishing normal and malicious traffic is provided and is adaptive, based on percentile. The framework is tested with the publicly available DoS-DDoS MQTT-IoT dataset, which contains several attack variants – such as Basic CONNECT flooding, Delayed CONNECT flooding, WILL payload flooding, and Invalid Subscription flooding. Experimental results prove the statistical separation of normal traffic and attack traffic with high detection accuracy, perfect recall and low false-positive rate results. Additionally, the proposed framework is further tested with the Cross-dataset validation testing performed on the MQTTset dataset, showing the robustness of the proposed framework in different MQTT environments. In addition, the developed framework is light on computation and can be easily deployed in real-time in resource-constrained IoT applications due to the absence of model training."
+  },
+  {
+   "openalex": "https://openalex.org/W7241594087",
+   "doi": "10.1016/j.adhoc.2026.104508",
+   "title": "Fed-MQTT: A calibrated, gradient-free federated learning framework for secure and scalable IIoT threat detection",
+   "year": 2026,
+   "type": "article",
+   "venue": "Ad Hoc Networks",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Hamza Allaga",
+    "Abderrazak Farchane",
+    "Mohamed Biniz"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7242571835",
+   "doi": "10.23919/cnsm71600.2026.11814955",
+   "title": "Is Network Traffic Classification a Solved Problem? Duplication, Ceilings, and the Illusion of Progress",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "International Conference on Network and Service Management (CNSM)",
+   "publisher": "",
+   "authors": [
+    "Kamil Jeřábek",
+    "Josef Koumar",
+    "Jan Luxemburk",
+    "Richard Plný",
+    "Jaroslav Pešek",
+    "Karel Hynek"
+   ],
+   "language": "en",
+   "abstract": "Network traffic classification has converged on packet-sequence features as its standard input, and deep learning methods routinely report near-perfect accuracy on widely used benchmarks. Yet a trivial 1-nearest-neighbour (1-NN) baseline on raw packet sequences remains competitive with these sophisticated methods. Across 19 datasets, we trace this to pervasive duplication of raw packet sequences. Identical samples within the same class let the baseline succeed by retrieval rather than generalization, while identical samples across different classes make perfect classification structurally impossible. We propose two dataset-level metrics, the Maximum Achievable Accuracy, which bounds attainable accuracy from above, and the Minimal False Positive Rate, which bounds false positives from below. The phenomenon appears in real-world traffic, persists across statistical feature sets, and is not resolved by methodological adjustments. Much of what the field has treated as progress is measurement against ceilings that were never systematically characterized. We argue these metrics should be reported along-side accuracy, so that solved tasks can be distinguished from structurally bounded ones."
+  }
+ ]
+}

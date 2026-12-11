@@ -1,0 +1,5 @@
+# IEEE Xplore exports and the merged records of search A hold IEEE abstracts. IEEE terms do not allow
+# redistributing them, so these files stay on the team machine (scripts/README.md).
+ieee_ris/
+A_ieee.json
+A_merged.json

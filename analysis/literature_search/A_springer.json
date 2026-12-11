@@ -1,0 +1,22 @@
+{
+ "source": "SpringerLink",
+ "query": "title: federated AND \"intrusion detection\" AND (GAN OR GANs OR \"generative adversarial\" OR VAE OR \"variational autoencoder\" OR \"variational auto-encoder\" OR diffusion OR \"generative model\" OR \"generative AI\" OR synthetic OR augmentation); dateFrom 2022, dateTo 2026",
+ "url": "https://link.springer.com/search?advancedSearch=true&sortBy=relevance&query=&title=federated+AND+%22intrusion+detection%22+AND+%28GAN+OR+GANs+OR+%22generative+adversarial%22+OR+VAE+OR+%22variational+autoencoder%22+OR+%22variational+auto-encoder%22+OR+diffusion+OR+%22generative+model%22+OR+%22generative+AI%22+OR+synthetic+OR+augmentation%29&contributor=&journal=&dateFrom=2022&dateTo=2026",
+ "run_at": "2026-12-11",
+ "count": 13,
+ "records": [
+  {"doi": "10.1007/s42979-025-04531-y", "title": "Federated Intrusion Detection in IoT with Local Data Augmentation Using Wasserstein GANs", "year": 2025, "venue": "SN Computer Science", "abstract": ""},
+  {"doi": "10.1038/s41598-026-78386-5", "title": "FedMLP-GAN based blockchain integrated federated intrusion detection for secure metaverse environments", "year": 2026, "venue": "Scientific Reports", "abstract": ""},
+  {"doi": "10.1038/s41598-025-28560-y", "title": "BHFVAL: Block chain-Enabled Hierarchical Federated Variational Auto encoder Framework for Secure Intrusion Detection in Vehicular Networks", "year": 2025, "venue": "Scientific Reports", "abstract": ""},
+  {"doi": "10.1007/s11235-024-01237-z", "title": "Securing Fog-enabled IoT: federated learning and generative adversarial networks for intrusion detection", "year": 2025, "venue": "Telecommunication Systems", "abstract": ""},
+  {"doi": "10.1007/978-981-97-9613-7_16", "title": "FLGAN-IDS: Intrusion Detection Using GANs with Federated Learning", "year": 2025, "venue": "Intelligent Systems and Data Science", "abstract": ""},
+  {"doi": "10.1038/s41598-026-40763-5", "title": "Federated learning-powered real-time behavioral intrusion detection leveraging LSTM, attention, GANs, and large language models", "year": 2026, "venue": "Scientific Reports", "abstract": ""},
+  {"doi": "10.1007/s11036-024-02435-4", "title": "Intrusion Detection with Federated Learning and Conditional Generative Adversarial Network in Satellite-Terrestrial Integrated Networks", "year": 2024, "venue": "Mobile Networks and Applications", "abstract": ""},
+  {"doi": "10.1007/s10586-026-06538-3", "title": "FedCAMP-IDS: a federated cluster-aware memory-augmented prototypical network for intrusion detection in heterogeneous IoT environments", "year": 2026, "venue": "Cluster Computing", "abstract": ""},
+  {"doi": "10.1038/s41598-026-54748-x", "title": "A novel intrusion detection system for IIoT in 5G networks using attention-augmented federated learning and lightweight transformer architectures", "year": 2026, "venue": "Scientific Reports", "abstract": ""},
+  {"doi": "10.1007/978-981-92-6834-4_4", "title": "CTD-Fed: A Conditional Tabular Diffusion Data Augmentation Method for Federated Intrusion Detection in Satellite Networks", "year": 2027, "venue": "Information and Communications Security", "abstract": ""},
+  {"doi": "10.1007/s00521-026-11845-2", "title": "Multi-modal class-aware curriculum federated learning fusion for advanced intrusion detection using conditional generative augmentation and real-time neural optimization", "year": 2026, "venue": "Neural Computing and Applications", "abstract": ""},
+  {"doi": "10.1007/978-3-031-21280-2_20", "title": "Federated Intrusion Detection on Non-IID Data for IIoT Networks Using Generative Adversarial Networks and Reinforcement Learning", "year": 2022, "venue": "Information Security Practice and Experience", "abstract": ""},
+  {"doi": "10.1007/978-981-96-4285-4_33", "title": "SeFed-IDS: A Collaborative Intrusion Detection System Utilizing Semi-Supervised Federated Learning and Data Augmentation", "year": 2025, "venue": "Information and Communication Technology", "abstract": ""}
+ ]
+}

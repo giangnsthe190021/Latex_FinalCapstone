@@ -1,0 +1,91 @@
+# Search A, title and abstract screening, records A091-A180 (codes as in A_screen_ta_1.txt)
+A091 inc  conditional generative augmentation in curriculum FL (title; no abstract)
+A092 exc:R3 adversarial augmentation, no generative model
+A093 inc  self-attentive VAE classifier in FL
+A094 exc:R5 cGAN only as a privacy attack for evaluation
+A095 chk  clustering federated model with adversarial samples (no abstract)
+A096 exc:R1 book chapter overview
+A097 chk  generator for zero-data distillation: where it is trained not stated
+A098 chk  GAN-generated inputs against poisoning: generator role not stated (no abstract)
+A099 inc  CGANs with foundation models in FL
+A100 inc  generative augmentation in federated UAV IDS
+A101 exc:R3 interpolation and ADASYN, no generative model
+A102 exc:R1 dissertation
+A103 chk  privacy-preserving federated NIDS (no abstract)
+A104 exc:R3 synthetic dataset, no generative model trained by clients
+A105 exc:R3 synthetic challenge data, no generative model
+A106 chk  federated deep reinforcement learning IDS (no abstract)
+A107 exc:R3 synthetic flows for experiments, no generative model
+A108 chk  "federated augmentation": method not stated
+A109 exc:R3 SMOTE
+A110 chk  shared pre-trained VAE: whether clients train it not stated
+A111 chk  secure aggregation with GAN-based minority synthesis: role of the GAN to check
+A112 inc  adversarial autoencoder in federated IDS (no abstract)
+A113 exc:R3 weak and strong augmentation, no generative model
+A114 chk  GAN generates unseen test data: where it is trained not stated
+A115 exc:R3 SMOTE
+A116 chk  deep learning and generative AI anomaly detection (no abstract): federation unknown
+A117 exc:R3 no generative model
+A118 exc:R3 no generative model
+A119 exc:R3 synthetic probe inputs, no generative model trained
+A120 exc:R3 SMOTE-ENN
+A121 chk  federated GNN IDS (no abstract)
+A122 inc  federated VAE with knowledge distillation
+A123 inc  external-classifier GAN in federated distillation
+A124 chk  GAN-based adversarial defence: whether clients train it not stated
+A125 exc:R1 book chapter
+A126 inc  FL with normalising flows (title; no abstract)
+A127 chk  distributed learning and deep generative techniques (no abstract): federation unknown
+A128 inc  GAN-generated attack data with FL
+A129 exc:R1 software package
+A130 exc:R3 SMOTE
+A131 exc:R3 plain autoencoder-GRU detector
+A132 exc:R3 SMOTE with homomorphic encryption, no generative model
+A133 exc:R3 injected synthetic scenarios, no generative model
+A134 chk  GAN data balancing in UAV swarm IDS: federation not stated
+A135 exc:R3 mixup
+A136 exc:R3 no generative model
+A137 inc  GAN synthetic data in distillation-based FL
+A138 exc:R3 no generative model
+A139 chk  participant selection for federated IDS (no abstract)
+A140 exc:R3 LIME synthetic validation data
+A141 exc:R1 synthetic illustrative outcomes, no empirical evaluation
+A142 exc:R1 placeholder results stated as synthetic examples
+A143 exc:R3 no generative model
+A144 chk  fuzzy trust with federated ML (no abstract)
+A145 exc:R3 no generative model
+A146 exc:R3 SMOTE
+A147 exc:R3 no generative model
+A148 chk  federated cloud IDS with transfer learning (no abstract)
+A149 exc:R3 no generative model
+A150 exc:R3 memory-augmented prototypical network, no generative model (title; no abstract)
+A151 inc  VAE in hybrid federated classifier
+A152 chk  "VAE-ready export": use of a VAE not stated
+A153 inc  autoencoder-GAN zero-day detector in FL
+A154 exc:R3 synthetic anchors, no generative model
+A155 exc:R3 SMOTE
+A156 exc:R1 survey
+A157 exc:R3 no generative model
+A158 inc  GAN with FL, DP and blockchain
+A159 chk  federated continual learning on HIKARI (no abstract)
+A160 exc:R1 book chapter
+A161 exc:R1 review
+A162 inc  VAEs generate threat data at each domain
+A163 exc:R1 survey
+A164 inc  VAE with federated DP
+A165 chk  AI-driven IDPS (no abstract)
+A166 chk  generative AI in federated routing optimisation: link to attack detection not clear
+A167 exc:R1 review
+A168 exc:R1 review
+A169 chk  generative AI real-time IDPS: federation not stated
+A170 exc:R1 dissertation
+A171 exc:R1 survey
+A172 exc:R1 review
+A173 exc:R1 retraction notice
+A174 chk  LLM agent synthetic traffic for federated edge security: whether clients generate not stated
+A175 inc  FL with Exchange-GAN synthetic samples
+A176 exc:R3 no generative model
+A177 exc:R3 no generative model
+A178 inc  GAN augmentation with blockchain FL
+A179 exc:R1 review
+A180 chk  LLM adversary twin synthetic traffic in federated training: who generates not stated

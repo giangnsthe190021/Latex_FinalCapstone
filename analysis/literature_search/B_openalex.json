@@ -1,0 +1,883 @@
+{
+ "source": "OpenAlex",
+ "filter": "title_and_abstract.search:(\"differential privacy\" OR \"differentially private\") AND (\"synthetic data\" OR \"data synthesis\" OR \"synthetic tabular\" OR \"data release\" OR \"synthetic dataset\") AND (federated OR distributed OR \"multi-party\" OR multiparty OR \"vertically partitioned\" OR \"horizontally partitioned\") AND (marginal OR marginals OR \"graphical model\" OR PrivBayes OR \"Private-PGM\" OR MST OR AIM OR PrivSyn OR \"Bayesian network\"),publication_year:2019-2026",
+ "run_at": "2026-12-10T21:29:52+00:00",
+ "count": 54,
+ "records": [
+  {
+   "openalex": "https://openalex.org/W4413473596",
+   "doi": "10.1007/978-3-032-02088-8_7",
+   "title": "MRF-JOIN: Differentially Private Vertical Data Synthesis via Federated Marginal Join on Shared Attributes",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "Lecture notes in computer science",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Marin Matsumoto",
+    "Tsubasa Takahashi",
+    "Shun Takagi",
+    "Masato Oguchi"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4401863357",
+   "doi": "10.1145/3637528.3671771",
+   "title": "VertiMRF: Differentially Private Vertical Federated Data Synthesis",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+   "publisher": "Association for Computing Machinery",
+   "authors": [
+    "Fangyuan Zhao",
+    "Zitao Li",
+    "Xuebin Ren",
+    "Bolin Ding",
+    "Shusen Yang",
+    "Yaliang Li"
+   ],
+   "language": "en",
+   "abstract": "Data synthesis is a promising solution to share data for various downstream analytic tasks without exposing raw data. However, without a theoretical privacy guarantee, a synthetic dataset would still leak some sensitive information in raw data. As a countermeasure, differential privacy is widely adopted to safeguard data synthesis by strictly limiting the released information. This technique is advantageous yet presents significant challenges in the vertical federated setting, where data attributes are distributed among different data parties. The main challenge lies in maintaining privacy while efficiently and precisely reconstructing the correlation between attributes. In this paper, we propose a novel algorithm called VertiMRF, designed explicitly for generating synthetic data in the vertical setting and providing differential privacy protection for all information shared from data parties. We introduce techniques based on the Flajolet-Martin (FM) sketch for encoding local data satisfying differential privacy and estimating cross-party marginals. We provide theoretical privacy and utility proof for encoding in this multi-attribute data. Collecting the locally generated private Markov Random Field (MRF) and the sketches, a central server can reconstruct a global MRF, maintaining the most useful information. Two critical techniques introduced in our VertiMRF are dimension reduction and consistency enforcement, preventing the noise of FM sketch from overwhelming the information of attributes with large domain sizes when building the global MRF. These two techniques allow flexible and inconsistent binning strategies of local private MRF and the data sketching module, which can preserve information to the greatest extent. We conduct extensive experiments on four real-world datasets to evaluate the effectiveness of VertiMRF. End-to-end comparisons demonstrate the superiority of VertiMRF."
+  },
+  {
+   "openalex": "https://openalex.org/W2921450191",
+   "doi": "10.1109/tdsc.2019.2905237",
+   "title": "Differentially Private Publication of Vertically Partitioned Data",
+   "year": 2019,
+   "type": "article",
+   "venue": "IEEE Transactions on Dependable and Secure Computing",
+   "publisher": "IEEE Computer Society",
+   "authors": [
+    "Peng Tang",
+    "Xiang Cheng",
+    "Sen Su",
+    "Rui Chen",
+    "Huaxi Shao"
+   ],
+   "language": "en",
+   "abstract": "In this paper, we study the problem of publishing vertically partitioned data under differential privacy, where different attributes of the same set of individuals are held by multiple parties. In this setting, with the assistance of a semi-trusted curator, the involved parties aim to collectively generate an integrated dataset while satisfying differential privacy for each local dataset. Based on the latent tree model (LTM), we present a differentially private latent tree (DPLT) approach, which is, to the best of our knowledge, the first approach to solving this challenging problem. In DPLT, the parties and the curator collaboratively identify the latent tree that best approximates the joint distribution of the integrated dataset, from which a synthetic dataset can be generated. The fundamental advantage of adopting LTM is that we can use the connections between a small number of latent attributes derived from each local dataset to capture the cross-dataset dependencies of the observed attributes in all local datasets such that the joint distribution of the integrated dataset can be learned with little injected noise and low computation and communication costs. DPLT is backed up by a series of novel techniques, including two-phase latent attribute generation (TLAG), tree index based correlation quantification (TICQ) and distributed Laplace perturbation protocol (DLPP). Extensive experiments on real datasets demonstrate that DPLT offers desirable data utility with low computation and communication costs."
+  },
+  {
+   "openalex": "https://openalex.org/W4408793902",
+   "doi": "10.1109/swc62898.2024.00350",
+   "title": "Distributed Data Synthesis under Local Differential Privacy",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "IEEE Smart World Congress (SWC)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Xiaoguang Li",
+    "Haonan Yan",
+    "Qingwen Li",
+    "Hui Li",
+    "Fenghua Li"
+   ],
+   "language": "en",
+   "abstract": "Local Differential Privacy (LDP) has emerged as a cornerstone for safeguarding privacy in data analysis, enabling robust statistical inference without the need for a trusted intermediary. However, current LDP methods often lack scalability and applicability beyond specific tasks. In response, we propose a novel approach for locally differentially private data synthesis. Our method extracts representative marginals from user data to construct synthetic datasets that maintain statistical fidelity while adhering to differential privacy constraints. A primary challenge lies in selecting meaningful marginals and minimizing noise in LDP mechanisms tailored to domain size of each marginal. To tackle this, we employ a sliding overlapping window technique to effectively capture low-degree marginals that encapsulate critical dataset attributes. Furthermore, we adaptively utilize categorical frequency oracles (CFOs) to estimate marginal frequencies based on their respective domain sizes, thereby reducing noise levels and maintain data utility. Empirical evaluations on real-world datasets, including Twitter and Adult datasets, underscore the efficacy of our approach in preserving data utility across a spectrum of fundamental statistical tasks."
+  },
+  {
+   "openalex": "https://openalex.org/W7161600111",
+   "doi": "10.1145/3802072",
+   "title": "HeteroFedSyn: Differentially Private Tabular Data Synthesis for Heterogeneous Federated Settings",
+   "year": 2026,
+   "type": "article",
+   "venue": "Proceedings of the ACM on Management of Data",
+   "publisher": "Association for Computing Machinery",
+   "authors": [
+    "Xiaochen Li",
+    "Fengyu Gao",
+    "Xizixiang Wei",
+    "Tianhao Wang",
+    "Cong Shen",
+    "Jing Yang"
+   ],
+   "language": "en",
+   "abstract": "Traditional Differential Privacy (DP) mechanisms are typically tailored to specific analysis tasks, which limits the reusability of protected data. DP tabular data synthesis overcomes this by generating synthetic datasets that can be shared for arbitrary downstream tasks. However, existing synthesis methods predominantly assume centralized or local settings and overlook the more practical horizontal federated scenario. Naïvely synthesizing data locally or perturbing individual records either produces biased mixtures or introduces excessive noise, especially under heterogeneous data distributions across participants. We propose HeteroFedSyn, the first DP tabular data synthesis framework designed specifically for the horizontal federated setting. Built upon the PrivSyn paradigm of 2-way marginal–based synthesis, HeteroFedSyn introduces three key innovations for distributed marginal selection: (i) an l 2 -based dependency metric with random projection for noise-efficient correlation measurement, (ii) an unbiased estimator to correct multiplicative noise, and (iii) an adaptive selection strategy that dynamically updates dependency scores to avoid redundancy. Extensive experiments on range queries, Wasserstein fidelity, and machine learning tasks show that, despite the increased noise inherent to federated execution, HeteroFedSyn achieves utility comparable to centralized synthesis. Our code is open-sourced via the link."
+  },
+  {
+   "openalex": "https://openalex.org/W4401857069",
+   "doi": "10.1145/3637528.3671990",
+   "title": "FLAIM: AIM-based Synthetic Data Generation in the Federated Setting",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+   "publisher": "Association for Computing Machinery",
+   "authors": [
+    "Samuel Maddock",
+    "Graham Cormode",
+    "Carsten R. Maple"
+   ],
+   "language": "en",
+   "abstract": "Preserving individual privacy while enabling collaborative data sharing is crucial for organizations. Synthetic data generation is one solution, producing artificial data that mirrors the statistical properties of private data. While numerous techniques have been devised under differential privacy, they predominantly assume data is centralized. However, data is often distributed across multiple clients in a federated manner. In this work, we initiate the study of federated synthetic tabular data generation. Building upon a SOTA central method known as AIM, we present DistAIM and FLAIM. We first show that it is straightforward to distribute AIM, extending a recent approach based on secure multi-party computation which necessitates additional overhead, making it less suited to federated scenarios. We then demonstrate that naively federating AIM can lead to substantial degradation in utility under the presence of heterogeneity. To mitigate both issues, we propose an augmented FLAIM approach that maintains a private proxy of heterogeneity. We simulate our methods across a range of benchmark datasets under different degrees of heterogeneity and show we can improve utility while reducing overhead."
+  },
+  {
+   "openalex": "https://openalex.org/W2944088346",
+   "doi": "10.1109/tkde.2019.2906610",
+   "title": "Multi-Party High-Dimensional Data Publishing Under Differential Privacy",
+   "year": 2019,
+   "type": "article",
+   "venue": "IEEE Transactions on Knowledge and Data Engineering",
+   "publisher": "IEEE Computer Society",
+   "authors": [
+    "Xiang Cheng",
+    "Peng Tang",
+    "Sen Su",
+    "Rui Chen",
+    "Zequn Wu",
+    "Binyuan Zhu"
+   ],
+   "language": "en",
+   "abstract": "In this paper, we study the problem of publishing high-dimensional data in a distributed multi-party environment under differential privacy. In particular, with the assistance of a semi-trusted curator, the parties (i.e., local data owners) collectively generate a synthetic integrated dataset while satisfying ε-differential privacy. To solve this problem, we present a differentially private sequential update of Bayesian network (DP-SUBN) approach. In DP-SUBN, the parties and the curator collaboratively identify the Bayesian network N that best fits the integrated dataset in a sequential manner, from which a synthetic dataset can then be generated. The fundamental advantage of adopting the sequential update manner is that the parties can treat the intermediate results provided by previous parties as their prior knowledge to direct how to learn N. The core of DP-SUBN is the construction of the search frontier, which can be seen as a priori knowledge to guide the parties to update N. By exploiting the correlations of attribute pairs, we propose exact and heuristic methods to construct the search frontier. In particular, to privately quantify the correlations of attribute pairs without introducing too much noise, we first put forward a non-overlapping covering design (NOCD) method, and then devise a dynamic programming method for determining the optimal parameters used in NOCD. Through privacy analysis, we show that DP-SUBN satisfies ε-differential privacy. Extensive experiments on real datasets demonstrate that DP-SUBN offers desirable data utility with low communication cost."
+  },
+  {
+   "openalex": "https://openalex.org/W4399668540",
+   "doi": "10.1186/s12911-024-02563-7",
+   "title": "Collaborative learning from distributed data with differentially private synthetic data",
+   "year": 2024,
+   "type": "article",
+   "venue": "BMC Medical Informatics and Decision Making",
+   "publisher": "BioMed Central",
+   "authors": [
+    "Lukas Prediger",
+    "Joonas Jälkö",
+    "Antti Honkela",
+    "Samuel Kaski"
+   ],
+   "language": "en",
+   "abstract": "BACKGROUND: Consider a setting where multiple parties holding sensitive data aim to collaboratively learn population level statistics, but pooling the sensitive data sets is not possible due to privacy concerns and parties are unable to engage in centrally coordinated joint computation. We study the feasibility of combining privacy preserving synthetic data sets in place of the original data for collaborative learning on real-world health data from the UK Biobank. METHODS: We perform an empirical evaluation based on an existing prospective cohort study from the literature. Multiple parties were simulated by splitting the UK Biobank cohort along assessment centers, for which we generate synthetic data using differentially private generative modelling techniques. We then apply the original study's Poisson regression analysis on the combined synthetic data sets and evaluate the effects of 1) the size of local data set, 2) the number of participating parties, and 3) local shifts in distributions, on the obtained likelihood scores. RESULTS: We discover that parties engaging in the collaborative learning via shared synthetic data obtain more accurate estimates of the regression parameters compared to using only their local data. This finding extends to the difficult case of small heterogeneous data sets. Furthermore, the more parties participate, the larger and more consistent the improvements become up to a certain limit. Finally, we find that data sharing can especially help parties whose data contain underrepresented groups to perform better-adjusted analysis for said groups. CONCLUSIONS: Based on our results we conclude that sharing of synthetic data is a viable method for enabling learning from sensitive data without violating privacy constraints even if individual data sets are small or do not represent the overall population well. Lack of access to distributed sensitive data is often a bottleneck in biomedical research, which our study shows can be alleviated with privacy-preserving collaborative learning methods."
+  },
+  {
+   "openalex": "https://openalex.org/W4399197998",
+   "doi": "10.48550/arxiv.2405.18670",
+   "title": "Differentially Private Synthetic Data Generation for Relational Databases",
+   "year": 2024,
+   "type": "preprint",
+   "venue": "arXiv",
+   "publisher": "arXiv",
+   "authors": [
+    "Kaveh Alim",
+    "Hao Wang",
+    "Ojas Gulati",
+    "Akash Srivastava",
+    "Navid Azizan"
+   ],
+   "language": "en",
+   "abstract": "Existing differentially private (DP) synthetic data generation mechanisms typically assume a single-source table. In practice, data is often distributed across multiple tables with relationships across tables. In this paper, we introduce the first-of-its-kind algorithm that can be combined with any existing DP mechanisms to generate synthetic relational databases. Our algorithm iteratively refines the relationship between individual synthetic tables to minimize their approximation errors in terms of low-order marginal distributions while maintaining referential integrity. This algorithm eliminates the need to flatten a relational database into a master table (saving space), operates efficiently (saving time), and scales effectively to high-dimensional data. We provide both DP and theoretical utility guarantees for our algorithm. Through numerical experiments on real-world datasets, we demonstrate the effectiveness of our method in preserving fidelity to the original data."
+  },
+  {
+   "openalex": "https://openalex.org/W7113487788",
+   "doi": "",
+   "title": "Differentially Private Synthetic Data Generation for Relational Databases",
+   "year": 2025,
+   "type": "dissertation",
+   "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+   "publisher": "Massachusetts Institute of Technology",
+   "authors": [
+    "Alimohammadi, Kaveh"
+   ],
+   "language": "en",
+   "abstract": "Existing differentially private (DP) synthetic data generation mechanisms typically assume a single-source table. In practice, data is often distributed across multiple tables with relationships across tables. This study presents the first-of-its-kind algorithm that can be combined with \\emph{any} existing DP mechanisms to generate synthetic relational databases. The algorithm iteratively refines the relationship between individual synthetic tables to minimize their approximation errors in terms of low-order marginal distributions while maintaining referential integrity; consequently eliminates the need to flatten a relational database into a master table (saving space), operates efficiently (saving time), and scales effectively to high-dimensional data. We provide both DP and theoretical utility guarantees for our algorithm. Through numerical experiments on real-world datasets, we demonstrate the effectiveness of our method in preserving fidelity to the original data."
+  },
+  {
+   "openalex": "https://openalex.org/W3133772748",
+   "doi": "10.1093/jssam/smac007",
+   "title": "Improving the Utility of Poisson-Distributed, Differentially Private Synthetic Data Via Prior Predictive Truncation with an Application to CDC WONDER",
+   "year": 2022,
+   "type": "article",
+   "venue": "Journal of Survey Statistics and Methodology",
+   "publisher": "Oxford University Press",
+   "authors": [
+    "Harrison S. Quick"
+   ],
+   "language": "en",
+   "abstract": "CDC WONDER is a web-based tool for the dissemination of epidemiologic data collected by the National Vital Statistics System. While CDC WONDER has built-in privacy protections, they do not satisfy formal privacy protections such as differential privacy and thus are susceptible to targeted attacks. Given the importance of making high-quality public health data publicly available while preserving the privacy of the underlying data subjects, we aim to improve the utility of a recently developed approach for generating Poisson-distributed, differentially private synthetic data by using publicly available information to truncate the range of the synthetic data. Specifically, we utilize county-level population information from the US Census Bureau and national death reports produced by the CDC to inform prior distributions on county-level death rates and infer reasonable ranges for Poisson-distributed, county-level death counts. In doing so, the requirements for satisfying differential privacy for a given privacy budget can be reduced by several orders of magnitude, thereby leading to substantial improvements in utility. To illustrate our proposed approach, we consider a dataset comprised of over 26,000 cancer-related deaths from the Commonwealth of Pennsylvania belonging to over 47,000 combinations of cause-of-death and demographic variables such as age, race, sex, and county-of-residence and demonstrate the proposed framework’s ability to preserve features such as geographic, urban/rural, and racial disparities present in the true data."
+  },
+  {
+   "openalex": "https://openalex.org/W7206154913",
+   "doi": "10.1109/access.2026.3729715",
+   "title": "FedCVDSyn: Federated Generation of Synthetic Tabular Healthcare Data for Privacy-Preserving Cardiovascular Research",
+   "year": 2026,
+   "type": "article",
+   "venue": "IEEE Access",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Debyanshu Tiwari",
+    "Mansi Sharma",
+    "Anil Singh"
+   ],
+   "language": "en",
+   "abstract": "Cardiovascular disease (CVD) is a global leading cause of death, but challenges exist in developing strong predictive models due to stringent privacy guidelines and fragmented healthcare data systems. Federated learning and synthetic data production provide two promising options for privacy-preserving solutions; however, most current implementations focus on such distinct aims as federated optimization, differential privacy, or the utility of synthetic data without guaranteeing clinical plausibility or adversarial privacy auditing. To address these issues, it proposes FedCVDSyn, an integrated, multi-objective methodology that generates clinically plausible, privacy-preserving synthetic cardiovascular data across simulated federated clients. The proposed methodology employs Conditional Tabular Generative Adversarial Networks (CT-GANs) that learn collaboratively using Federated Averaging and adaptive differential privacy budgeting without having to transmit actual patient data to other sites. Additionally, source data is screened for clinical rule-compliance using rules derived from the ACC/AHA and ADA guidelines, and Rényi differential privacy accounting is used as an approximate privacy accounting method. Experimental evaluation against four simulated clients of varying data volume demonstrates high statistical fidelity (Wasserstein Distance of 0.0362) and nearly random membership inference attack performance (AUC$= 0.4945 \\pm 0.0231$). The synthesized data has also achieved a clinical plausibility rating of 0.9993, indicating the ability of FedCVDSyn to produce secure, clinically plausible cardiovascular data."
+  },
+  {
+   "openalex": "https://openalex.org/W4411447255",
+   "doi": "10.1109/percomworkshops65533.2025.00159",
+   "title": "Efficient Privacy-Preserving Data Annotation via Active PrivBayes Synthetic Data Generation",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "IEEE International Conference on Pervasive Computing and Communications Workshops (PerCom Workshops)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Osamu Saisho",
+    "Takayuki Miura",
+    "Kazuki Iwahana",
+    "Masanobu Kii",
+    "Rina Okada"
+   ],
+   "language": "en",
+   "abstract": "Human involvement is essential for building training datasets and AI models, especially in pervasive computing where sensitive real-world data are used for novel applications. Data annotation is typically performed by humans to prepare data for AI applications. While privacy-preserving techniques such as federated learning and secure computation have been widely studied for AI training and inference, they do not cover the entire AI lifecycle or address human-data interaction. This study pro-poses and demonstrates a method for efficient privacy-preserving human annotation using synthetic data generation integrated with both active learning and differential privacy. Specifically, the method iteratively generates synthetic data containing only explanatory variables from real-world data with differential privacy guarantees, incorporating the acquisition function from active learning into the generation process. Experimental results demonstrate that the proposed method improves the efficiency of human annotation work compared to a simple combination of existing methods. Moreover, it overcomes the trade-off between privacy preservation and AI model performance, achieving both stricter privacy guarantees and higher model accuracy."
+  },
+  {
+   "openalex": "https://openalex.org/W7115005359",
+   "doi": "10.5281/zenodo.17909565",
+   "title": "Distributed Synthesis of Differentially Private Tabular Datasets",
+   "year": 2025,
+   "type": "software",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "publisher": "European Organization for Nuclear Research",
+   "authors": [
+    "Fu, Yucheng"
+   ],
+   "language": "en",
+   "abstract": "Source code for the paper ''Distributed Synthesis of Differentially Private Tabular Datasets'' (USENIX Security 2026). This repository contains the complete implementation of our distributed system for privacy-preserving synthetic data generation, including both the marginal computation, secure noise generation, and the end-to-end data generation"
+  },
+  {
+   "openalex": "https://openalex.org/W4391832651",
+   "doi": "10.48550/arxiv.2402.08614",
+   "title": "CaPS: Collaborative and Private Synthetic Data Generation from Distributed Sources",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "International Conference on Machine Learning",
+   "publisher": "",
+   "authors": [
+    "Sikha Pentyala",
+    "Mayana Wanderley Pereira",
+    "Martine De Cock"
+   ],
+   "language": "en",
+   "abstract": "Data is the lifeblood of the modern world, forming a fundamental part of AI, decision-making, and research advances. With increase in interest in data, governments have taken important steps towards a regulated data world, drastically impacting data sharing and data usability and resulting in massive amounts of data confined within the walls of organizations. While synthetic data generation (SDG) is an appealing solution to break down these walls and enable data sharing, the main drawback of existing solutions is the assumption of a trusted aggregator for generative model training. Given that many data holders may not want to, or be legally allowed to, entrust a central entity with their raw data, we propose a framework for the collaborative and private generation of synthetic tabular data from distributed data holders. Our solution is general, applicable to any marginal-based SDG, and provides input privacy by replacing the trusted aggregator with secure multi-party computation (MPC) protocols and output privacy via differential privacy (DP). We demonstrate the applicability and scalability of our approach for the state-of-the-art select-measure-generate SDG algorithms MWEM+PGM and AIM."
+  },
+  {
+   "openalex": "https://openalex.org/W7241949134",
+   "doi": "10.54097/cpl.76",
+   "title": "Privacy-Aware Synthetic Data Generation for Sensitive Tabular Datasets via Label-Anchored Differentially Private Dependency Trees",
+   "year": 2026,
+   "type": "article",
+   "venue": "Jisuanji shenghuojia.",
+   "publisher": "Darcy & Roy Press Co. Ltd.",
+   "authors": [
+    "Orla Fitzgerald",
+    "Patrick J. O'Sullivan"
+   ],
+   "language": "en",
+   "abstract": "Sharing sensitive tabular records such as census, banking, and criminal-justice data is restricted by data-protection law and by the repeated failure of de-identification. Differentially private (DP) synthetic data offers a formal alternative, yet existing generators either spread the privacy budget over large high-order statistics or ignore the downstream prediction task, which yields noisy marginals and weak models. This paper proposes PATS, a privacy-aware tree synthesizer that builds DP synthetic tables from a compact set of noisy low-order marginals. PATS conditions every attribute on the task label and organizes the remaining dependencies as a tree chosen by a noise-aware exponential mechanism; it distributes the measurement budget over the edge tables in proportion to the square root of their domain sizes, which minimizes the expected total L1 noise, and it restores consistency among the noisy tables through inverse-variance fusion and iterative proportional fitting. The complete pipeline satisfies ε-DP and synthesizes 39,073 records in 0.11 s on a single CPU core. Experiments on Adult, Bank Marketing, and COMPAS with ε from 0.1 to 10 show that PATS retains more than 95% of the real-data ROC-AUC at ε = 1 on all three datasets and lowers the two-way marginal error of PrivBayes by 75%–84%. A distance-based membership-inference attack and a holdout distance-to-closest-record test confirm chance-level leakage for all DP generators (attack AUC 0.485–0.514), whereas a non-private CART synthesizer reaches an attack AUC of up to 0.584."
+  },
+  {
+   "openalex": "https://openalex.org/W7106108138",
+   "doi": "10.1145/3830454.3846700",
+   "title": "Beyond One-Size-Fits-All: Neural Networks for Differentially Private Tabular Data Synthesis",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "publisher": "Association for Computing Machinery",
+   "authors": [
+    "Kai Chen",
+    "Chen Gong",
+    "Tianhao Wang"
+   ],
+   "language": "en",
+   "abstract": "In differentially private (DP) tabular data synthesis, the consensus is that statistical models are better than neural network (NN)-based methods. However, we argue that this conclusion does not fully capture algorithms' performance across different data regimes, particularly when correlations are densely distributed. In such complex scenarios, intricate dependencies can overwhelm statistical models, and NNs may be more competitive due to their capacity to fit complex distributions by learning directly from samples. Therefore, to fully evaluate algorithms across diverse data characteristics, we propose MargNet, which integrates adaptively selected marginals into NN training to better realize their generative capacity, and conduct evaluations on various datasets. On sparsely correlated datasets, although the prior state-of-the-art statistical baseline AIM continues to achieve high utility, MargNet achieves comparable performance with a significant speedup. On densely correlated datasets, MargNet achieves the best synthesis utility in most settings. These findings suggest that NNs remain an important approach to DP tabular data synthesis and that algorithm selection should account for dataset characteristics. We released our source code on GitHub."
+  },
+  {
+   "openalex": "https://openalex.org/W4412616497",
+   "doi": "10.1561/9781638284772",
+   "title": "Differential Privacy in Artificial Intelligence: From, Theory to Practice",
+   "year": 2025,
+   "type": "book",
+   "venue": "Emerald Group Publishing Limited eBooks",
+   "publisher": "Emerald Publishing Limited",
+   "authors": [
+    "Ferdinando Fioretto",
+    "Pascal Van Hentenryck"
+   ],
+   "language": "en",
+   "abstract": "The ebook edition of this title is Open Access and freely available to read online. Differential Privacy in Artificial Intelligence: From Theory to Practice is a comprehensive resource designed to review the principles and applications of differential privacy in a world increasingly driven by data. This book delves into the theoretical underpinnings of differential privacy, its use in machine learning systems, practical implementation details, and its broader social and legal ramifications. Intended as a primer and a deep dive, it lays a solid foundation by introducing essential concepts and mechanisms critical to understanding differential privacy. From theoretical foundations to practical application, the book is organized into five distinct parts. Part I reviews the foundational notions of differential privacy in the central and local models, delving into composition and privacy amplification. The discussion extends to practical strategies for data release and the creation of synthetic data, which is essential for real-world applications. Part II focuses on the application of differential privacy in optimization and learning, examining the integration of privacy measures in machine learning, including private optimization methods and private federated learning. Beyond technical applications, the book highlights the use of differential privacy in critical sectors such as healthcare and energy, and discusses its implications in image and video analysis in Part III. Part IV provides a thorough look at the tools and challenges in deploying privacy-preserving models, including insights into programming frameworks and machine learning tools. Finally, Part V addresses the societal impact of differential privacy, discussing its intersection with public policy, law, fairness, and bias. Targeted at researchers, practitioners, and policymakers; Differential Privacy in Artificial Intelligence: From Theory to Practice aims to be an essential guide for anyone committed to advancing privacy in the digital age, providing the knowledge needed to develop and deploy effective and ethical privacy solutions across various domains."
+  },
+  {
+   "openalex": "https://openalex.org/W4405181803",
+   "doi": "10.1145/3658644.3690215",
+   "title": "Graphical vs. Deep Generative Models: Measuring the Impact of Differentially Private Mechanisms and Budgets on Utility",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+   "publisher": "Association for Computing Machinery",
+   "authors": [
+    "Georgi Ganev",
+    "Kai Xu",
+    "Emiliano De Cristofaro"
+   ],
+   "language": "en",
+   "abstract": "Generative models trained with Differential Privacy (DP) can produce synthetic data while reducing privacy risks. However, navigating their privacy-utility tradeoffs makes finding the best models for specific settings/tasks challenging. This paper bridges this gap by profiling how DP generative models for tabular data distribute privacy budgets across rows and columns, which is one of the primary sources of utility degradation. We compare graphical and deep generative models, focusing on the key factors contributing to how privacy budgets are spent, i.e., underlying modeling techniques, DP mechanisms, and data dimensionality. Through our measurement study, we shed light on the characteristics that make different models suitable for various settings and tasks. For instance, we find that graphical models distribute privacy budgets horizontally and thus cannot handle relatively wide datasets for a fixed training time; also, the performance on the task they were optimized for monotonically increases with more data but could also overfit. Deep generative models spend their budgets per iteration, so their behavior is less predictable with varying dataset dimensions, but are more flexible as they could perform better if trained on more features. Moreover, low levels of privacy (ε≥100) could help some models generalize, achieving better results than without applying DP. We believe our work will aid the deployment of DP synthetic data techniques by navigating through the best candidate models vis-à-vis the dataset features, desired privacy levels, and downstream tasks."
+  },
+  {
+   "openalex": "https://openalex.org/W4401505991",
+   "doi": "10.1007/s11761-024-00417-8",
+   "title": "GovSynBayes: release of synthetic government microdata from multisources via Bayesian networks",
+   "year": 2024,
+   "type": "article",
+   "venue": "Service Oriented Computing and Applications",
+   "publisher": "Springer Science+Business Media",
+   "authors": [
+    "Xiaotian Lu",
+    "Chunhui Piao",
+    "Xingyu Yang"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4413013376",
+   "doi": "10.1016/j.engappai.2025.111911",
+   "title": "Secure Federated Dataset Distillation",
+   "year": 2025,
+   "type": "article",
+   "venue": "Engineering Applications of Artificial Intelligence",
+   "publisher": "Elsevier BV",
+   "authors": [
+    "Marco Arazzi",
+    "Mert Cihangiroglu",
+    "Serena Nicolazzo",
+    "Antonino Nocera"
+   ],
+   "language": "en",
+   "abstract": "Dataset Distillation (DD) is a powerful technique for reducing large datasets into compact, representative synthetic datasets, accelerating Machine Learning training. However, traditional DD methods operate in a centralized manner, which poses significant privacy threats and reduces its applicability. To mitigate these risks, we propose a Secure Federated Data Distillation (SFDD) framework to decentralize the distillation process while preserving privacy. Unlike existing Federated Distillation techniques that focus on training global models with distilled knowledge, our approach aims to produce a distilled dataset without exposing local contributions. We leverage the gradient-matching-based distillation method, adapting it for a distributed setting where clients contribute to the distillation process without sharing raw data. The central aggregator iteratively refines a synthetic dataset by integrating client-side updates while ensuring data confidentiality. To make our approach resilient to inference attacks perpetrated by the server that could exploit gradient updates to reconstruct private data, we create an optimized Local Differential Privacy approach, called LDPO-RLD (Label Differential Privacy Obfuscation via Randomized Linear Dispersion). Furthermore, we assess the framework’s resilience against malicious clients executing backdoor attacks (such as Doorping) and demonstrate robustness under the assumption of a sufficient number of participating clients. Our experimental results demonstrate the effectiveness of SFDD and that the proposed defense concretely mitigates the identified vulnerabilities, with minimal impact on the performance of the distilled dataset. By addressing the interplay between privacy and federation in dataset distillation, this work advances the field of privacy-preserving Machine Learning making our SFDD framework a viable solution for sensitive data-sharing applications."
+  },
+  {
+   "openalex": "https://openalex.org/W7123341081",
+   "doi": "10.1093/ehjdh/ztaf143.026",
+   "title": "CardioSynth: privacy-preserving generation and evaluation of multimodal synthetic data for cardiovascular research",
+   "year": 2026,
+   "type": "conference-abstract",
+   "venue": "European Heart Journal - Digital Health",
+   "publisher": "Oxford University Press",
+   "authors": [
+    "K Kechagias",
+    "Michele Miranda",
+    "Minos Garofalakis",
+    "Edwin Morley‐Fletcher",
+    "Yannis Ioannidis",
+    "Sébastien Bratières"
+   ],
+   "language": "en",
+   "abstract": "Background Secondary use of cardiology data is vital for trend analysis and data-driven healthcare innovation, but privacy and regulations limit access. Synthetic data offers a solution, yet cardiology lacks a standardized, privacy-preserving framework for generating high-quality, multimodal datasets. Purpose This study presents a framework for generating multimodal, differentially private (DP) synthetic data to enable collaborative research under diverse privacy constraints. The data will form part of CardioSynth, a European dataset for privacy-preserving AI in cardiology. Methods A secure SD generation framework for cardiology was deployed in eight European sites using real-world multimodal data—structured, images, and unstructured—from both local hospital systems and the publicly available MIMIC-IV. For structured data, we evaluated Probabilistic Graphical Models and Deep Generative Models; the latter were also applied to imaging data. Both model families were trained using publicly available data and clinical data from participating hospitals. Centralized and federated configurations were tested. Fidelity, utility, and formal privacy were assessed under inferential privacy budgets ε ∈ {0.1, 1, 5, 10, 40}, enabling private cardiovascular risk modeling. For unstructured data, the DP-In Context Learning (ICL) approach was adopted. Private datasets were partitioned into multiple subsets, generating ICL prompts for an LLM, whose outputs were aggregated using Embedding Space Aggregation to preserve both privacy and semantic meaning. Model fine-tuning was not required. The entire pipeline is available as a web app. Generated notes were evaluated by 19 experts who were presented with a subsample of 5 generated samples. Evaluation focused on data coherence, usability, language, and style to assess utility. For all these features, the reviewers were asked to rate the texts on a scale from 1 to 5. Results PrivBayes preserved marginals of structured SD (<5%) but had limited fidelity (AUROC = 0.71). DP-GAN improved structure (correlation error < 0.06; AUROC = 0.82; MIA ≤ 1.2%). Federated DP-GAN scaled to 9 hospitals, converged (10–27 rounds), and retained utility (AUROC = 0.79 at ε = 2). As expected, higher ε resulted in better fidelity but lower levels of privacy. DP-GAN enabled imaging synthesis under ε ≤ 5. The outputs for unstructured generation were successfully generated using Llama3.1. The clinical evaluation showed good coherence and generally actionable generations. The average scores for the main text features across all samples and voters are in the range between 3.2 and 3.92. Reviewers found the generated texts realistic. Conclusions A framework was established to generate multimodal cardiology SD from clinically available sources. This work lays the groundwork for creating CardioSynth, a public comprehensive SD repository that supports collaborative research while accommodating diverse privacy requirements. CardioSynth: Cardiology Synth DataCardioSynth: Synthetic Data Evaluation"
+  },
+  {
+   "openalex": "https://openalex.org/W4409790540",
+   "doi": "10.1007/978-3-031-78841-3_7",
+   "title": "Privacy-Enhancing Technologies for Federated Learning",
+   "year": 2025,
+   "type": "book-chapter",
+   "venue": "Studies in computational intelligence",
+   "publisher": "Springer Nature",
+   "authors": [
+    "Zahra Batool",
+    "Baturalp Buyukates",
+    "Reza Nourmohammadi",
+    "Kaiwen Zhang"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W4403667644",
+   "doi": "10.48550/arxiv.2409.09532",
+   "title": "Using Synthetic Data to Mitigate Unfairness and Preserve Privacy in Collaborative Machine Learning",
+   "year": 2024,
+   "type": "preprint",
+   "venue": "arXiv",
+   "publisher": "arXiv",
+   "authors": [
+    "Changjun Wu",
+    "Frank E. Curtis",
+    "Daniel P. Robinson"
+   ],
+   "language": "en",
+   "abstract": "In distributed computing environments, collaborative machine learning enables multiple clients to train a global model collaboratively. To preserve privacy in such settings, a common technique is to utilize frequent updates and transmissions of model parameters. However, this results in high communication costs between the clients and the server. To tackle unfairness concerns in distributed environments, client-specific information (e.g., local dataset size or data-related fairness metrics) must be sent to the server to compute algorithmic quantities (e.g., aggregation weights), which leads to a potential leakage of client information. To address these challenges, we propose a two-stage strategy that promotes fair predictions, prevents client-data leakage, and reduces communication costs in certain scenarios without the need to pass information between clients and server iteratively. In the first stage, for each client, we use its local dataset to obtain a synthetic dataset by solving a bilevel optimization problem that aims to ensure that the ultimate global model yields fair predictions. In the second stage, we apply a method with differential privacy guarantees to the synthetic dataset from the first stage to obtain a second synthetic data. We then pass each client's second-stage synthetic dataset to the server, the collection of which is used to train the server model using conventional machine learning techniques (that no longer need to take fairness metrics or privacy into account). Thus, we eliminate the need to handle fairness-specific aggregation weights while preserving client privacy. Our approach requires only a single communication between the clients and the server (thus making it communication cost-effective), maintains data privacy, and promotes fairness. We present empirical evidence to demonstrate the advantages of our approach."
+  },
+  {
+   "openalex": "https://openalex.org/W4404166942",
+   "doi": "10.48175/ijarsct-22066",
+   "title": "Comprehensive Review of Synthetic Data Generation Techniques and Their Applications in Healthcare, Finance, and Marketing",
+   "year": 2024,
+   "type": "article",
+   "venue": "International Journal of Advanced Research in Science Communication and Technology",
+   "publisher": "Shivkrupa Publication's",
+   "authors": [
+    "U. B. Bhadange",
+    "Swamini Jadhav",
+    "Bhagwati Jadhav",
+    "Sneha Ghatol",
+    "Piyush Kahale"
+   ],
+   "language": "en",
+   "abstract": "The demand for privacy-preserving, high-quality data has driven the rapid development of synthetic data generation techniques. Data scarcity, privacy regulations, and the need for large-scale datasets are some of the challenges these methods aim to address. Key methodologies for synthetic data generation include Generative Adversarial Networks (GANs), Variational Autoencoders (VAEs), and rule-based systems. This review highlights the strengths, limitations, and practical applications of these techniques across various fields. It also explores ethical considerations related to privacy and fairness, focusing on privacy-preserving models such as differential privacy and federated learning. Despite the potential of synthetic data to overcome major barriers in data-driven industries, issues around data fidelity, fairness, and utility remain unresolved. Future research should prioritize the responsible use of synthetic data."
+  },
+  {
+   "openalex": "https://openalex.org/W7126098976",
+   "doi": "10.1287/ijoo.2025.0091",
+   "title": "A Bilevel Optimization Approach for Computing Synthetic Data to Mitigate Unfairness in Collaborative Machine Learning",
+   "year": 2026,
+   "type": "article",
+   "venue": "INFORMS Journal on Optimization",
+   "publisher": "Institute for Operations Research and the Management Sciences",
+   "authors": [
+    "Changjun Wu",
+    "Frank E. Curtis",
+    "Daniel P. Robinson"
+   ],
+   "language": "en",
+   "abstract": "In distributed computing, collaborative machine learning enables multiple clients to train a global model collaboratively. In this paper, we present two strategies for addressing fairness in collaborative machine learning based on each client generating a synthetic data set by solving a bilevel optimization problem aimed at ensuring that the global model yields fair predictions. In our first strategy, clients pass their synthetic data sets (or closely related synthetic data sets that additionally preserve differential privacy) to the server. These data sets are used by the server to train the global model using conventional machine learning techniques, eliminating the need to handle fairness-specific aggregation. This approach requires only a single communication round, maintains data privacy (when we integrate a differential privacy-preserving enhancement), and promotes fairness. Our second strategy employs a well-known federated averaging framework but where clients use their synthetic data sets to compute the required local model updates that are passed frequently to the server. For this approach, privacy is preserved by passing model parameters, and fairness is attained by using our synthetic data sets. Our two approaches (one-shot versus many-shot) are complementary to each other. Empirical results demonstrate that our methods are effective in reducing unfairness."
+  },
+  {
+   "openalex": "https://openalex.org/W4410167439",
+   "doi": "10.20868/upm.thesis.88681",
+   "title": "Deep Generative Models for Survival Analysis and Synthetic Data Generation in Healthcare",
+   "year": 2025,
+   "type": "dissertation",
+   "venue": "",
+   "publisher": "",
+   "authors": [
+    "Patricia A. Apellániz"
+   ],
+   "language": "en",
+   "abstract": "Healthcare systems worldwide face persistent inequities, with disparities in access, representation, and quality disproportionately affecting marginalized populations. Addressing these challenges requires innovative solutions to overcome data scarcity, enhance collaboration, and improve predictive modeling in medical research. This doctoral thesis advances generative AI methodologies, focusing on tabular data--an essential yet underexplored type of healthcare information. Tabular data encompass patient demographics, clinical histories, and treatment outcomes, making them crucial for equitable healthcare delivery. The research leverages Variational Autoencoders (VAEs) as a foundational framework due to their ability to model complex, high-dimensional relationships and handle missing information. This thesis contributes across three interconnected domains: Survival Analysis (SA), Synthetic Data Generation (SDG), and Federated Learning (FL), demonstrating how these approaches collectively address key gaps in healthcare research. In SA, VAE-based models such as SAVAE and CR-SAVAE address traditional limitations, including proportional hazard assumptions and censored data. These models improve time-to-event predictions and incorporate competing risks, enabling more precise analyses of patient outcomes and enhancing personalized care. In SDG, this thesis integrates VAEs with Bayesian Gaussian Mixtures, transfer learning, and meta-learning to generate high-quality synthetic tabular data. These methods tackle challenges such as mixed data types, small sample sizes, and class imbalances. Validation frameworks combining statistical and task-specific metrics ensure the reliability of synthetic data, empowering resource-limited institutions to contribute to medical research while preserving privacy. In FL, the Federated Synthetic Data Sharing (FedSDS) framework enables privacy-preserving collaboration across decentralized institutions. By generating synthetic data locally with VAE-based models, FedSDS mitigates data heterogeneity and imbalances, ensuring robust model training in IID and non-IID settings. This approach bridges the gap between data-rich and data-scarce institutions while safeguarding patient confidentiality. The contributions across SA, SDG, and FL are deeply interconnected, forming a cohesive framework to tackle systemic challenges in healthcare. By integrating these methodologies, the thesis demonstrates improved predictive accuracy, scalability, and equity in AI-driven healthcare applications. The research outcomes highlight the potential of generative AI to drive equity and innovation in medical research and practice. Looking ahead, this thesis outlines key directions for future work, including integrating frailty models into SA to capture unobserved patient heterogeneity, extending methodologies to multi-modal datasets like imaging and genomics, and enhancing privacy in SDG through differential privacy or homomorphic encryption. It also highlights the importance of adaptive FL strategies and public repositories for high-quality synthetic datasets to drive equitable healthcare solutions globally. This thesis lays a robust foundation for leveraging generative AI to reduce healthcare inequities by addressing key challenges in data scarcity, heterogeneity, and collaboration. Its contributions pave the way for meaningful applications, fostering inclusive, scalable, and globally accessible healthcare systems. RESUMEN La atención sanitaria enfrenta desafíos globales, especialmente en contextos con recursos limitados, donde las herramientas médicas y tecnológicas no siempre cubren las necesidades. Estas dificultades afectan de manera desproporcionada a poblaciones vulnerables, con datos que reflejan sesgos o carecen de representación adecuada. Superar estas barreras requiere soluciones innovadoras que aborden la escasez, heterogeneidad y necesidad de colaboración entre instituciones. Esta tesis desarrolla metodologías avanzadas de Inteligencia Artificial (AI) generativa, enfocándose en datos tabulares, esenciales en salud por su información sobre demografía, historiales médicos y tratamientos. Se emplean Autoencoders Variacionales (VAEs) por su capacidad para modelar relaciones complejas en datos de alta dimensionalidad y manejar información faltante. La tesis aporta avances en Análisis de Supervivencia (SA), Generación de Datos Sintéticos (SDG) y Aprendizaje Federado (FL), demostrando cómo estas metodologías abordan desafíos clave en la investigación en salud. En SA, modelos basados en VAE como SAVAE y CR-SAVAE superan limitaciones tradicionales, mejorando la predicción del tiempo hasta el evento e incorporando riesgos en competencia para análisis más precisos y atención personalizada. En SDG, esta tesis combina VAEs con Mezclas Gaussianas Bayesianas, aprendizaje por transferencia y meta-learning para generar datos sintéticos de alta calidad, abordando la heterogeneidad de datos, el tamaño reducido de muestras y el desequilibrio de clases. Marcos de validación que integran métricas estadísticas y específicas de la tarea garantizan la fiabilidad de los datos sintéticos, permitiendo que instituciones con recursos limitados contribuyan a la investigación sin comprometer la privacidad. En FL, Federated Synthetic Data Sharing (FedSDS) facilita la colaboración descentralizada preservando la privacidad. Al generar datos sintéticos localmente con modelos VAE, FedSDS mitiga la heterogeneidad y los desequilibrios en los datos, garantizando un entrenamiento robusto en entornos IID y no-IID. Esta estrategia reduce la brecha entre instituciones con diferentes niveles de acceso a datos, promoviendo una colaboración equitativa sin comprometer la confidencialidad de los pacientes. Las contribuciones en SA, SDG y FL están interconectadas, formando un marco integral para abordar desafíos en salud. Al integrar estas metodologías, se mejora la precisión predictiva, la escalabilidad y la equidad en aplicaciones de AI para la atención médica, demostrando el potencial transformador de la AI generativa en la innovación y equidad en salud. Esta tesis identifica varias líneas futuras de investigación, como la integración de modelos de fragilidad en SA para capturar heterogeneidad no observada y la extensión de las metodologías a datos multimodales, como imágenes médicas. También plantea el avance en garantías formales de privacidad en SDG mediante privacidad diferencial o cifrado homomórfico. Además, destaca la importancia de estrategias adaptativas en FL y la creación de repositorios públicos de datos sintéticos de alta calidad, impulsando soluciones sanitarias más equitativas a nivel global. Al abordar la escasez de datos, la heterogeneidad y la necesidad de colaboración, esta tesis sienta las bases para aplicar la AI generativa en la reducción de desigualdades en salud, abriendo nuevas posibilidades para desarrollar aplicaciones transformadoras y fomentando una atención sanitaria más inclusiva, escalable y accesible."
+  },
+  {
+   "openalex": "https://openalex.org/W3215939271",
+   "doi": "10.2478/popets-2022-0024",
+   "title": "Privacy-Preserving High-dimensional Data Collection with Federated Generative Autoencoder",
+   "year": 2021,
+   "type": "article",
+   "venue": "Proceedings on Privacy Enhancing Technologies",
+   "publisher": "De Gruyter Open",
+   "authors": [
+    "Xue Jiang",
+    "Xuebing Zhou",
+    "Jens Großklags"
+   ],
+   "language": "en",
+   "abstract": "Business intelligence and AI services often involve the collection of copious amounts of multidimensional personal data. Since these data usually contain sensitive information of individuals, the direct collection can lead to privacy violations. Local differential privacy (LDP) is currently considered a state-ofthe-art solution for privacy-preserving data collection. However, existing LDP algorithms are not applicable to high-dimensional data; not only because of the increase in computation and communication cost, but also poor data utility. In this paper, we aim at addressing the curse-of-dimensionality problem in LDP-based high-dimensional data collection. Based on the idea of machine learning and data synthesis, we propose DP-Fed-Wae, an efficient privacy-preserving framework for collecting high-dimensional categorical data. With the combination of a generative autoencoder, federated learning, and differential privacy, our framework is capable of privately learning the statistical distributions of local data and generating high utility synthetic data on the server side without revealing users’ private information. We have evaluated the framework in terms of data utility and privacy protection on a number of real-world datasets containing 68–124 classification attributes. We show that our framework outperforms the LDP-based baseline algorithms in capturing joint distributions and correlations of attributes and generating high-utility synthetic data. With a local privacy guarantee ∈ = 8, the machine learning models trained with the synthetic data generated by the baseline algorithm cause an accuracy loss of 10% ~ 30%, whereas the accuracy loss is significantly reduced to less than 3% and at best even less than 1% with our framework. Extensive experimental results demonstrate the capability and efficiency of our framework in synthesizing high-dimensional data while striking a satisfactory utility-privacy balance."
+  },
+  {
+   "openalex": "https://openalex.org/W7164704921",
+   "doi": "",
+   "title": "From patient to pattern:Probabilistic models for synthetic data in digital health twin analytics",
+   "year": 2026,
+   "type": "other",
+   "venue": "UvA-DARE (University of Amsterdam)",
+   "publisher": "University of Amsterdam",
+   "authors": [
+    "S. Amiri"
+   ],
+   "language": "en",
+   "abstract": "This thesis develops probabilistic generative methods for Digital Health Twin frameworks, where the central bottleneck is not only prediction but access to the data-generating process itself. Clinical data are distributed across institutions, governed by strict privacy constraints, and heterogeneous in both statistical structure and administrative availability. The thesis therefore studies synthetic data as a learned probabilistic surrogate and a controllable approximation to the joint distribution of patient data that can be sampled, inspected, shared, and used for downstream model development without repeated access to the original records. The work addresses four technical problems that determine whether such a surrogate is scientifically and operationally useful. First, it introduces tail-adaptive normalizing flows for mixed-tail healthcare data, allowing bounded, light-tailed, and heavy-tailed variables to be modeled within a single likelihood-based framework. Second, it develops semantic regularization through a learned validator, using latent density as a proxy for whether generated records lie in plausible regions of the empirical data manifold. Third, it proposes a differentially private synthetic-data mechanism based on normalizing flows, aiming to control disclosure risk while retaining useful distributional information. Fourth, it analyzes the effect of institutional distribution shift on privacy-preserving distributed learning, with particular attention to utility and fairness. The thesis evaluates these methods in a proof-of-concept Digital Health Twin framework for clinical pathways. Its main argument is that synthetic healthcare data should be understood not as anonymized replicas, but as probabilistic objects whose value depends on likelihood calibration, tail fidelity, semantic validity, privacy control, and robustness under distribution shift."
+  },
+  {
+   "openalex": "https://openalex.org/W7125820533",
+   "doi": "10.1186/s12911-025-03328-6",
+   "title": "Privacy-preserving data quality assessment for federated health data networks",
+   "year": 2026,
+   "type": "article",
+   "venue": "BMC Medical Informatics and Decision Making",
+   "publisher": "BioMed Central",
+   "authors": [
+    "Radovan Tomášik",
+    "Tobias Kussel",
+    "Zdenka Dudová",
+    "Radoslava Kacová",
+    "Roman Hrstka",
+    "Martin Lablans"
+   ],
+   "language": "en",
+   "abstract": "BACKGROUND: Assessing data quality in federated health data systems presents unique challenges, particularly when data custodians cannot expose raw data due to privacy regulations. Traditional quality assessment approaches often require centralised access, which conflicts with the principles of data sovereignty and confidentiality. METHODS: In this study, we evaluate the utility of federated data quality assessment with differential privacy techniques to safeguard sensitive health data. The aim is to develop tooling and demonstrate a proof-of-concept implementation over a synthetic dataset of observational medical data. RESULTS: We present a privacy-preserving framework for evaluating data quality in federated environments using differential privacy. Our approach enables individual data providers to compute local quality metrics and share only aggregated, privacy-protected results. We implement a proof-of-concept that supports predefined quality checks across different data models and demonstrate how meaningful insights into data quality can be obtained without compromising sensitive information. CONCLUSION: This work demonstrates that differential privacy can be effectively applied to enable federated quality assessment in health data networks without compromising individual privacy. By implementing a proof-of-concept system over synthetic health data, we show that it is possible to obtain meaningful quality metrics in a decentralised setting."
+  },
+  {
+   "openalex": "https://openalex.org/W4404111516",
+   "doi": "10.33612/diss.1139532528",
+   "title": "Privacy-Preserving Machine Learning over Distributed Data",
+   "year": 2024,
+   "type": "dissertation",
+   "venue": "University of Groningen research database (University of Groningen / Centre for Information Technology)",
+   "publisher": "University of Groningen",
+   "authors": [
+    "Ali Reza Ghavamipour"
+   ],
+   "language": "en",
+   "abstract": "This thesis addresses the challenge of training machine learning models on distributed data while ensuring the privacy and integrity of the data. It explores methods to maintain the scalability and accuracy of algorithms across various environments, focusing on compliance with privacy regulations and optimal use of machine learning technologies. The central research question investigates how machine learning models can be trained over distributed data in a privacy-preserving manner, broken down into sub-questions that explore different facets of this challenge. Initial research focused on the feasibility of performing machine learning operations on encrypted data using multi-party computation. This foundational work led to further investigations into federated learning and synthetic data generation. A novel framework combining homomorphic encryption and differential privacy was introduced, offering a practical approach to synthetic data generation in distributed settings. Additionally, the thesis proposes secure protocols for efficiently aggregating information from distributed sources, enhancing security against both semi-honest and Byzantine adversaries. The research rigorously evaluated these methods using various datasets and scenarios, demonstrating their practical effectiveness in enhancing privacy and security in distributed learning environments. It provides robust protocols that integrate cryptographic techniques with machine learning algorithms to ensure privacy, marking a significant advancement towards practical, privacy-preserving machine learning. The findings lay a solid foundation for future research and applications that aim to balance leveraging big data for machine learning with upholding stringent data privacy standards. This thesis thus takes a pivotal step forward in making privacy-preserving machine learning achievable."
+  },
+  {
+   "openalex": "https://openalex.org/W4408996357",
+   "doi": "10.1201/9781003641537-73",
+   "title": "ECG Analysis Based VGG 16 Heart Attack Approach Using Federated Learning",
+   "year": 2025,
+   "type": "book-chapter",
+   "venue": "CRC Press eBooks",
+   "publisher": "CRC Press",
+   "authors": [
+    "K. Satyanarayana Raju",
+    "K. Chandra Sekhar",
+    "M. Krishna Satya Varma",
+    "K. Naveen Kumar Raju",
+    "Chintapalli Siva Subrahmanyam",
+    "P. Subbaraju"
+   ],
+   "language": "en",
+   "abstract": "Federated Learning is a privacy-preserving technology (PET) that lessens the dangers connected to private information. Differential privacy, homomorphic encryption, federated learning, secure enclaves, secure multi-party computation, synthetic data, and tokenization are just a few of the uses for it. Heart attacks occur every five minutes, with several people currently surviving one, and are caused by sudden blood supply loss in the heart muscle. Abnormal ECG can indicate heart conditions like irregular heartbeats, electrical issues, enlarged hearts, reduced blood supply, or sudden heart attacks, aiding in emergency treatment and requiring additional tests. The study aims to address the issue of ECG image classification using advanced deep learning techniques. This paper analyses ECG waves, identify ethnic differences, and develop an ECG database to improve heart attack definitions and treatment plans based on age and sex. Exploratory data analysis (EDA) is crucial for identifying outliers of abnormal heartbeat in the dataset, including ECG image size, dimensions, blurriness, and aspect ratio. This discusses the use of Transfer Learning and Convolutional Neural Networks for advanced ECG analysis Using VGG-16. The empirical result can be integrated into ECG machines to interpret rhythm, conduction abnormalities, and heart enlargement, based on age, sex, and race."
+  },
+  {
+   "openalex": "https://openalex.org/W4398186330",
+   "doi": "10.1145/3605098.3636024",
+   "title": "Collection and Analysis of Sensitive Data with Privacy Protection by a Distributed Randomized Response Protocol",
+   "year": 2024,
+   "type": "conference-paper",
+   "venue": "ACM Symposium on Applied Computing",
+   "publisher": "Association for Computing Machinery",
+   "authors": [
+    "Faisal Imran",
+    "Rosa Meo"
+   ],
+   "language": "en",
+   "abstract": "The data collected from personal devices is intrinsically private and should be collected through a privacy-guaranteed mechanism. Local differential privacy solves privacy problems by collecting randomized responses from each user, and it does not need to rely on a trusted data aggregator/curator. The proposed approach utilizes the randomized response technique in a novel manner: it guarantees privacy to users during the data collection and simultaneously preserves the high utility of the analysis. It can be seen as a case of synthetic data generation by producing contingency tables (marginals) in a privacy-preserving mechanism. This article describes the proposed randomized response technique and discusses the motivating applications domains. It justifies why it satisfies the property of differential privacy and utility guarantees theoretically and through experimental analysis with excellent results."
+  },
+  {
+   "openalex": "https://openalex.org/W4411358860",
+   "doi": "10.1109/jiot.2025.3580537",
+   "title": "FedGAN-ID: Federated-Learning-Based Intrusion Detection for In-Vehicle Network Using GANs",
+   "year": 2025,
+   "type": "article",
+   "venue": "IEEE Internet of Things Journal",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Mingyang Chen",
+    "Biaobang Wu",
+    "Heng Sun",
+    "Zhaoxiang Wang"
+   ],
+   "language": "en",
+   "abstract": "With the rapid advancement of intelligent connected vehicles (ICVs), in-vehicle networks (IVNs) have increasingly become active targets for cyberattacks. The controller area network (CAN), a widely used IVN, lacks security mechanisms, making it vulnerable to attacks that may lead to system failures and even endanger passenger safety. Existing intrusion detection models depend on centralized data processing and limited real attack data, which raises privacy concerns and restricts detection capabilities. Therefore, we propose a novel federated learning (FL)-based solution, called FedGAN-ID, which aims to generate realistic attack data to enhance the intrusion detection performance using generative adversarial networks (GANs) in ICVs. This article generates CAN message graph within given interval based on CAN ID, message content, and timestamps, enabling comprehensive detection of various attacks that existing models can only partially detect, such as DoS, spoofing, fuzzy, replay, and masquerade attacks. Considering there are few known real attack signatures for IVNs, this article develops a two-level cascade detector. Specifically, we first propose a novel GAN model that is trained to mimic the normal data distribution to enable detection of both known and unknown attacks. Subsequently, we introduce a FL scheme in which each vehicle generates differentially private synthetic data and uploads these data to the cloud server to improve the attack classification ability of FedGAN-ID without sharing real data. Extensive experiments have been conducted on three real vehicles supported by XPeng, demonstrating that FedGAN-ID can accurately detect all these attacks in 1.96 milliseconds."
+  },
+  {
+   "openalex": "https://openalex.org/W7166135944",
+   "doi": "10.2139/ssrn.6995018",
+   "title": "ExposOmix-Fed: A Federated, Site-Invariant Protocol for Aligning the Environmental Exposome, Multiomics, and Abdominal MRI for Colorectal Cancer Risk Stratification in the UK Biobank",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "SSRN Electronic Journal",
+   "publisher": "RELX Group (Netherlands)",
+   "authors": [
+    "Youngsahng Suh",
+    "Hwa‐Young Lee",
+    "Shuji Ogino"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7165730399",
+   "doi": "10.21203/rs.3.rs-10134525/v1",
+   "title": "ExposOmix-Fed: A Federated, Site-Invariant Protocol for Aligning the Environmental Exposome, Multi-Omics, and Abdominal MRI for Colorectal Cancer Risk Stratification in UK Biobank",
+   "year": 2026,
+   "type": "preprint",
+   "venue": "Research Square",
+   "publisher": "",
+   "authors": [
+    "Youngsahng Suh",
+    "H B Lee",
+    "Shuji Ogino"
+   ],
+   "language": "en",
+   "abstract": "Colorectal cancer (CRC) risk emerges from the joint action of cumulative environmental exposures (the exposome), tumour and host molecular state (multi-omics), and body-composition phenotype. In population biobanks these three layers are measured on the same individuals yet are governed by incompatible privacy and sharing constraints, which blocks the integrated modelling that prevention-oriented stratification demands. Current multimodal medical models fuse imaging and text, but they rarely incorporate the exposome as a first-class modality, treat cross-modal interactions as opaque, and centralise data in ways that violate genomic and environmental data-sharing agreements. Three gaps persist: principled exposome–omics fusion inside modern fusion architectures, quantified privacy–utility trade-offs for distributed multimodal models, and interpretable exposure–molecule interaction readouts. We present ExposOmix-Fed, a federated, site-invariant multimodal protocol that integrates exposome features, multi-omics (germline polygenic and pathway scores plus NMR metabolomics), and abdominal/colon magnetic-resonance imaging (MRI) — replacing whole-slide histopathology with the imaging modality that population biobanks actually acquire at scale — for CRC prognostication inside a privacy-preserving enclave that never moves raw patient data across institutional boundaries. A site-invariance alignment module applies a site-conditional invariance criterion, enforced through a Hilbert–Schmidt Independence Criterion (HSIC) penalty, to learn representations robust to site-specific confounding; we make no claim to recover a structural causal graph or any identified causal effect. A cross-modal attention mechanism exports its interaction weights as auditable exposure-by-molecule maps, treated as hypothesis-generating descriptive readouts. A secure-aggregation protocol combines secure multi-party computation with differential privacy. A selection-bias-aware survival head incorporates inverse-probability weighting (IPW) for tissue/imaging availability, operationalising the established correction from the prospective cohort incident-tumour biobank method (PCIBM). What this paper claims, and what it does not. We claim a methodological contribution — a federated, site-invariant, selection-bias-aware tri-modal protocol — together with an in-silico harness that establishes the protocol behaves as designed. We claim no real-world CRC predictive performance; every number below is an in-silico positive control on calibrated-synthetic data, and real-data validation under an approved UK Biobank application is stated as the required next step. The in-silico validation uses a UK Biobank–structured, calibrated-synthetic tri-modal cohort of 55,000 participants (42,289 with complete exposome + multi-omics + MRI; 1,142 incident CRC over a median 13.5 years). As an in-silico positive control under site-stratified 5-fold cross-validation, the full ExposOmix-Fed configuration reached a cross-validated C-index of 0.769 (95% CI 0.757–0.784), a 5-year time-dependent AUROC of 0.794, an integrated Brier score of 0.0116, and a calibration slope of 0.96 — confirming the pipeline recovers the injected risk structure. In the ablation it ranked above late tri-modal fusion (0.756; paired-bootstrap ΔC = + 0.014, 95% CI [+ 0.009, + 0.019]), the best bimodal model (exposome + omics, 0.742), and every single-modality baseline (exposome 0.693, omics 0.674, MRI 0.614); because the generator is self-calibrated, this ordering verifies that the fusion pipeline captures the injected cross-modal signal — it is not a claim of real-world superiority. Under output-perturbation differential privacy on the fused Cox head, utility degraded gracefully: at ε = 8 the head retained 99.8%, and at ε = 1 it retained 92.1%, of its own non-private in-sample reference (C-index 0.779; distinct from the cross-validated 0.769, see Section 6.4). The site-conditional invariance procedure deterministically dropped a planted, sign-flipping assay-batch artefact in every leave-one-site-out split (a mechanistic property, by construction) and improved worst-site transfer, though its mean held-out-site change (+ 0.008 C-index, positive at only three of six sites) is not statistically significant (paired t and Wilcoxon, p > 0.2). Of the six interactions planted in the generator, five are exposome × omics (the search space of the discovery experiment) and four of those five were recovered among the five strongest discovered edges (recall@5 = precision@5 = 0.80: alcohol × folate, processed-meat × mismatch-repair deficiency, PM2.5 × GlycA inflammation, red-meat × polygenic risk, the last at Wald z = 3.43; smoking × CIMP methylation was missed at rank 43/294). Finally, IPW corrected a selection-induced attenuation of the processed-meat→CRC hazard ratio from a biased complete-case estimate of 1.25 toward the full-cohort reference of 1.35. By making exposome–multi-omics–imaging fusion both privacy-preserving and interpretable at the level of auditable cross-modal interaction maps, ExposOmix-Fed contributes a reproducible protocol for distributed precision-prevention research that respects environmental and genomic data sovereignty, surfaces actionable exposure–molecule hypotheses, and makes the cost of privacy in multimodal medical models an explicit, analysable quantity — pending its execution on the real UK Biobank resource. Data provenance. Individual-level UK Biobank data require an approved application and cannot be redistributed. The cohort analysed here is a UK Biobank–structured, calibrated-synthetic instantiation: its variables, marginal distributions, and CRC effect sizes are calibrated to publicly reported UK Biobank summary statistics and the molecular-pathological-epidemiology literature, its selection mechanism reproduces the known healthy-volunteer imaging bias, and six exposure–molecule interactions (five exposome × omics, one exposome × imaging) are deliberately planted so that the interpretability and selection-bias experiments have a known ground truth to recover. The architecture, the survival-analysis pipeline, and every reported figure and statistic are genuine and fully reproducible from the released code; only the row-level data are simulated, and the planted effects are recovered by construction. The design is written to be applied without modification to the real UK Biobank resource under an approved application. See Section 6.1 and the Limitations."
+  },
+  {
+   "openalex": "https://openalex.org/W7167853879",
+   "doi": "10.5281/zenodo.21279139",
+   "title": "D3.8: Privacy-preserving analytics: first release",
+   "year": 2026,
+   "type": "article",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "publisher": "European Organization for Nuclear Research",
+   "authors": [
+    "Daniele Dell’Aglio",
+    "Luca Fabbian",
+    "Juan Manuel Rodríguez",
+    "Anna Romanovych",
+    "Tobias Schreck",
+    "Gianmaria Silvello"
+   ],
+   "language": "en",
+   "abstract": "This deliverable presents the first release of the privacy-preserving analytics workflow developed within the HEREDITARY project. It builds on the Hereditary Data Network (HDN) and addresses the need to perform analytics over sensitive medical data while preserving institutional control and reducing disclosure risks. The deliverable revises the privacy setting of the HDN by introducing PRISM, a query-level privacy-risk assessment framework designed in collaboration with WP7 and grounded in the legal and ethical requirements for federated processing of sensitive health data. PRISM enables calibrated and explainable assessment based on the query, ontology annotations, and, where required, data-level statistics. The deliverable also positions Privacy-Preserving Synthetic Data Generation (PP-SDG) as a controlled fallback mechanism for queries and analytics tasks that cannot be safely answered over real data. We focus on tabular synthesis methods and survey privacy metrics for estimating risks associated to synthetic data releases. We organise these metrics in a taxonomy based on their computational structure and threat model, and we operationalise them in PrivEval, an interactive framework supporting data owners in assessing residual disclosure risk and metric applicability. The experimental evaluation focuses on the tabular ALS data, at the core of many analyses of the clinical partners. Among the PP-SDG methods considered (DPGAN, PATE-GAN, and PrivBayes), PrivBayes provides the strongest observed utility, preserving selected marginal distributions and achieving higher utility than DPGAN and PATE-GAN. At the same time, the empirical privacy metrics do not indicate a higher residual disclosure risk for PrivBayes, suggesting that PrivBayes can achieve Differential Privacy (DP) without significantly degrading the ALS data. At the same time, we identified limitations of current PP-SDG methods, including scalability constraints, weakened dependencies between attributes, and possible generation of clinically implausible records. Finally, the deliverable evaluates k-means as a representative downstream federated analytics task. The results show that federated k-means over real ALS data approximates the corresponding centralised clustering with limited distortion, while the main loss of utility is introduced by the synthetic data generation step. The deliverable also introduces a SPARQL-based implementation path for federated k-means, aimed at closer integration with the HDN execution model. Together, these results establish the foundations of the HEREDITARY privacy-preserving analytics pipeline: PRISM provides the governance layer, PP-SDG provides a candidate fallback mechanism, PrivEval provides the empirical assessment layer, and the ALS experiments identify the main limitations to address in subsequent iterations."
+  },
+  {
+   "openalex": "https://openalex.org/W7127599692",
+   "doi": "10.48550/arxiv.2602.02766",
+   "title": "Privately Fine-Tuned LLMs Preserve Temporal Dynamics in Tabular Data",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "International Conference on Machine Learning",
+   "publisher": "",
+   "authors": [
+    "Lucas Rosenblatt",
+    "Peihan Liu",
+    "Ryan McKenna",
+    "Natalia Ponomareva"
+   ],
+   "language": "en",
+   "abstract": "Research on differentially private synthetic tabular data has largely focused on independent and identically distributed rows where each record corresponds to a unique individual. This perspective neglects the temporal complexity in longitudinal datasets, such as electronic health records, where a user contributes an entire (sub) table of sequential events. While practitioners might attempt to model such data by flattening user histories into high-dimensional vectors for use with standard marginal-based mechanisms, we demonstrate that this strategy is insufficient. Flattening fails to preserve temporal coherence even when it maintains valid marginal distributions. We introduce PATH, a novel generative framework that treats the full table as the unit of synthesis and leverages the autoregressive capabilities of privately fine-tuned large language models. Extensive evaluations show that PATH effectively captures long-range dependencies that traditional methods miss. Empirically, our method reduces the distributional distance to real trajectories by over 60% and reduces state transition errors by nearly 50% compared to leading marginal mechanisms while achieving similar marginal fidelity."
+  },
+  {
+   "openalex": "https://openalex.org/W4225087902",
+   "doi": "10.48550/arxiv.2204.12903",
+   "title": "Spending Privacy Budget Fairly and Wisely",
+   "year": 2022,
+   "type": "preprint",
+   "venue": "arXiv",
+   "publisher": "arXiv",
+   "authors": [
+    "Lucas Rosenblatt",
+    "Joshua Allen",
+    "Julia Stoyanovich"
+   ],
+   "language": "en",
+   "abstract": "Differentially private (DP) synthetic data generation is a practical method for improving access to data as a means to encourage productive partnerships. One issue inherent to DP is that the \"privacy budget\" is generally \"spent\" evenly across features in the data set. This leads to good statistical parity with the real data, but can undervalue the conditional probabilities and marginals that are critical for predictive quality of synthetic data. Further, loss of predictive quality may be non-uniform across the data set, with subsets that correspond to minority groups potentially suffering a higher loss. In this paper, we develop ensemble methods that distribute the privacy budget \"wisely\" to maximize predictive accuracy of models trained on DP data, and \"fairly\" to bound potential disparities in accuracy across groups and reduce inequality. Our methods are based on the insights that feature importance can inform how privacy budget is allocated, and, further, that per-group feature importance and fairness-related performance objectives can be incorporated in the allocation. These insights make our methods tunable to social contexts, allowing data owners to produce balanced synthetic data for predictive analysis."
+  },
+  {
+   "openalex": "https://openalex.org/W4385414976",
+   "doi": "10.1007/978-3-031-35535-6_1",
+   "title": "Introduction to Homomorphic Encryption for Financial Cryptography",
+   "year": 2023,
+   "type": "book-chapter",
+   "venue": "Springer eBooks",
+   "publisher": "Springer Nature",
+   "authors": [
+    "Rajesh Kumar Dhanaraj",
+    "S. Suganyadevi",
+    "V. Seethalakshmi",
+    "Mariya Ouaissa"
+   ],
+   "language": "en",
+   "abstract": ""
+  },
+  {
+   "openalex": "https://openalex.org/W7242624146",
+   "doi": "10.1109/ice/itmc69012.2026.11815015",
+   "title": "Zero-Knowledge Proofs for Privacy, Accountability and Verifiability in Machine Learning",
+   "year": 2026,
+   "type": "conference-paper",
+   "venue": "IEEE International Conference on Engineering, Technology and Innovation (ICE/ITMC)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "S Robin David",
+    "Mihnea Alexandru Moisescu",
+    "Robert Poenaru",
+    "Mihail-Iulian Pleṣa"
+   ],
+   "language": "en",
+   "abstract": "Machine learning services often involve sensitive data and limited mutual trust: clients seek privacy guarantees, while providers protect proprietary models. Zero-knowledge proofs (ZKPs) allow a prover to convince a verifier that a claimed statement about data or computation is true without revealing underlying secrets. In machine learning, this can include correct training or inference, as well as properties of the training data or model. Unlike differential privacy (DP), secure multiparty computation (SMPC), and fully homomorphic encryption (FHE), which primarily aim to protect confidentiality during data release or computation, ZKPs are primarily aimed at verifiability. This paper reviews recent advances in zero-knowledge machine learning (zkML), including representative protocols, applications, and open challenges."
+  },
+  {
+   "openalex": "https://openalex.org/W4410396097",
+   "doi": "10.31224/4629",
+   "title": "Adversarial and Generative Deep Learning for Data Privacy in Human-Centered Artificial Intelligence",
+   "year": 2025,
+   "type": "preprint",
+   "venue": "Engineering Archive (engrXiv)",
+   "publisher": "",
+   "authors": [
+    "Eugenio Lomurno"
+   ],
+   "language": "en",
+   "abstract": "Artificial Intelligence is growing rapidly in a highly interconnected world, providing solutions to problems that were unimaginable just a few years ago, while at the same time opening the door to existential risks and dangers for humanity. Keeping its development under control and respecting the individual is one of the main goals of Human-Centred Artificial Intelligence, a branch of computer science that has emerged in the last decade and aims to make the research, production and use of Artificial Intelligence algorithms transparent, credible, safe and ethical. With the advent of cyber-attacks against such algorithms, regulation and protection have become imperative. Through the use of certain Artificial Intelligence models, it is indeed possible to extract the information learned by third party algorithms, showing how the training data is present in these architectures, albeit in the form of a latent representation. Data, whatever its nature or form, is thus one of the most important and debated resources, being on the one hand the essential ingredient for learning algorithms, and on the other hand an asset to be protected and kept private. This thesis begins by examining the current landscape of privacy preservation techniques in deep learning, revealing significant challenges in balancing model performance with data protection. Existing methods, including Differential Privacy, often result in substantial compromises with respect to privacy guarantees and model performance, limiting their practical application in real-world scenarios. In response to these challenges, this research introduces a series of novel contributions aimed at enhancing both privacy and performance in deep learning systems. Initially, it explores regularisation techniques as a means to improve privacy protection whilst maintaining model performance. This approach proves to be a promising alternative to more computationally intensive methods, offering a better balance between privacy and utility. Building upon this foundation, the work presents Discriminative Adversarial Privacy (DAP), a new strategy that leverages adversarial training to simultaneously optimise for task performance and privacy protection. This approach demonstrates significant improvements over traditional methods, offering a more favourable balance between model accuracy and privacy guarantees. The thesis then investigates the potential of federated learning as a privacy-preserving technique for collaborative model development. Recognising the vulnerabilities inherent in traditional approaches, it proposes Synthetic Generative Data Exchange (SGDE). This innovative method leverages generative models to produce synthetic data for exchange within a federated learning context, significantly enhancing privacy protections whilst maintaining or even improving model performance. Expanding on the concept of synthetic data, a comprehensive pipeline called Gap Filler (GaFi) is developed to optimise the quality and utility of synthetic datasets for downstream tasks. This approach significantly narrows the performance gap between models trained on synthetic versus real-world data across various domains. Additionally, the research explores the adaptation of Stable Diffusion 2.0 for synthetic dataset generation, incorporating techniques such as transfer learning and fine-tuning. Building upon these advancements, the Knowledge Recycling (KR) pipeline is introduced, which integrates and refines the insights from GaFi and the Stable Diffusion experiments. KR employs advanced generative techniques to further enhance the effectiveness of synthetic data in model training, demonstrating its potential to surpass real data in certain scenarios. In the context of collaborative learning, this research proposes Federated Knowledge Recycling (FedKR). This novel approach enables secure and effective collaboration across institutions without compromising data privacy. By leveraging locally generated synthetic data and sophisticated aggregation mechanisms, it offers enhanced security and improved model performance compared to traditional federated learning techniques. In conclusion, this thesis presents a series of methodologies and techniques that contribute to the ongoing development of privacy-preserving deep learning. The proposed approaches offer potential solutions to some of the current challenges in balancing data utility and privacy in machine learning applications."
+  },
+  {
+   "openalex": "https://openalex.org/W7212375245",
+   "doi": "10.18517/ijaseit.16.4.14339",
+   "title": "Recent Advances and Trends in Privacy-Preserving Data Publishing for Healthcare with Enhanced Data Utility",
+   "year": 2026,
+   "type": "article",
+   "venue": "International Journal on Advanced Science Engineering and Information Technology",
+   "publisher": "Insight Society",
+   "authors": [
+    "Mohd Arfian Ismail",
+    "Mohamad Firdaus Ab Aziz",
+    "Mohd Haziq Asyraff Razali",
+    "Malathy Batumalay",
+    "rohayanti  binti hassan",
+    "Ummu Hani’ Hair Zaki"
+   ],
+   "language": "en",
+   "abstract": "The rapid digitization of healthcare infrastructures has resulted in an unprecedented increase in the volume of personal health information being generated and exchanged for various purposes, including clinical assessments, research activities, and administrative operations. While this volume of data offers significant potential to advance medical research and improve public health initiatives, it also raises substantial concerns about patient confidentiality and privacy. To address these critical issues, Privacy-Preserving Data Publishing (PPDP) has emerged as an essential framework that enables secure data sharing and analysis while protecting individual privacy. This survey provides a comprehensive examination of current research directions in PPDP within the healthcare sector, emphasizing techniques that balance privacy assurances with high data utility. We classify and evaluate recent advancements in methods such as differential privacy, federated learning, homomorphic encryption, secure multi-party computation, synthetic data generation, and data anonymization. For each approach, we analyze the foundational principles, recent innovations, strengths, limitations, and overall impact on data utility. Moreover, we identify prevailing challenges encountered by researchers and practitioners in this domain and propose potential avenues for future research poised to influence the development of privacy-preservation methodologies in healthcare data-sharing contexts. Future studies should aim to enhance the interpretability and transparency of privacy guarantees, not only for healthcare providers but also for legislative authorities. To enable objective comparisons among the discussed methods, establishing standardized evaluation criteria that encompass both utility and privacy considerations is imperative."
+  },
+  {
+   "openalex": "https://openalex.org/W4416816623",
+   "doi": "10.47715/978-93-86388-87-2/ch3",
+   "title": "Challenges in Implementing Big Data Analytics for Behavioral Targeting in Digital Retail: Emphasizing Difficulties in Data Collection, Processing, and Ensuring User Privacy",
+   "year": 2025,
+   "type": "book-chapter",
+   "venue": "Jupiter Publications Consortium eBooks",
+   "publisher": "",
+   "authors": [
+    "Arul Elango"
+   ],
+   "language": "en",
+   "abstract": "This chapter aims at “addressing the complex challenges in the acquisition, management, and ethical use of the data as identified in the review behavioral targeting in digital retail: the implementation of big data analytics and challenges in data collection, data processing, and user privacy”. The review sought to understand the challenges in the data collection process, assess the techniques for data processing, identify the privacy and ethical issues, the level of technological privacy, and the trust and regulatory frameworks. An interdisciplinary approach relying on empirical, conceptual, and technological studies of the available literature within the context of digital retail was used. The findings indicate the existence of silos of data fragmentation and other barriers to integration. This is despite the advancement of privacy-preserving collection techniques like federated learning. The existence of resource- and bias-related challenges limits the processing scalability of deep learning and synthetic data techniques. The data protection frameworks that incorporate differential privacy and blockchain are unable to diffuse consumer skepticism and ethical dilemmas. Compliance to GDPR and CCPA is important but difficult due to the fragmented governance and operational constraints. The lack of proper mechanisms for maintaining transparency and user control contributes to the unresolved privacy-personalization paradox which makes trust difficult to achieve. These results emphasize the importance of having open and ethically defendable frameworks for big data analytics that are balanced in their offering of personalization and privacy. The review determines areas where future research and practice could focus behavioral targeting optimization within a privacy preserve framework in digital retailing. Keywords: Big data analytics, behavioral targeting, digital retail, privacy preservation, ethical frameworks, consumer trust, GDPR, federated learning"
+  },
+  {
+   "openalex": "https://openalex.org/W4402909035",
+   "doi": "10.4018/979-8-3693-8939-3.ch014",
+   "title": "Privacy Preserving Data Analysis With Generative AI",
+   "year": 2024,
+   "type": "book-chapter",
+   "venue": "Advances in human and social aspects of technology book series",
+   "publisher": "IGI Global",
+   "authors": [
+    "Majid Mumtaz",
+    "Muhammad Abdullah Tayyab",
+    "Noor Zaman Jhanjhi",
+    "Syeda Mariam Muzammal",
+    "Khizar Hameed"
+   ],
+   "language": "en",
+   "abstract": "Today, with the involvement of artificial intelligence (AI), where sensitive information is being collected massively to analyse data for various purposes, privacy-preserving data analysis has gained much importance in the data-driven world. Traditionally, using normal data analysis techniques, privacy-preserving methods often faced several security challenges to ensure the privacy of individuals and organizations where the shared data resources have been used for collaboration or decision-making. Hence, generative artificial intelligence has offered numerous solutions that can ensure privacy to such security concerns by enabling privacy-preserving analysis while getting fruitful knowledge from data. Therefore, in this chapter, the authors aim to provide an overview of privacy-preserving data analysis techniques using AI-based approaches such as differential privacy, federated learning (FL), generative adversarial network (GAN), and other variational auto-encoders (VAEs). While providing individuals protection in privacy, they have discussed how generative AI can be used to preserve statistical properties of plain data using synthetic data analysis. Moreover, some real-world applications have also been part of the discussion to illustrate the effectiveness of such techniques in various domains. Finally, they have also provided some future challenges, limitations, and ethical considerations for implementing these techniques effectively and have provided future directions in the rapidly emerging domain."
+  },
+  {
+   "openalex": "https://openalex.org/W7114904446",
+   "doi": "10.1201/9781003587781-13",
+   "title": "Data Privacy and Security in Artificial Intelligence",
+   "year": 2025,
+   "type": "book-chapter",
+   "venue": "Auerbach Publications eBooks",
+   "publisher": "",
+   "authors": [
+    "M. Jaithoon Bibi",
+    "V. Kavitha",
+    "B. Sundaravadivazhagan"
+   ],
+   "language": "en",
+   "abstract": "As artificial intelligence (AI) systems become gradually integrated and addicted to industries ranging from healthcare to economics, ensuring the privacy and security of sensitive data becomes matter of paramount importance, such as in healthcare for predictive diagnostics and personalized treatments, and in finance for fraud detection and risk management. The growth in data-driven decision-making, combined with AI’s capability to examine huge quantities of personal information, raises significant privacy concerns, including risks of unauthorized access to sensitive data, potential misuse for surveillance, and inadvertent exposure due to improper anonymization. This chapter explores a comprehensive range of data confidentiality and safety tools designed to protect complex information while enabling trustworthy AI development. It discusses key privacy-preserving techniques, such as differential privacy (DP). These techniques ensure anonymization; federated learning (FL) supports decentralized model training; homomorphic encryption (HE) allows computation on encrypted data; and secure multi-party computation (SMPC) enables collaborative data processing without data sharing, thus highlighting their role in protecting data during model training and inference. The chapter also examines methods for ensuring compliance with regulatory frameworks like General Data Protection Regulation (GDPR) which enforces severe data protection laws across the EU, emphasizing consent and user control, while California Consumer Privacy Act (CCPA) grants California populace privileges and protect their private data, with admission, removal, and opt-out of sale, alongside emerging innovations that aim to improve both the privacy and interpretability of AI systems. Examples include “advances in explainable AI frameworks, privacy-preserving synthetic data generation, and improved adversarial defense mechanisms.” Furthermore, it presents practical strategies for evaluating their effectiveness in relations of security robustness, computational efficiency, scalability, and usability, balancing the trade-offs between security, model performance, and computational efficiency. By integrating robust privacy mechanisms into AI pipelines, this chapter provides insights into how to relate AI systems that are not only accurate and well-organized but also ethically sound. AI adheres to fairness, avoiding biases and discriminatory outcomes, while transparency involves making decision-making processes interpretable and auditable."
+  },
+  {
+   "openalex": "https://openalex.org/W4414544975",
+   "doi": "10.5220/0013735000004664",
+   "title": "From Encryption to Anonymization: Safeguarding Privacy in Data Mining",
+   "year": 2025,
+   "type": "conference-paper",
+   "venue": "International Conference on Futuristic Technologies (INCOFT)",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "authors": [
+    "Thanu Priya N",
+    "S. Krishna Kumari",
+    "John Peter K"
+   ],
+   "language": "en",
+   "abstract": "In the big data age, data mining has proven to be an important source of getting useful information in every area of life. But definitely the ever increasing volume and confidentiality of the data also raised issues of exposure and abuse of data. The aim of this paper is to examine a variety of privacy-enhancing technologies such as encryption and anonymization and their utility in solving these problems. Encryption protects the information during its various phases (storage, transfer, or computation)which allows secure working and sharing of information. Meanwhile, anonymizing methods(k-anonymization, l-diversity, or differential privacy) are able to cover individual’s identity by minimizing information in the databases. While these approaches provide unique strengths, they also face limitations, such as trade-offs between data utility and privacy protection, or even advanced re-identification attacks. This research emphasizes the hybrid nature of encryption and anonymization, proposing a structure that avoids obstacles when trying to combine these strategies. Likewise discussed are new types of technologies, such as synthetic data generation, federated learning and homomorphic encryption, which are likely to revolutionize the way secure data mining is perceived. With the suggested generative model accuracy of 92%, precision 0.91, recall 0.94 and F1 score of 0.92, the case is illustrated as to how the integration of high performance and privacy-preserving data mining techniques can be accomplished. With an AUC-ROC of 0.95, the model processes efficiently in real time. It classifies with accuracy and recall locking down 15 minutes for training and 1.2 seconds for inference. Tackling the technical, ethical, and legal aspects, this work argues to establish privacy-respecting frameworks to build confidence in data-informed innovations. The aim of these insights is to help scientists, practitioners, and decision-makers to think forward toward the age wherein privacy and data analytics will coexist peacefully."
+  },
+  {
+   "openalex": "https://openalex.org/W7170654309",
+   "doi": "10.1002/9781394383740.ch11",
+   "title": "Safeguarding Privacy and Security in AI‐Powered Healthcare Systems",
+   "year": 2026,
+   "type": "book-chapter",
+   "venue": "Wiley eBooks",
+   "publisher": "Wiley",
+   "authors": [
+    "Arpita Pareshkumar Maheriya",
+    "Sailesh Suryanarayan Iyer"
+   ],
+   "language": "en",
+   "abstract": "The exponential growth in healthcare data presents remarkable opportunities for efficient medical research, improving patient outcomes, early disease prediction, and improving healthcare data system mechanisms. Moreover, Internet of Medical Things enable real-time data acquisition and remote patient monitoring; however, it simultaneously introduces potential threats, including cyberattacks and unauthorized access of data. These cause considerable privacy and security challenges due to its sensitive medical dataset, diverse storage conditions, and intricate data sharing requirements. That underscores the need for robust encryption, stringent access controls, and effective trust management strategies. This chapter explores innovative strategies designed to safeguard healthcare data systems while preserving the utility of the data. Prominence is placed on privacy-preserving machine learning methodologies, blockchain technology, and quantum-safe cryptography. To empower machine learning capabilities on sensitive healthcare datasets without necessitating direct sharing, striking a harmonious balance between data utility and privacy, methods such as federated learning, data anonymization, differential privacy, and synthetic data generation are mentioned in this chapter. Furthermore, blockchain technology provides decentralized solutions that ensure data integrity, secure sharing, and the anonymity of data generated by IoT devices, effectively counteracting the vulnerabilities associated with conventional systems. To future-proof the healthcare system, it is essential to adopt quantum-safe cryptography standards alongside advanced user authentication mechanisms. By safeguarding privacy while allowing the integration of diverse datasets, this chapter demonstrates a secure, efficient, and personalized model for healthcare based on presenting the future challenges. It aims to guide practitioners, researchers, and policymakers in leveraging these technologies to preserve confidential patient data and advance personalized care delivery."
+  },
+  {
+   "openalex": "https://openalex.org/W4405697608",
+   "doi": "10.54337/aau757771238",
+   "title": "Aspects of Deep Spatio-Temporal Analytics for Time Series, Streaming, and Trajectory Data",
+   "year": 2024,
+   "type": "dissertation",
+   "venue": "VBN Forskningsportal (Aalborg Universitet)",
+   "publisher": "Aalborg University",
+   "authors": [
+    "Hao Miao"
+   ],
+   "language": "en",
+   "abstract": "The widespread deployment of wireless and mobile devices results in a proliferation of spatio-temporal data (e.g., time series, streaming, and trajectory data) that is essential for applications, e.g., traffic and air quality prediction, where spatio-temporal analytics plays a key role in ensuring safety, predictability, and reliability. While recent advances in deep learning have demonstrated superior performance in spatio-temporal analytics, many approaches struggle to adapt to real-world conditions. In particular, existing methods suffer from three limitations: 1) deep learning methods typically require large-scale training data, incurring high storage and computational costs; 2) when applied to streaming data, many models suffer from catastrophic forgetting, resulting in deteriorating prediction accuracy over time; and 3) existing solutions often assume centralized data, which leads to privacy concerns and fails to exploit decentralized data processing. This Ph.D. study aims to systematically study spatio-temporal analytics using emerging deep learning techniques. Specifically, we target four types of functionality: time series dataset condensation, streaming spatio-temporal prediction, federated trajectory recovery, and federated trajectory similarity learning. First, we address the problem of time series dataset condensation. The goal is to reduce training costs by summarizing large datasets into smaller, synthetic datasets that can then be used for training instead. We introduce TimeDC, an efficient time series dataset condensation framework that uses two-fold modal matching. TimeDC encompasses a time series feature extraction module for effective feature learning, a decomposition-driven frequency matching module for achieving temporal correlation preservation, and a curriculum-based trajectory matching module for ensuring that the synthetic datasets capture key patterns in the original dataset. Extensive experiments on real data verify the effectiveness of TimeDC.Second, we investigate spatio-temporal prediction on streaming data. We propose URCL, a unified replay-based continuous learning framework with three key modules: data integration, spatio-temporal continuous representation learning, and spatio-temporal prediction. Specifically, a spatio-temporal iii mixup mechanism is introduced to alleviate catastrophic forgetting, and a simple siamese network is designed to facilitate holistic feature learning. Extensive experiments on real datasets offer evidence of the effectiveness of URCL in continuous learning environments. Third, we study the problem of federated trajectory recovery, focusing on privacy preservation and enabling decentralized training. We propose LighTR+, a horizontal federated framework, which consists of a lightweight local trajectory embedding module, an intra-domain knowledge distillation module, and a meta-knowledge enhanced local-global training scheme. LighTR+ alleviates intra-and inter-domain interferences across clients while reducing communication costs between clients and the server, thereby facilitating privacy protection and improving efficiency. Fourth, we explore federated trajectory similarity learning for decentralized data processing. We propose the F-TSL framework based on horizontal federated learning, a server-clients architecture. The framework includes a local trajectory preprocessing and learning module for clients, a privacy-preserving clustering module, and a server-side aggregation module, where the privacypreserving clustering module leverages differential privacy to handle data heterogeneity across clients. Experiments on real data demonstrate the effectiveness of F-TSL at preserving privacy and facilitating efficient decentralized learning.I would like to thank many people who have supported me during my Ph.D. studies. First and foremost, I would like to express my sincere gratitude to my supervisor Prof. Christian S. Jensen for his continuous support of my Ph.D. study and research.I have gained a wealth of knowledge and skills, covering topics such as scientific writing and research methods, due to his meticulous guidance. Prof. Christian S. Jensen has always been encouraging and open to various research topics, which granted me freedom to explore different research fields. This experience has equipped me with a broad research vision that will benefit me in my future academic career. It has been my pleasure to be one of his Ph.D. students.I deeply appreciate his invaluable guidance and instructions throughout my Ph.D. study. Second, I would like to express my appreciation to my co-supervisor Prof. Chenjuan Guo.I appreciate that she offered me the opportunity to be one of her Ph.D. students.I would like to thank Prof. Chenjuan Guo for her unique ideas and valuable comments in preparing and revising my papers, which taught me how to write good research papers. Additionally, her guidance in my daily life has"
+  },
+  {
+   "openalex": "https://openalex.org/W7223989213",
+   "doi": "10.1049/pbhe070f_ch1",
+   "title": "Cryptographic algorithms for intelligent healthcare systems: historical perspectives and emerging trends",
+   "year": 2026,
+   "type": "book-chapter",
+   "venue": "",
+   "publisher": "",
+   "authors": [
+    "Kingsley Eyiogwu Onu",
+    "Promise Elechi"
+   ],
+   "language": "en",
+   "abstract": "The revolution in healthcare - fuelled by artificial intelligence, cloud computing and connected devices - has brought us to a future of real-time patient monitoring, predictive medicine and unprecedented collaboration. Yet this powerful new landscape rests on a critical foundation: the absolute need to protect sensitive patient data, which is now central to maintaining trust and meeting legal standards. This chapter charts the evolution of cryptography in healthcare, from basic password protection to the sophisticated privacy-preserving systems that enable secure AI analytics and collaborative research. To move beyond theoretical proposals, we built a simulation framework to rigorously test how different cryptographic methods perform under realistic healthcare conditions, measuring the tangible trade-offs between privacy and practicality. Our findings are both promising and actionable: by using privacy-preserving techniques like federated learning enhanced with differential privacy, hospitals can collaboratively train AI models that retain 90 per cent accuracy - a minimal 5 per cent drop from unprotected models - while robustly safeguarding individual patient data. For the wearable sensors and medical devices that power modern care, we found that lightweight encryption algorithms like ChaCha20 can operate two to three times faster than standard methods, a crucial efficiency for battery-dependent hardware. We examine this entire ecosystem, from established standards like Advanced Encryption Standard (AES) and Rivest-Shamir-Adleman (RSA) to cutting-edge tools like homomorphic encryption, through the demanding lens of real-world healthcare - where systems must be fast, compliant and compatible with legacy infrastructure. Our analysis of existing research reveals significant gaps: a lack of real-world testing, insufficient performance data for medical hardware and scant practical road maps for the looming quantum computing threat. While our own work uses simulations and synthetic data within these necessary constraints, it yields eight concrete lessons for the field, emphasising adaptive design, interdisciplinary collaboration and, above all, security that supports rather than hinders patient care. This chapter aims to equip both researchers with a technical road map for future innovation and practitioners - from hospital IT directors to policymakers - with a practical guide for navigating the security decisions that will define the next generation of intelligent and trustworthy healthcare."
+  },
+  {
+   "openalex": "https://openalex.org/W3186942617",
+   "doi": "",
+   "title": "Strategies in Botnet Detection and Privacy Preserving Machine Learning",
+   "year": 2021,
+   "type": "dissertation",
+   "venue": "Digital Commons - University of South Florida (University of South Florida)",
+   "publisher": "University of South Florida",
+   "authors": [
+    "Di Zhuang"
+   ],
+   "language": "en",
+   "abstract": "Peer-to-peer (P2P) botnets have become one of the major threats in network security for serving as the infrastructure that responsible for various of cyber-crimes. Though a few existing work claimed to detect traditional botnets effectively, the problem of detecting P2P botnets involves more challenges. In this dissertation, we present two P2P botnet detection systems, PeerHunter and Enhanced PeerHunter. PeerHunter starts from a P2P hosts detection component. Then, it uses mutual contacts as the main feature to cluster bots into communities. Finally, it uses community behavior analysis to detect potential botnet communities and further identify bot candidates. Enhanced PeerHunter is an extension of PeerHunter, aiming to use network-flow level community behaviors to detect waiting stage P2P botnets, even in the scenario that P2P bots and legitimate P2P applications are running on the same set of hosts. Through extensive experiments with real and simulated network traces, both PeerHunter and Enhanced PeerHunter can achieve very high detection rate and low false positives. The major component of our P2P botnet detection is a community detection algorithm. Community detection is of great importance for online social network analysis. The volume, variety and velocity of data generated by today's online social networks are advancing the way researchers analyze those networks. For instance, real-world networks, such as Facebook, LinkedIn and Twitter, are inherently growing rapidly and expanding aggressively over time. However, most of the studies so far have been focusing on detecting communities on the static networks. It is computationally expensive to directly employ a well-studied static algorithm repeatedly on the network snapshots of the dynamic networks. We propose DynaMo, a novel modularity-based dynamic community detection algorithm, aiming to detect communities of dynamic networks as effective as repeatedly applying static algorithms but in a more efficient way. In the experimental evaluation, a comprehensive comparison has been made among DynaMo, Louvain (static) and 5 other dynamic algorithms. Extensive experiments have been conducted on 6 real-world networks and 10,000 synthetic networks. Our results show that DynaMo outperforms all the other 5 dynamic algorithms in terms of the effectiveness, and is 2 to 5 times (by average) faster than Louvain algorithm. In the big data era, many real-world applications, e.g., botnet detection, community detection, image recognition, require to collect a large amount of data from individuals, which involves more privacy concerns. The collected data could be repurposed in different ways, so it could be reused for entirely different purposes by different data users, which were not envisioned at the data collection stage by the data publisher but might jeopardize someone else's privacy. To provide strong privacy guarantees for the collected data and to give the data users greater flexibility in conducting the required data analysis, it is of great importance to enable privacy-enhancing technologies in such analysis. In this dissertation, we present several privacy-enhancing technologies for data mining and machine learning applications, utilizing the concept of dimensionality reduction and differential privacy, including (i) a privacy-preserving facial recognition approach utilizing dimensionality reduction techniques; (ii) a perturbation-based utility-aware privacy-preserving data releasing framework; and (iii) a locally differentially private distributed deep learning framework via knowledge distillation."
+  },
+  {
+   "openalex": "https://openalex.org/W4392377633",
+   "doi": "10.30574/wjaets.2024.11.1.0024",
+   "title": "Developing advanced data science and artificial intelligence models to mitigate and prevent financial fraud in real-time systems",
+   "year": 2024,
+   "type": "article",
+   "venue": "World Journal of Advanced Engineering Technology and Sciences",
+   "publisher": "GSC Online Press",
+   "authors": [
+    "Temitope Oluwatosin Fatunmbi"
+   ],
+   "language": "en",
+   "abstract": "The prevalence of financial fraud poses significant challenges to global financial stability, resulting in billions of dollars in losses annually and undermining consumer trust in financial institutions. With the increasing complexity and volume of financial transactions driven by the rapid growth of digital banking and e-commerce, traditional fraud detection methodologies have proven inadequate in addressing the scale and sophistication of modern fraudulent activities. This paper seeks to investigate and delineate the development of advanced data science and artificial intelligence (AI) methodologies aimed at detecting, mitigating, and preventing financial fraud in real-time systems. By exploring a range of state-of-the-art models, algorithms, and technologies, this research aims to provide comprehensive insights into how these systems can be deployed effectively to safeguard financial operations and maintain systemic integrity. Financial fraud detection is inherently challenging due to the dynamic and evolving nature of fraudulent tactics. The emergence of techniques such as machine learning (ML) and deep learning (DL) has significantly enhanced the ability to identify complex, non-linear patterns within large datasets that were previously undetectable by conventional rule-based systems. This paper focuses on the integration of supervised, unsupervised, and semi-supervised learning methods, as well as hybrid approaches that combine different algorithmic strategies for greater detection accuracy. In the context of financial fraud, algorithms such as decision trees, support vector machines (SVM), random forests, and neural network architectures have been adapted and fine-tuned to operate under stringent latency constraints inherent in real-time processing systems. Moreover, the adaptation of generative adversarial networks (GANs) for synthetic data generation and anomaly detection is examined to bolster the robustness and adaptability of fraud detection models. A critical aspect of this research lies in the exploration of feature engineering and data pre-processing techniques to optimize the input datasets for AI models. Given that the quality of data directly influences the efficacy of predictive algorithms, innovative feature extraction, dimensionality reduction, and data augmentation methods are discussed in detail. The use of time-series analysis and sequence modeling, especially through recurrent neural networks (RNNs) and long short-term memory (LSTM) networks, is emphasized for fraud detection in transactions that require contextual and sequential understanding. Such methodologies enable the capture of temporal dependencies that are essential for detecting anomalous behaviors indicative of fraudulent activities. Additionally, the paper addresses the significance of explainable AI (XAI) in the realm of financial fraud prevention. Trust in AI-driven fraud detection systems can be undermined by their \"black-box\" nature, where decision-making processes remain opaque to users and regulators. As such, incorporating interpretable models and explainability tools is essential for meeting regulatory requirements and fostering confidence in automated systems. This research evaluates various XAI techniques, such as SHAP (SHapley Additive exPlanations) and LIME (Local Interpretable Model-agnostic Explanations), and their integration with AI models to ensure that the decision-making process can be audited and understood by human analysts. The paper also explores the real-world applicability of AI and data science-based fraud detection through case studies of financial institutions and tech firms that have implemented such systems. These case studies illustrate the challenges faced, such as the need for real-time processing, false positive management, and system scalability. Furthermore, it provides an analysis of the trade-offs between model accuracy, computational resources, and real-time performance requirements. The dynamic nature of fraud tactics demands adaptive learning mechanisms that can update models in response to new data, which brings attention to the necessity of continuous learning and model retraining protocols. Techniques such as online learning and active learning are discussed as viable solutions to ensure that models remain effective against emerging fraud patterns. The challenges of data privacy and security are also examined, given the sensitive nature of financial data. AI and ML models, particularly those deployed in real-time environments, must comply with stringent data protection laws such as the General Data Protection Regulation (GDPR) and regional financial regulations. The implications of privacy-preserving machine learning, differential privacy, and federated learning as methods to process data without compromising individual user privacy are evaluated. This aspect is critical for building trust between financial institutions and customers, ensuring that fraud detection efforts do not come at the expense of user data confidentiality. Lastly, the research covers future directions and emerging trends that could shape the landscape of financial fraud detection and prevention. The integration of blockchain technology and distributed ledger systems is considered for enhancing transparency and reducing opportunities for fraudulent activities. Advanced threat intelligence platforms that leverage cross-industry data sharing and the collective insights of AI models trained on diverse datasets are also discussed as potential avenues for mitigating fraud in a proactive manner. The role of collaborative networks and the potential for AI-driven fraud detection to be part of a larger cybersecurity framework are posited as next-generation solutions to create a more secure financial ecosystem. The findings of this research underline the significance of continuous advancements in data science and AI to stay ahead of increasingly sophisticated financial fraud tactics. While AI models have shown promising capabilities in detecting fraudulent activities in real-time, challenges such as model interpretability, scalability, and adaptability remain prominent. This paper concludes with a strategic roadmap for financial institutions, policymakers, and technology developers to enhance the efficacy of fraud prevention strategies, which include fostering innovation in AI-driven solutions, promoting the development of robust real-time processing infrastructures, and encouraging collaborative research efforts that leverage cross-sector knowledge and resources."
+  },
+  {
+   "openalex": "https://openalex.org/W4409251311",
+   "doi": "10.1055/s-0044-1800731",
+   "title": "Best Paper Selection",
+   "year": 2024,
+   "type": "article",
+   "venue": "Yearbook of Medical Informatics",
+   "publisher": "Georg Thieme Verlag",
+   "authors": [],
+   "language": "en",
+   "abstract": "Appendix: Content Summaries of Selected Best Papers for the IMIA Yearbook 2023 Section Clinical Information Systems Last year was the first time we used an AI tool (https://www.explainpaper.com) to automatically generate the summaries of the articles, as we are convinced that AI will bring groundbreaking changes in the field of clinical information systems as well as in many other areas of our lives. As we have only received positive feedback on this approach, we would like to continue with it and are using ChatGPT-4 this year with the following prompt after uploading the pdf version of a paper: The output is again unmodified as provided by the AI (including formatting). “Provide a content summary of this article structured as follows: Short overview of content in max. 200 words, Detailed description with subheadings (max 150 words each) Goal Methods Findings Implications Answer the question (approx 300 words): Is this publication an example of outstanding research?” Theodorou, B., Xiao, C., & Sun, J. Synthesize high-dimensional longitudinal electronic health records via hierarchical autoregressive language model. Nature communications, 14(1), 5305. Short Overview The article discusses the development and evaluation of the Hierarchical Autoregressive Language Model (HALO) for generating synthetic electronic health records (EHRs). The primary aim is to create realistic, high-dimensional EHR data that preserves patient privacy and supports various machine learning (ML) applications. HALO utilizes a hierarchical, autoregressive approach to model the complex relationships within EHR data. The study demonstrates that HALO can generate synthetic EHRs that closely mirror real data, improve predictive modeling accuracy, and maintain patient privacy, thus offering a viable alternative for sharing and analyzing healthcare data. # Detailed Description Goal The goal of the research is to develop a method for generating high-dimensional, longitudinal synthetic EHRs that preserve the statistical properties of real EHRs while ensuring patient privacy. The synthetic data should be suitable for machine learning and statistical analysis, providing an alternative to real EHRs that are often difficult to share due to privacy concerns. # Methods The researchers designed HALO, a Hierarchical Autoregressive Language Model, to generate synthetic EHR data. HALO includes: Visit-level Module: Uses transformer decoder blocks to represent a patient's visit history. Code-level Module: Employs masked linear layers to generate variables within each visit, based on previous visits and intra-visit data. This method models the probability distribution of EHRs at multiple granularities. The model was trained on outpatient claims data and MIMIC-III inpatient EHR data, and its performance was compared to several existing EHR generation techniques. # Findings HALO was found to generate synthetic EHR data with high fidelity, achieving an R2 correlation above 0.9 when compared to real EHRs. It improved predictive modeling accuracy by more than 17% over baseline methods. Additionally, ML models trained on HALO-generated data achieved nearly the same accuracy as those trained on real data. HALO's synthetic data enabled these models to attain an AUC of 0.938, compared to 0.943 for models trained on real data. Privacy evaluations showed that HALO effectively protected patient privacy. # Implications The successful development of HALO implies significant advancements in synthetic EHR generation. The model allows for the safe sharing and analysis of EHR data without compromising patient privacy, thereby supporting broader applications in healthcare, such as patient phenotyping and disease prediction. This capability can accelerate the adoption of AI and ML in healthcare by mitigating the privacy and security concerns that typically hinder data sharing. # Is This Publication an Example of Outstanding Research? Yes, this publication exemplifies outstanding research due to several key factors: Innovative Methodology: HALO introduces a novel hierarchical autoregressive approach specifically tailored to the complex nature of EHR data. This method effectively handles high-dimensionality and temporal relationships, surpassing the limitations of existing techniques. Comprehensive Evaluation: The study conducts extensive experiments on both outpatient and inpatient datasets, rigorously comparing HALO's performance against multiple existing methods. This thorough evaluation underscores HALO's superiority in generating realistic data and enhancing predictive modeling accuracy. Significant Practical Impact: HALO's ability to produce high-fidelity synthetic EHR data while preserving privacy has profound implications for healthcare. It facilitates the sharing of EHR data for research and analysis, addressing legal and ethical concerns that often restrict data access. Quantifiable Success: The research provides clear, quantifiable evidence of HALO's effectiveness. Metrics such as R2 correlation, predictive modeling improvements, and AUC values offer robust validation of the model's capabilities. Privacy Protection: The study places a strong emphasis on privacy, conducting rigorous evaluations to ensure that HALO-generated data does not compromise patient confidentiality. This dual focus on data fidelity and privacy is critical for real-world application. In summary, the combination of innovative methodology, comprehensive evaluation, significant practical impact, quantifiable success, and strong privacy protection makes this publication an outstanding contribution to the field of synthetic EHR generation. Mukherjee, P., Humbert-Droz, M., Chen, J. H., & Gevaert, O. (2023). SCOPE: predicting future diagnoses in office visits using electronic health records. Scientific reports, 13(1), 11005. # # Short Overview The article “SCOPE: Predicting Future Diagnoses in Office Visits Using Electronic Health Records” by Mukherjee et al. (2023) presents the development of the SCOPE model, designed to predict future diagnoses during office visits using electronic health records (EHRs). The model utilizes machine learning techniques, specifically logistic regression and random forests, to analyze past diagnoses, lab results, and demographic information. The research highlights that SCOPE offers a high degree of accuracy and interpretability, outperforming deep learning models in some aspects. The study emphasizes the potential of SCOPE to improve clinical decision-making and reduce the administrative burden on healthcare providers. # Detailed Description Goal The primary goal of the study is to develop an interpretable and scalable machine learning model, SCOPE, to predict likely diagnoses at an office visit based on a patient's past medical history and lab results. The aim is to assist physicians in pre-visit planning and post-visit documentation, ultimately enhancing patient care and reducing the clerical workload associated with EHRs. # Methods The researchers collected and de-identified EHR data from 2,701,522 patients at Stanford Healthcare over eight years. They selected a cohort of 524,198 patients with multiple encounters and frequently occurring diagnosis codes. The SCOPE model uses a binary relevance-based multi-label modeling strategy with logistic regression and random forests as base classifiers. The model was trained on various time windows for aggregating past diagnoses and lab results, and its performance was compared to a recurrent neural network (RNN) based deep learning method. # Findings SCOPE demonstrated high predictive performance, achieving a median AUROC of 0.904 across 583 diseases. When predicting the first occurrence of a disease, the model achieved a median AUROC of 0.796. Random forests outperformed logistic regression, particularly when integrating diagnostic codes, lab results, and demographic data. SCOPE's performance was comparable to or better than the deep learning models tested, with significant advantages in terms of interpretability and simplicity. # Implications The development of SCOPE has several implications: Improved Clinical Decision-Making: By predicting likely diagnoses before an office visit, SCOPE can assist physicians in better preparing for patient encounters and ensuring comprehensive documentation. Reduced Clerical Burden: The model can streamline the documentation process, potentially reducing the time physicians spend on EHRs and mitigating burnout. Enhanced Interpretability: Unlike deep learning models, SCOPE's predictions are interpretable, allowing healthcare providers to understand the rationale behind each diagnosis prediction, thus fostering trust and transparency in AI-driven healthcare. # Is This Publication an Example of Outstanding Research? Yes, this publication is an example of outstanding research for several reasons: Innovative Methodology: The study presents a novel approach to predicting future diagnoses using a combination of logistic regression and random forests, tailored to handle the complexity and diversity of EHR data. The use of binary relevance-based multi-label classification is particularly noteworthy. Comprehensive Data Utilization: The researchers leveraged a vast dataset from Stanford Healthcare, encompassing over 2.7 million patients and 55 million encounters. This extensive dataset ensures robust model training and validation. High Predictive Performance: SCOPE achieved impressive predictive accuracy, with a median AUROC of 0.904, outperforming deep learning models in key metrics. This high level of accuracy is crucial for practical clinical applications. Interpretability and Transparency: One of the standout features of SCOPE is its interpretability. Unlike many deep learning models, SCOPE allows for clear understanding and explanation of its predictions. This transparency is essential for clinical adoption, as it helps build trust among healthcare providers. Practical Impact: The model addresses real-world challenges faced by physicians, such as the administrative burden of EHRs and the need for accurate pre-visit planning. By potentially reducing documentation time and improving diagnostic accuracy, SCOPE can have a significant positive impact on healthcare delivery. Thorough Evaluation: The study includes detailed comparisons with existing methods, including deep learning models, and demonstrates SCOPE's advantages in both performance and interpretability. This rigorous evaluation adds credibility to the findings. In conclusion, the combination of innovative methodology, comprehensive data use, high predictive performance, interpretability, practical impact, and thorough evaluation makes this publication a prime example of outstanding research in the field of healthcare informatics. Raab, R., Küderle, A., Zakreuskaya, A., Stern, A. D., Klucken, J., Kaissis, G., Rueckert, D., Boll, S., Eils, R., Wagener, H., & Eskofier, B. M. (2023). Federated electronic health records for the European Health Data Space. The Lancet. Digital health, 5(11), e840–e847. # # Short Overview The article “Federated Electronic Health Records for the European Health Data Space” by Raab et al. (2023) discusses the European Health Data Space (EHDS) initiative by the European Commission. The EHDS aims to empower EU citizens to access and control their personal health data while ensuring data privacy and security. The authors propose a federated personal health data space architecture, which stores health data on personal devices rather than centralized systems. This approach prioritizes citizen control and privacy, enabling secure and transparent data sharing for both primary and secondary uses, such as healthcare delivery and research. The paper highlights the potential benefits of this system in overcoming privacy concerns and facilitating large-scale health research. # Detailed Description Goal The primary goal of the study is to propose a federated personal health data space architecture that aligns with the EHDS initiative. This architecture aims to enhance citizen control over personal health data, ensure privacy and security, and facilitate the use of health data for both healthcare and research purposes. # Methods The proposed system involves storing health data on personal devices, which synchronize to form a federated network. This network allows citizens to manage and share their health data securely. Key components include: Data Storage: Personal health data are stored on individual devices like smartphones and laptops. Data Synchronization: Devices synchronize to maintain updated records across the network. Access Control: Citizens control who can access their data and under what conditions. Privacy Preservation: The system employs privacy-preserving techniques like differential privacy and federated learning to protect data. The system's design follows the principles of privacy-by-design, ensuring compliance with the General Data Protection Regulation (GDPR). # Findings The federated personal health data space offers several advantages: Enhanced Privacy: By storing data on personal devices, the system reduces the risk of data breaches associated with centralized databases. Citizen Control: Users have full control over their data, deciding who can access it and for what purposes. Interoperability: The system supports interoperability across different health information systems in the EU, facilitating seamless data exchange. Research Facilitation: Privacy-preserving techniques enable the use of health data for research without compromising individual privacy. The proposed system addresses the challenges of data availability, security, consistency, and quality, providing a robust framework for managing personal health data. # Implications Implementing the federated personal health data space can transform healthcare delivery and research in several ways: Empowered Citizens: Citizens gain more control over their health data, leading to increased engagement and better health outcomes. Enhanced Research: Researchers can access larger, more diverse datasets, enabling comprehensive studies and innovations in healthcare. Privacy Assurance: The system ensures that personal health data remain private and secure, fostering trust among users. Regulatory Compliance: The architecture aligns with GDPR requirements, ensuring legal compliance across the EU. The proposed system represents a significant advancement in digital health infrastructure, promoting a citizen-centered approach to health data management. # Is This Publication an Example of Outstanding Research? Yes, this publication is an example of outstanding research for several reasons: Innovative Approach: The authors propose a novel federated personal health data space architecture, which addresses the critical issues of data privacy and citizen control in the context of the EHDS initiative. This approach is innovative and forward-thinking, offering a viable alternative to centralized data storage systems. Comprehensive Framework: The study presents a well-rounded framework that considers technical, legal, and ethical aspects of health data management. The integration of privacy-preserving techniques like differential privacy and federated learning demonstrates a deep understanding of the complexities involved in protecting personal health data. Clear Alignment with Policy: The proposed system aligns with the European Commission's goals for the EHDS, ensuring that the research is relevant and timely. The authors provide a clear path for how their system can meet regulatory requirements and enhance the implementation of the EHDS. Practical Implications: The research has significant practical implications for both healthcare delivery and research. By enabling secure and transparent data sharing, the proposed system can improve patient outcomes, enhance the efficiency of healthcare systems, and facilitate groundbreaking research. Robust Methodology: The methodology outlined in the paper is robust, with detailed explanations of how the system operates, how data synchronization and privacy are maintained, and how citizen control is enforced. This thoroughness adds credibility to the proposed solution. Interdisciplinary Collaboration: The research benefits from the collaboration of experts across multiple disciplines, including biomedical engineering, artificial intelligence, and digital health. This interdisciplinary approach enriches the study and ensures a comprehensive analysis of the proposed system. In conclusion, Raab et al. 's (2023) study on federated electronic health records exemplifies outstanding research through its innovative approach, comprehensive framework, alignment with policy, practical implications, robust methodology, and interdisciplinary collaboration. The publication offers a significant contribution to the field of digital health, providing a viable solution to the challenges of data privacy and interoperability in the EHDS. # #"
+  },
+  {
+   "openalex": "https://openalex.org/W7160407952",
+   "doi": "10.5281/zenodo.20051012",
+   "title": "8th International Conference on Machine Learning & Applications (CMLA 2026)",
+   "year": 2026,
+   "type": "other",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "publisher": "European Organization for Nuclear Research",
+   "authors": [
+    "yang yang"
+   ],
+   "language": "en",
+   "abstract": "8th International Conference on Machine Learning & Applications (CMLA 2026) July 16 ~ 17, 2026, London, United Kingdom https://cmla2026.org/index Scope & Topics The 8th International Conference on Machine Learning & Applications (CMLA 2026) provides a premier global forum for researchers, practitioners, and industry experts to share the latest advances in machine learning theory, methodologies, and real world applications. As machine learning continues to transform science, engineering, business, and society, CMLA 2026 aims to bring together a diverse community to exchange ideas, present innovative research, and explore emerging challenges and opportunities in the field. The conference welcomes high quality contributions that demonstrate significant progress in foundational machine learning, cutting edge algorithms, large scale systems, and domain specific applications. Authors are invited to submit original research articles, case studies, survey papers, and industrial experiences that highlight meaningful advances in machine learning and its rapidly expanding ecosystem. CMLA 2026 encourages submissions across a broad range of topics, including but not limited to the areas listed below. By fostering collaboration between academia, industry, and research institutions, the conference seeks to accelerate innovation, deepen scientific understanding, and support the development of next generation machine learning technologies. Topics of interest include, but are not limited to, the following Foundations of Machine Learning  Statistical Learning Theory and Generalization  Optimization for ML (Convex, Non Convex, Large Scale)  Probabilistic Modeling, Bayesian Learning and Graphical Models  Causal Inference, Causal ML and Counterfactual Reasoning  Online Learning, Meta Learning and Continual Learning  Multi Task Learning, Transfer Learning and Domain Adaptation  Theory of Deep Learning and Emergent Behaviors Deep Learning and Representation Learning  Neural Network Architectures and Training Techniques  Self Supervised Learning and Contrastive Learning  Generative Models (GANs, Diffusion Models, VAEs)  Diffusion Models for Images, Text, Time Series, Molecules and Graphs  Foundation Models, LLMs, Vision Language Models and Multimodal Models  Efficient Deep Learning (Pruning, Quantization, Distillation)  Representation Learning for Structured, Temporal and Graph Data Reinforcement Learning, Decision Making and Embodied AI  Deep Reinforcement Learning and Policy Optimization  Multi Agent RL, Game Theory and Coordination  Offline RL, Safe RL and Risk Sensitive RL  World Models, Embodied AI and Interactive Learning  RL for Robotics, Control Systems and Real World Deployment  Hierarchical RL and Skill Discovery  Planning Augmented Models and Decision Transformers Natural Language Processing, Speech and Multimodal AI  Large Language Models and Instruction Tuned Models  Retrieval Augmented Generation (RAG) and Knowledge Grounded Models  Long Context Models, Memory Augmented Models and Tool Using LLMs  Text Generation, Summarization and Dialogue Systems  Speech Recognition, Speech Synthesis and Audio Language Models  Vision Language Models, Video Language Models and Multimodal Fusion  NLP for Low Resource Languages and Cross Lingual Learning Computer Vision, Perception and Graphics  Image Classification, Detection and Segmentation  3D Vision, Scene Understanding and SLAM  Vision Transformers and Diffusion Based Vision Models  Video Understanding, Action Recognition and Motion Prediction  Generative Vision Models, Neural Rendering and 3D Generation  Embodied Perception and Interactive Vision  Vision Language Action Models for Robotics Data Mining, Knowledge Discovery and Graph Learning  Graph Neural Networks (GNNs) and Graph Representation Learning  Knowledge Graphs, Reasoning and Neuro Symbolic AI  Large Scale Data Mining and Pattern Discovery  Time Series Forecasting, Anomaly Detection and Predictive Modeling  Simulation Based ML and Synthetic Data Generation  ML for Structured, Relational and Heterogeneous Data Trustworthy, Explainable and Responsible AI  Explainable AI (XAI) and Mechanistic Interpretability  Fairness, Accountability, Transparency and Ethics in ML  Robust ML, Adversarial Attacks and Defenses  Jailbreak Resistant LLMs and Safety Evaluation  Privacy Preserving ML (Differential Privacy, Federated Learning, Secure ML)  Safety Critical ML and Reliability  AI Governance, Risk Assessment and Policy Aligned ML ML Systems, Hardware Acceleration and Efficient Computing  Distributed and Parallel ML Systems  Training and Inference Optimization for Foundation Models  ML Compilers, Optimization and Deployment Frameworks  Edge ML, TinyML and On Device Learning  Edge Native Foundation Models and Distributed Inference  Neuromorphic Computing and Brain Inspired ML  Energy Efficient ML, Green AI and Carbon Aware ML Pipelines Applied Machine Learning and Domain Specific ML  Healthcare and Life Sciences  Medical Imaging, Diagnostics and Clinical Decision Support  Computational Biology, Genomics and Drug Discovery  Digital Health, Wearables and Personalized Medicine  ML for Neuroscience and Cognitive Modeling  ML for Digital Therapeutics and Clinical Decision Automation Science and Engineering  ML for Physics, Chemistry, Materials Science and Climate Modeling  Physics Informed ML and Scientific Machine Learning (SciML)  Differentiable Physics, Neural Simulators and ML Accelerated Simulation  ML for Robotics, Autonomous Systems and Control  ML for Smart Cities, IoT and Cyber Physical Systems Business, Finance and Social Systems  ML for Finance, Risk Modeling and Fraud Detection  Recommender Systems, Personalization and User Modeling  Social Network Analysis and Computational Social Science  ML for Policy Simulation and Societal Impact Modeling Emerging Trends  Agentic AI, Autonomous AI Systems and Multi Agent LLM Ecosystems  Tool Using AI, Planning Augmented LLMs and Autonomous Agents  Program Synthesis, AI for Code and ML Guided Theorem Proving  Quantum Machine Learning and Quantum Inspired Algorithms  AutoML, Neural Architecture Search (NAS) and Hyperparameter Optimization  ML for Foundation Model Alignment, Safety and Governance  ML for Autonomous Scientific Discovery and Robot Scientists  ML for Synthetic Biology, Bio Inspired Algorithms and Living Systems Paper Submission Authors are invited to submit papers through the conference Submission System by May 09, 2026. Submissions must be original and should not have been published previously or be under consideration for publication while being evaluated for this conference. The proceedings of the conference will be published by Computer Science Conference Proceedings (H index 46) in Computer Science & Information Technology (CS & IT) series (Confirmed). Selected papers from CMLA 2026, after further revisions, will be published in the special issues of the following journals.  Machine Learning and Applications: An International Journal (MLAIJ)  International Journal of Artificial Intelligence & Applications (IJAIA)  Advances in Vision Computing: An International Journal (AVC) Important Dates  Submission Deadline: May 09, 2026  Authors Notification: June 20, 2026  Registration & Camera-Ready Paper Due: June 27, 2026 Contact Us Here's where you can reach us: cmla@cmla2026.org (or) confer_cmla@yahoo.com For more details, please visit: https://cmla2026.org/index Paper Submission Link: https://cseit2026.org/submission/index.php"
+  }
+ ]
+}

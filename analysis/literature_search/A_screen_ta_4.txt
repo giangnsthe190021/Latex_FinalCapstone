@@ -1,0 +1,89 @@
+# Search A, title and abstract screening, records A271-A358 (codes as in A_screen_ta_1.txt)
+A271 exc:R1 software release (code of A015)
+A272 exc:R1 survey
+A273 exc:R1 review
+A274 exc:R1 overview article
+A275 exc:R1 book chapter
+A276 exc:R1 overview article
+A277 exc:R2 framework without federated learning
+A278 exc:R1 book chapter
+A279 chk  VAE-LSTM privacy-preserving DDoS detector: federation not stated
+A280 exc:R1 book chapter
+A281 exc:R1 review
+A282 exc:R1 review
+A283 exc:R1 systematic review
+A284 exc:R2 LSTM detector, FL only as future work
+A285 exc:R4 edge data offloading (title; no abstract)
+A286 exc:R1 review
+A287 exc:R1 overview article
+A288 exc:R1 dissertation (Turkish)
+A289 exc:R1 overview with framework, no evaluation stated
+A290 exc:R1 review
+A291 exc:R1 software record
+A292 chk  CGAN augmentation for smart-grid detector: federation not stated
+A293 exc:R1 review (title; no abstract)
+A294 exc:R1 analysis of strategies
+A295 chk  cloud security with AI (no abstract)
+A296 chk  FL with generative AI against adversarial attacks in IoV: generator role not stated
+A297 exc:R3 SMOTE
+A298 exc:R1 taxonomy
+A299 exc:R1 review
+A300 exc:R3 physics simulation, no generative model
+A301 exc:R1 review
+A302 exc:R3 LLM monitoring, no generator trained by clients
+A303 exc:R1 systematic analysis
+A304 exc:R3 no generative model
+A305 chk  federated transfer learning with generative AI and blockchain: generator role not stated
+A306 exc:R1 review
+A307 exc:R1 bibliometric analysis
+A308 exc:R1 review (title; no abstract)
+A309 exc:R3 no generative model trained by clients
+A310 exc:R1 overview
+A311 exc:R1 book chapter
+A312 exc:R1 overview
+A313 exc:R1 editorial
+A314 exc:R1 overview (title; no abstract)
+A315 exc:R1 review
+A316 exc:R2 CNN-LSTM-GAN without federated learning
+A317 exc:R4 customer segmentation
+A318 exc:R3 no generative model
+A319 exc:R1 dissertation
+A320 exc:R1 systematic review
+A321 exc:R1 review
+A322 exc:R3 synthetic pipeline, no generative model trained by clients
+A323 exc:R1 survey
+A324 exc:R1 book
+A325 exc:R3 rule mining, no generative model
+A326 exc:R4 reinforcement learning control
+A327 exc:R1 systematic review
+A328 exc:R3 no generative model
+A329 exc:R1 review (title; no abstract)
+A330 exc:R3 no generative model
+A331 exc:R4 vehicular coordination
+A332 exc:R1 survey
+A333 exc:R1 dataset record
+A334 exc:R3 no generative model
+A335 exc:R4 climate and VANET parametrisation
+A336 exc:R1 comparative analysis of algorithms
+A337 exc:R1 review
+A338 exc:R1 review
+A339 exc:R1 book
+A340 exc:R4 blockchain transaction security (title; no abstract)
+A341 exc:R1 book
+A342 exc:R1 book
+A343 exc:R1 overview
+A344 exc:R1 scoping review
+A345 exc:R1 conference announcement
+A346 exc:R4 labour economics
+A347 exc:R3 no generative model
+A348 exc:R4 robot imitation learning
+A349 exc:R1 editorial
+A350 exc:R1 framework overview
+A351 exc:R1 dataset record
+A352 exc:R3 no generative model (match in references only)
+A353 exc:R4 economics (match in references only)
+A354 exc:R4 medicine (match in references only)
+A355 exc:R4 economics (match in references only)
+A356 exc:R4 construction contracts (match in references only)
+A357 exc:R4 economics (match in references only)
+A358 exc:R3 attention-augmented transformer, no generative model (title; no abstract)
