@@ -2,7 +2,7 @@
 
 Protocol: `protocol.md` (written before screening, changes logged at its end). One reviewer screened and extracted.
 Searches run on 2026-12-10 (UTC; 2026-12-11 local time), IEEE Xplore on 2026-12-11; screening and full-text reading
-on 2026-12-11.
+on 2026-12-11; full texts supplied by the team read on 2026-12-12 (protocol change 14).
 Every count below is computed from the files of this folder (`*_merged.json`, `*_screen_ta*`, `*_extraction.csv`,
 `C_fulltext.csv`), by the scripts in `scripts/`.
 
@@ -23,26 +23,29 @@ Every count below is computed from the files of this folder (`*_merged.json`, `*
 | Kept: criteria met on the abstract | 101 | `A_screen_ta_final.json` 85, `A_screen_ta_ieee.json` 16 |
 | Kept: a criterion unclear or no abstract (full text needed) | 61 | 54 and 7 |
 | Full text sought (DP or cryptographic protection named in title or abstract) | 26 | `A_extraction.csv` |
-| Full text read (5 on 2026-12-11, 5 by the team in 2026-10) | 10 | |
-| Full text not read (15 IEEE, closed access; 1 ScienceDirect, open access behind a CAPTCHA) | 16 | |
-| Excluded at full text | 3 | A114 R3, A175 R3, A268 R2 |
+| Full text read (5 on 2026-12-11, 5 by the team in 2026-10, 9 supplied by the team on 2026-12-12) | 19 | |
+| Full text not read (7 IEEE, closed access) | 7 | A019, A033, A081, A122, A164, A367, A612 |
+| Excluded at full text | 5 | A114 R3, A175 R3, A268 R2, A128 R3, A158 R3 |
 | Not sought (no privacy mechanism named in title or abstract) | 136 | |
-| **Included (all found by the search; salim2025 is A423, found by IEEE Xplore)** | **100** | |
-| of which read in full | 7 | A017, A058, A099, A127, A153, A192, A423 (salim2025) |
-| of which full text sought but not read | 15 | coded from the abstract |
+| **Included (all found by the search; salim2025 is A423, found by IEEE Xplore)** | **98** | |
+| of which read in full | 14 | A007, A010, A017, A038, A058, A075, A099, A111, A123, A127, A153, A192, A382, A423 (salim2025) |
+| of which full text sought but not read | 6 | coded from the abstract |
 | of which coded from the abstract only | 78 | |
 | Unresolved (criterion still unclear, full text not sought or read) | 59 | A367 among them: DP named, full text closed |
 
-Coding of the 100 included studies (abstract level unless read in full, `A_extraction.csv`):
-DP named 19, with a numeric budget 4 (A081 eps 3.4 from the abstract; A127 eps 1.0 on the downstream classifier;
-A153 eps 1.92 on all updates of a detector; A158 eps 0.5 from the abstract, full text not read).
-A cryptographic or ledger mechanism named 10; in the 7 read in full, none applies cryptographic secure aggregation to
-uplink generator updates (A192 shares only downlink synthetic data; A099 and A058 use the word for integrity or a
-ledger; A017 encrypts V2X messages; A153 names encrypted updates without a scheme). A111 (masking secure aggregation
-next to GAN minority synthesis), A128 (CKKS and SMPC for isolation-forest updates) and A382 (WGAN-GP at the nodes,
-secure aggregation and homomorphic encryption named for model parameters) were not read; A612 names AEAD encryption of
-UAV messages, not of model updates. Generators named in the abstracts: GAN family, VAE, diffusion, or not named; none is
-a marginal or graphical-model synthesizer.
+Coding of the 98 included studies (full text where read, abstract otherwise, `A_extraction.csv`):
+DP named 19, with a numeric budget 7: A007 eps 1 (local DP on the classifier updates), A010 eps 4 (discriminator
+gradients), A075 eps 0.1, 1 and 10 (diffusion-model weights; overall accuracy and FID per eps), A081 eps 3.4 (abstract
+only), A123 eps 6 (discriminator and classifier gradients), A127 eps 1.0 (downstream classifier), A153 eps 1.92 (all
+updates of a detector). A158 (eps 0.5 on the federated CNN) is excluded at full text.
+A cryptographic or ledger mechanism named 9. In the 14 read in full, one study applies a cryptographic protocol to
+generator updates: A382 (malware images) encrypts the local gradient updates of its WGAN-GP at each node with additive
+homomorphic encryption, without naming the scheme or the key holder, and reports a "FedGAN + DP" variant without a
+budget. A111 masks the detector gradients only (its GAN stays at each client and is not shared); A007 names secure
+aggregation only in a figure caption; A192 shares only downlink synthetic data; A099 and A058 use the word for
+integrity or a ledger; A017 encrypts V2X messages; A153 names encrypted updates without a scheme. A612 (not read) names
+AEAD encryption of UAV messages, not of model updates. None of the 14 splits DP noise across clients under secure
+aggregation. Generators: GAN family, VAE, diffusion, or not named; none is a marginal or graphical-model synthesizer.
 
 ## Search B: DP marginal synthesis on distributed data (2019-2026)
 
@@ -59,17 +62,17 @@ a marginal or graphical-model synthesizer.
 | Kept: criteria met on the abstract | 9 | |
 | Kept: a criterion unclear | 4 | |
 | Full text sought | 13 | `B_extraction.csv` |
-| Full text read (5 on 2026-12-11, 2 by the team in 2026-10) | 7 | |
-| Full text not read (closed access, no abstract, or ACM refuses automated access) | 6 | |
-| Excluded at full text | 2 | B008 RB2 (mixture model by DP variational inference), B021 RB2 (only a DP-GAN is federated) |
-| **Included** | **9** | B001-B007, B014, B055 |
-| of which read in full | 5 | B002, B005, B006, B014, B055 |
-| Unresolved | 2 | B019, B032 |
+| Full text read (5 on 2026-12-11, 2 by the team in 2026-10, 3 supplied by the team on 2026-12-12) | 10 | |
+| Full text not read (closed access; the file supplied for B007 was another paper) | 3 | B001, B004, B007 |
+| Excluded at full text | 3 | B008 RB2 (mixture model by DP variational inference), B021 RB2 (only a DP-GAN is federated), B032 RB2 (contingency tables by randomised response, no synthetic records) |
+| **Included** | **10** | B001-B007, B014, B019, B055 |
+| of which read in full | 7 | B002, B003, B005, B006, B014, B019, B055 |
+| Unresolved | 0 | |
 
-Data of the 5 read in full: general tabular benchmarks (Adult, NLTCS, BR2000, Fire, Census, Credit Card Fraud, COMPAS,
-Diabetes) and, in FLAIM only, the DARPA intrusion benchmark evaluated by workload error and negative log-likelihood.
-None uses IoT or MQTT traffic, and none trains a downstream intrusion classifier. The abstracts of the other four
-name Twitter and Adult (B004) or no dataset.
+Data of the 7 read in full: general tabular benchmarks (Adult, NLTCS, BR2000, Fire, Census, Credit Card Fraud, COMPAS,
+Diabetes, Big5, FIES) and, in FLAIM only, the DARPA intrusion benchmark evaluated by workload error and negative
+log-likelihood. None uses IoT or MQTT traffic, and none trains a downstream intrusion classifier. The abstracts of the
+other three name Twitter and Adult (B004) or no dataset.
 
 ## Search C: works citing the dataset paper (Alatram et al. 2023)
 
@@ -81,11 +84,13 @@ name Twitter and Adult (B004) or no dataset.
 | Kept: the abstract names the dataset | 2 | |
 | Kept: data not named or no abstract | 42 | |
 | Full text sought | 44 | `C_fulltext.csv` |
-| Full text read | 7 | |
-| Excluded at full text (dataset named only in related work or references) | 4 | C018, C024, C085, C095 |
-| **Use the dataset, full text read** | **3** | Zhang 2026, Parra 2026, Rudrakar 2025 |
-| Use the dataset, full text not read | 4 | Swain 2025, Saiyed 2023, Dandapat 2026, Sunitha 2026 |
-| Unresolved, full text not read | 33 | |
+| Full text read (5 on 2026-12-11, 2 by the team in 2026-11, 25 supplied by the team on 2026-12-12) | 32 | |
+| Excluded at full text (dataset named only in related work, a table or references, or the dataset paper cited for another dataset) | 18 | C007, C010, C017, C018, C019, C020, C024, C025, C047, C054, C058, C061, C082, C084, C085, C095, C097, C112 |
+| **Use the dataset, full text read** | **14** | C013, C014, C016, C022, C027, C034, C036, C038, C066, C068, C074, C087, C094, C111 |
+| Use the dataset, full text not read | 0 | |
+| Unresolved, full text not read | 12 | |
 
-With the dataset paper itself, four studies enter the comparison table of Chapter 4.
+With the dataset paper itself, 15 studies meet both conditions. C066 and C022 (same authors) report the same scores,
+so they share one row of the comparison table of Chapter 4, which has 14 rows of published work. C036 reports no score
+for this dataset.
 The earlier snapshot (2026-11-09) counted 103 citing works; the count of 115 is from 2026-12-10.

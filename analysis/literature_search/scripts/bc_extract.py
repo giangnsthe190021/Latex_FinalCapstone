@@ -6,19 +6,20 @@ bta = {}
 for line in open('B_screen_ta.txt', encoding='utf-8'):
     m = re.match(r'^(B\d{3}) (\S+)\s+(.*)$', line.rstrip('\n'))
     if m: bta[m.group(1)] = (m.group(2), m.group(3))
+TEAM = 'PDF supplied by the team (2026-12-12), read in full'  # protocol change 14
 B = {
  'B001': ('not-read', 'inc', 'closed access (OpenAlex); no abstract', 'MRF over federated marginal join', 'vertical', 'not stated', 'not stated (no abstract)'),
  'B002': ('read', 'inc', 'full text read', 'Markov random field (PrivMRF)', 'vertical, two parties in the main experiments', 'FM sketches with randomised response; DH-based SMC for hash keys', 'NLTCS, Adult, BR2000, Fire'),
- 'B003': ('not-read', 'inc', 'closed access (OpenAlex)', 'latent tree model', 'vertical, semi-trusted curator', 'distributed Laplace perturbation', 'not named in the abstract'),
+ 'B003': ('read', 'inc', TEAM + ": the authors' preprint of the TDSC paper (same authors and title)", 'latent tree model (DPLT)', 'vertical, semi-trusted curator', 'secret-shared marginals; Laplace noise generated jointly under the Paillier cryptosystem', 'Adult, Big5'),
  'B004': ('not-read', 'inc', 'closed access (OpenAlex)', 'low-degree marginals', 'users under local DP', 'local DP', 'Twitter, Adult (abstract)'),
  'B005': ('read', 'inc', 'full text read (arXiv 2603.08832)', '2-way marginals compressed by random projection (PrivSyn paradigm)', 'horizontal', 'distributed perturbation', 'general tabular benchmarks; no network traffic'),
  'B006': ('read-earlier', 'inc', 'read in full by the team for Chapter 2', 'AIM (FLAIM, DistAIM)', 'horizontal', 'rho-zCDP; DistAIM with secure computation', 'tabular benchmarks and the DARPA intrusion benchmark; workload error and NLL only'),
- 'B007': ('not-read', 'inc', 'closed access (OpenAlex)', 'Bayesian network learned sequentially (DP-SUBN)', 'multi-party with curator', 'epsilon-DP', 'not named in the abstract'),
+ 'B007': ('not-read', 'inc', 'closed access (OpenAlex); the PDF supplied by the team on 2026-12-12 is another paper with the same title (IJPREMS 2025, doi 10.58257/IJPREMS42857), not this TKDE paper','Bayesian network learned sequentially (DP-SUBN)', 'multi-party with curator', 'epsilon-DP', 'not named in the abstract'),
  'B008': ('read', 'exc:RB2', 'full text read in Chrome: each party fits a mixture model with DP variational inference (DPVI), not marginals or a graphical model', 'mixture model (DPVI)', 'parties publish synthetic data', 'DP-SGD inside DPVI', 'UK Biobank'),
  'B014': ('read-earlier', 'inc', 'read in full by the team for Chapter 2', 'MWEM+PGM and AIM inside MPC (CaPS)', 'horizontal and vertical', 'secret sharing (DP-in-MPC)', 'general tabular benchmarks'),
- 'B019': ('not-read', 'ft', 'closed access (OpenAlex); no abstract', 'Bayesian networks', 'multiple sources', 'unknown', 'government microdata'),
+ 'B019': ('read', 'inc', TEAM, 'Bayesian network (GovSynBayes)', 'vertical: government departments hold attributes; a trusted server runs federated queries', 'counts by private set intersection over hashed identifiers; exponential mechanism for the network and Laplace noise on the marginals at the server', 'Adult, FIES, NLTCS, BR2000'),
  'B021': ('read', 'exc:RB2', 'the record is a conference abstract and was read whole: the federated configuration it reports is a DP-GAN; no federated graphical model is reported', 'PrivBayes (central) and DP-GAN (federated)', 'eight sites', 'DP', 'cardiology data, MIMIC-IV'),
- 'B032': ('not-read', 'ft', 'ACM PDF not opened (ACM DL refuses automated access)', 'randomised response contingency tables', 'user devices, local DP', 'local DP', 'not named in the abstract'),
+ 'B032': ('read', 'exc:RB2', TEAM + ': k-way contingency tables collected by randomised response and used for independence tests; no synthetic records are generated, although the paper calls the tables a case of synthetic data generation', 'randomised response contingency tables', 'user devices, local DP', 'local DP', 'Survey, Alarm, Child'),
  'B055': ('read', 'inc', 'full text read (USENIX PDF)', 'distributed AIM with DPF two-way marginals', 'vertical', 'MPC, replicated secret sharing over three servers', 'Adult (39,073 records for synthesis, 9,771 for test)'),
 }
 rows = []
@@ -43,10 +44,32 @@ C = {
  'C024': ('read', 'exc:RC2', 'open full text read by script: the dataset only motivates a simulated attack pattern; no experiment on it'),
  'C085': ('read', 'exc:RC2', 'open full text read by script: the dataset is named only in related work and references'),
  'C095': ('read', 'exc:RC2', 'open preprint read by script: the dataset is named only in related work and references'),
- 'C016': ('not-read-uses', 'ft', 'Swain et al. 2025: uses the dataset according to the comparison table of Zhang et al. 2026; full text not reachable'),
- 'C027': ('not-read-uses', 'ft', 'Saiyed and Al-Anbagi 2023: uses the dataset according to the comparison table of Zhang et al. 2026; full text not reachable'),
- 'C034': ('not-read-uses', 'ft', 'Dandapat and Mondal 2026: the publisher abstract names the dataset as a second validation set; behind a paywall'),
- 'C111': ('not-read-uses', 'ft', 'Sunitha and Kareemulla 2026, Sci. Rep.: the publisher abstract says it tests a training-free detector on this dataset (normal against four attacks); the page shared early holds the abstract only'),
+ # PDFs supplied by the team on 2026-12-12, read in full (protocol change 14)
+ 'C013': ('read', 'inc', TEAM + ': KouhiRonaghi and Lashkari 2026, J. Supercomput. 82:334: flows of this dataset and of MQTTset combined and downsampled, stratified 80/20, TabNet on 10 classes; results not split by source dataset'),
+ 'C016': ('read', 'inc', TEAM + ': Swain et al. 2025, Comput. Secur. 157:104526: MQTT message sequences from deep packet inspection, profile from 200,000 normal flows'),
+ 'C027': ('read', 'inc', TEAM + ': Saiyed and Al-Anbagi 2023, Internet of Things 24:100976: threshold system; TCP SYN flood of this dataset in Table 11'),
+ 'C034': ('read', 'inc', TEAM + ': Dandapat and Mondal 2026, Evol. Intell. 19:138: 3,112,389 records, stratified random 80/20'),
+ 'C036': ('read', 'inc', TEAM + ': Nguyen et al. 2024, IEEE IoT J.: trained on CICDDoS2019 and tested on this dataset; no score for this dataset reported'),
+ 'C038': ('read', 'inc', TEAM + ': Puccetti and Ceccarelli 2026, Empir. Softw. Eng. 31:23: semi-synthetic sequences built from the captures; normal traffic of two different days for training and test'),
+ 'C066': ('read', 'inc', TEAM + ': Rudrakar, Rughani and Sadineni 2024 (ICCCNT): Table III gives the same scores as Rudrakar et al. 2025 (C022)'),
+ 'C068': ('read', 'inc', TEAM + ': Otor et al. 2024, IJCA 186(12): Snort rules written from the normal and SYN flood captures and run on the same captures'),
+ 'C074': ('read', 'inc', TEAM + ': Otor et al. 2023, IJATCSE 12(6): Invalid Subscription flooding subset, 75/25 split'),
+ 'C094': ('read', 'inc', TEAM + ': Chaudhary et al. 2026, IEEE Access 14 (dataset called DDMI): 20,000 packets per category, 5,000 per class held out for test, LLM-made fake-normal camouflage'),
+ 'C111': ('read', 'inc', TEAM + ': Sunitha and Shaik 2026, Sci. Rep.: training-free detector; benign traffic split into reference, calibration and evaluation subsets'),
+ 'C007': ('read', 'exc:RC2', TEAM + ': the dataset is named only in related work and the related-work table'),
+ 'C010': ('read', 'exc:RC2', TEAM + ': the dataset paper is cited for MQTTset, another dataset; no experiment on this dataset'),
+ 'C017': ('read', 'exc:RC2', TEAM + ': the dataset is described only in related work'),
+ 'C019': ('read', 'exc:RC2', TEAM + ': the dataset paper is only in the reference list and a related-work table'),
+ 'C020': ('read', 'exc:RC2', TEAM + ': the dataset is discussed only as related work and in a comparison table'),
+ 'C025': ('read', 'exc:RC2', TEAM + ': the dataset paper is cited for DDoS attacks in the description of another dataset (healthcare traffic from IoT-Flock)'),
+ 'C047': ('read', 'exc:RC2', TEAM + ': the dataset paper is only in the reference list'),
+ 'C054': ('read', 'exc:RC2', TEAM + ': the dataset paper is cited for a Kaggle MQTT dataset with other classes (78,995 normal and 1,898 malicious records; DoS, MITM, intrusion)'),
+ 'C058': ('read', 'exc:RC2', TEAM + ': the dataset paper is cited for the use of MQTT in industrial IoT, in the introduction'),
+ 'C061': ('read', 'exc:RC2', TEAM + ': the dataset paper is cited for MQTT-IoT-IDS2020, another dataset'),
+ 'C082': ('read', 'exc:RC2', TEAM + ': the dataset paper is cited in the introduction on DoS attacks against MQTT'),
+ 'C084': ('read', 'exc:RC2', TEAM + ': the dataset is named only in related work'),
+ 'C097': ('read', 'exc:RC2', TEAM + ': the dataset paper is only in the reference list; experiments on MQTTset, MQTT-IoT-IDS2020 and MQTTEEB-D'),
+ 'C112': ('read', 'exc:RC2', TEAM + ': the dataset appears only in a table comparing datasets'),
 }
 crow = []
 for i, (d, rest) in cta.items():

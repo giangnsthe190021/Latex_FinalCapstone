@@ -125,3 +125,13 @@ Logged in the order they were made. Counts are in `flow_counts.md`.
 13. A158 is open access (OpenAlex: gold), but ScienceDirect showed a CAPTCHA again on 2026-12-11; it was not solved and
     the full text stays not read. The scripts that produced the merged list, the screening codes and the extraction
     table are in `scripts/`.
+14. Full texts supplied by the team (2026-12-12): the team obtained 38 PDFs of records whose full text had not been
+    read (folder outside this repository, not committed) and they were read in full with pdftotext. A: A007, A010,
+    A038, A075, A111, A123, A128, A158 and A382; A128 and A158 are excluded with R3 at full text, because neither paper
+    says that the clients train the generator (the same reading as A114). B: B003 (the authors' preprint of the TDSC
+    paper, same authors and title), B019 and B032; B032 is excluded with RB2 (it releases contingency tables by
+    randomised response for independence tests and generates no synthetic records). The file supplied for B007 is
+    another paper with the same title (IJPREMS 2025, doi 10.58257/IJPREMS42857), so B007 stays not read. C: 25 records;
+    11 use the dataset, 14 name it only in related work, a table or the reference list, or cite the dataset paper for
+    another dataset (C010 for MQTTset, C054 for a Kaggle MQTT dataset, C061 for MQTT-IoT-IDS2020); these are excluded
+    with RC2. C066 reports the same scores as C022 (same three authors).
