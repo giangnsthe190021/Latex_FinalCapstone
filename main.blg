@@ -13,6 +13,7 @@ Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'wiz_functions' (item size: 4) to 6000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'field_info' (item size: 4) to 10400 items.
 Database file #1: references/reference.bib
 -- IEEEtranN.bst version 1.13 (2008/09/30) by Michael Shell.
 -- http://www.michaelshell.org/tex/ieeetran/bibtex/
@@ -23,44 +24,44 @@ Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
 Reallocating 'global_strs' (item size: 1) to 4000000 items.
 
 Done.
-You've used 85 entries,
+You've used 120 entries,
             4783 wiz_defined-function locations,
-            1412 strings with 25148 characters,
-and the built_in function-call counts, 84189 in all, are:
-= -- 7345
-> -- 2803
-< -- 641
-+ -- 1420
-- -- 671
-* -- 4657
-:= -- 12497
-add.period$ -- 189
-call.type$ -- 85
-change.case$ -- 171
-chr.to.int$ -- 1515
-cite$ -- 85
-duplicate$ -- 5494
-empty$ -- 5944
-format.name$ -- 817
-if$ -- 18925
+            1572 strings with 32576 characters,
+and the built_in function-call counts, 114501 in all, are:
+= -- 10018
+> -- 3858
+< -- 793
++ -- 1918
+- -- 937
+* -- 6337
+:= -- 17119
+add.period$ -- 271
+call.type$ -- 120
+change.case$ -- 242
+chr.to.int$ -- 1844
+cite$ -- 120
+duplicate$ -- 7613
+empty$ -- 8196
+format.name$ -- 1154
+if$ -- 25717
 int.to.chr$ -- 2
-int.to.str$ -- 86
-missing$ -- 869
-newline$ -- 305
-num.names$ -- 257
-pop$ -- 2221
+int.to.str$ -- 121
+missing$ -- 1224
+newline$ -- 412
+num.names$ -- 362
+pop$ -- 3161
 preamble$ -- 1
-purify$ -- 85
+purify$ -- 120
 quote$ -- 2
-skip$ -- 6151
+skip$ -- 8392
 stack$ -- 0
-substring$ -- 3772
-swap$ -- 4278
-text.length$ -- 134
+substring$ -- 4671
+swap$ -- 5742
+text.length$ -- 180
 text.prefix$ -- 0
 top$ -- 6
-type$ -- 1328
+type$ -- 1887
 warning$ -- 0
-while$ -- 385
+while$ -- 512
 width$ -- 0
-write$ -- 1048
+write$ -- 1449

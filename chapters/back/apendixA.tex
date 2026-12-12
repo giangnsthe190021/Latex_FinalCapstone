@@ -88,25 +88,25 @@ Excluded on title and abstract & 662 & 42 & 69 \\
 Kept: criteria met on the abstract & 101 & 9 & 2 \\
 Kept: a criterion open or no abstract & 61 & 4 & 42 \\
 Full text sought & 26 (records naming DP or a cryptographic mechanism) & 13 & 44 \\
-Full text read & 10 & 7 & 7 \\
-Full text not read & 16 & 6 & 37 \\
-Excluded at full text & 3 & 2 & 4 \\
-Included from the search & 100 & 9 & 3 that use the dataset \\
+Full text read & 19 & 10 & 32 \\
+Full text not read & 7 & 3 & 12 \\
+Excluded at full text & 5 & 3 & 18 \\
+Included from the search & 98 & 10 & 14 that use the dataset \\
 Included from other sources & 0 & 0 & 1 (the dataset paper) \\
-Included, of which read in full & 7 & 5 & 4 \\
-Unresolved & 59 & 2 & 33, and 4 that use the dataset but could not be read \\
+Included, of which read in full & 14 & 7 & 15 \\
+Unresolved & 59 & 0 & 12 \\
 \bottomrule
 \end{longtable}
 }
 
-In search~A, the full text was sought only for the 26 kept records that name DP or a cryptographic mechanism in the title or abstract, because only these bear on the privacy statements of Chapter~2. Of the 100 included studies, 7 were read in full, 15 were decided on their abstract because the full text could not be read, and 78 were coded from their abstract. Salim \textit{et al.}~\cite{salim2025}, first added from earlier reading, was then found by IEEE Xplore and is counted as found by the search. In searches B and C every kept record was sought. Search~B added one study found through its software record~\cite{fu2026}. In search~C, the four studies excluded at full text name the dataset only in their related work or reference list.
+In search~A, the full text was sought only for the 26 kept records that name DP or a cryptographic mechanism in the title or abstract, because only these bear on the privacy statements of Chapter~2. Of the 98 included studies, 14 were read in full, 6 were decided on their abstract because the full text could not be read, and 78 were coded from their abstract. Five records of search~A were excluded at full text. Three of them do not say that the clients train the generator, among them Ghadekar \textit{et al.}~\cite{ghadekar2025}, whose GAN simulates attacks for a federated isolation forest, and Hashmi \textit{et al.}~\cite{hashmi2026}, who train only the CNN at the clients; one places its GAN on the central server, and one names federated learning only in its abstract. Salim \textit{et al.}~\cite{salim2025}, first added from earlier reading, was then found by IEEE Xplore and is counted as found by the search. In searches B and C every kept record was sought. Search~B added one study found through its software record~\cite{fu2026}; one record of search~B was excluded at full text because it releases contingency tables by randomised response and generates no synthetic records. In search~C, the 18 studies excluded at full text name the dataset only in their related work, a table or their reference list, or cite the dataset paper for another dataset.
 
 \subsubsection*{Protection in the Studies of Search A Read in Full}
-Table~\ref{tab:app_lit_privacy} lists, for the seven included studies of search~A read in full, where the generator is trained and how the client updates are protected. These rows support the statements of Section~\ref{subsec:review_gap} on secure aggregation.
+Table~\ref{tab:app_lit_privacy} lists, for the 14 included studies of search~A read in full, where the generator is trained and how the client updates are protected. These rows support the statements of Section~\ref{subsec:review_gap} on secure aggregation.
 
 {\small
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{L{2.8cm}L{3.6cm}L{4.0cm}L{4.4cm}}
+\begin{longtable}{L{3.6cm}L{3.6cm}L{4.0cm}L{3.6cm}}
 \caption{Generator and protection in the included studies of search A read in full}\label{tab:app_lit_privacy}\\
 \toprule
 \textbf{Study} & \textbf{Generator, where trained} & \textbf{Differential privacy} & \textbf{Protection of the uplink} \\
@@ -129,18 +129,33 @@ Hamouda \textit{et al.}~\cite{hamouda2024} & WGAN-GP conditional GAN, federated 
 Visuvanathan \textit{et al.}~\cite{visuvanathan2025} & VAE used as an encoder, hierarchical federated learning & Gaussian noise on encoded features, no budget & None for model updates; encrypted vehicle-to-everything messages, blockchain multisignature for integrity \\
 \midrule
 Farhadi~\cite{farhadi2026} & Autoencoder with a discriminator, trained locally and averaged & Gaussian noise on all updates, $\varepsilon = 1.92$, $\delta = 10^{-5}$; noise scale and accounting not stated & Encrypted updates mentioned, no scheme named \\
+\midrule
+Liang \textit{et al.}~\cite{liang2023pfdgan} & Semi-supervised GAN, federated distillation without parameter aggregation & Gaussian noise on discriminator and classifier gradients; noise level only, no budget & None \\
+\midrule
+Zeng \textit{et al.}~\cite{zeng2024fgaids} & CTGAN; where it is trained is not stated (the abstract says local datasets are augmented) & Local DP, Laplace noise on the classifier updates, $\varepsilon = 1$ & Secure aggregation named only in a figure caption, no scheme described \\
+\midrule
+Chen \textit{et al.}~\cite{chen2025fedganid} & WGAN-GP at each vehicle; synthetic attack data uploaded once & Gaussian noise on the discriminator gradients, $\varepsilon = 4$, $\delta = 10^{-5}$ & None \\
+\midrule
+He \textit{et al.}~\cite{he2025stinidf} & Conditional diffusion model, federated averaging & Gaussian noise on the exchanged weights, $\varepsilon = 0.1$, 1 or 10, $\delta = 10^{-3}$ & None \\
+\midrule
+Gayathri and Sundarakantham~\cite{gayathri2025} & WGAN-GP at each node (malware images), federated averaging & A variant with DP, no budget & Additive homomorphic encryption of the gradient updates of generator and discriminator; scheme and key holder not named \\
+\midrule
+Arikaran \textit{et al.}~\cite{arikaran2026} & Lightweight GAN at each client, not shared & Adaptive local DP, no budget & Quantised gradients with additive masks, on the detector updates only; the server holds the client seeds and rebuilds the summed mask \\
+\midrule
+Liang \textit{et al.}~\cite{liang2026tdfp} & Transformer semi-supervised GAN, federated distillation without parameter exchange & Local DP, Gaussian noise on discriminator and classifier gradients, $\varepsilon = 6$, $\delta = 10^{-5}$ & None \\
 \bottomrule
 \end{longtable}
 }
 
 \subsubsection*{Changes to the Protocol After the Start}
-Each change is logged in the protocol file with its reason. The arXiv interface mis-groups long lists of alternatives, so a broader query was run there and the remaining terms and years were applied to titles and abstracts locally. IEEE Xplore refused scripted access, so search~A was run there in a web browser on 11 December 2026 and its 560 records were exported with their abstracts. Because IEEE Xplore also searches its index terms, the 180 new records that looked like reviews, had no abstract, showed all three concepts or used a near term (for example collaborative learning, autoencoder, attack or anomaly detection) were read, and the other 286 were coded by keyword rules with the first criterion that their title and abstract do not show; five of these codes were changed after their titles and abstracts were checked. The ACM Digital Library refused automated access and was not searched directly for search~B; its papers enter through OpenAlex. Semantic Scholar, planned for search~C, returned only rate-limit errors, so search~C uses OpenAlex alone. Records without an abstract whose title alone showed a review, a dataset description or another field were excluded at the title stage. Full texts read by the team before this search were not read again, and their extraction comes from that reading.
+Each change is logged in the protocol file with its reason. The arXiv interface mis-groups long lists of alternatives, so a broader query was run there and the remaining terms and years were applied to titles and abstracts locally. IEEE Xplore refused scripted access, so search~A was run there in a web browser on 11 December 2026 and its 560 records were exported with their abstracts. Because IEEE Xplore also searches its index terms, the 180 new records that looked like reviews, had no abstract, showed all three concepts or used a near term (for example collaborative learning, autoencoder, attack or anomaly detection) were read, and the other 286 were coded by keyword rules with the first criterion that their title and abstract do not show; five of these codes were changed after their titles and abstracts were checked. The ACM Digital Library refused automated access and was not searched directly for search~B; its papers enter through OpenAlex. Semantic Scholar, planned for search~C, returned only rate-limit errors, so search~C uses OpenAlex alone. Records without an abstract whose title alone showed a review, a dataset description or another field were excluded at the title stage. Full texts read by the team before this search were not read again, and their extraction comes from that reading. On 12 December 2026 the team supplied 38 full texts of records not yet read, which were read in full; one of them was another paper with the same title as the record, so that record stays not read.
 
 \subsubsection*{Limits of the Searches}
 \begin{itemize}
     \item One reviewer screened and extracted; there was no second screening, so no agreement between reviewers can be reported.
     \item The ACM Digital Library was reached only through OpenAlex, and SpringerLink was searched on titles only. OpenAlex reduces search terms to their stems and IEEE Xplore also matches its index terms, which widens the matches; the extra records were removed at screening.
-    \item The full texts of 16 records of search~A, 6 of search~B and 37 of search~C could not be read: closed access, a CAPTCHA page, a login page, or a site that refuses automated access. Statements about the studies read do not cover them. For three of them~\cite{arikaran2026, ghadekar2025, gayathri2025}, the abstracts leave open whether the generator updates are protected cryptographically.
+    \item The full texts of 7 records of search~A, 3 of search~B and 12 of search~C could not be read: closed access, a login page, or a site that refuses automated access. Statements about the studies read do not cover them.
+    \item The full texts were read as text extracted from the publisher files. Where a table was not extracted as text, the numbers quoted come from the text of the paper.
     \item In search~A, 78 included studies are coded from their abstracts only, and 59 records remain unresolved.
     \item The searches cover the records indexed by 10 December 2026, and by 11 December 2026 for IEEE Xplore.
 \end{itemize}
