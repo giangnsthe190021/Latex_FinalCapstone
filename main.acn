@@ -3,6 +3,7 @@
 \glossaryentry{C2ST?\glossentry{c2st}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{CVAE?\glossentry{cvae}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{DDoS?\glossentry{ddos}|setentrycounter[]{page}"\glsnumberformat}{xiii}
+\glossaryentry{DFD?\glossentry{dfd}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{DoS?\glossentry{dos}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{DP?\glossentry{dp}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{DP-SGD?\glossentry{dpsgd}|setentrycounter[]{page}"\glsnumberformat}{xiii}
@@ -17,6 +18,7 @@
 \glossaryentry{MPC?\glossentry{mpc}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{MQTT?\glossentry{mqtt}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{non-IID?\glossentry{noniid}|setentrycounter[]{page}"\glsnumberformat}{xiii}
+\glossaryentry{OWASP?\glossentry{owasp}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{QoS?\glossentry{qos}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{RDP?\glossentry{rdp}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{RF?\glossentry{rf}|setentrycounter[]{page}"\glsnumberformat}{xiii}
@@ -24,6 +26,7 @@
 \glossaryentry{SMOTE?\glossentry{smote}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{TAug?\glossentry{taug}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{TCP?\glossentry{tcp}|setentrycounter[]{page}"\glsnumberformat}{xiii}
+\glossaryentry{TLS?\glossentry{tls}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{TRTR?\glossentry{trtr}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{TSTR?\glossentry{tstr}|setentrycounter[]{page}"\glsnumberformat}{xiii}
 \glossaryentry{zCDP?\glossentry{zcdp}|setentrycounter[]{page}"\glsnumberformat}{xiii}
