@@ -835,30 +835,54 @@ These explanations are consistent with the measured results, but only the compar
 \section{Comparison with Literature}\label{sec:res_literature}
 
 \subsection{Published Results on the Same Dataset}
-Published scores on this dataset are far above the macro-F1 of this study, but they answer other questions, so a score can be read only together with its task, input and split. A study therefore enters Table~\ref{tab:res_lit} only if it trains or tests on this dataset and its full text could be read at the source. The works that cite the dataset paper were searched and screened with the protocol of Appendix~\ref{app:litsearch} (search~C): of the 113 citing works found in OpenAlex on 10 December 2026, 44 needed the full text to decide, 7 of these were read, and 3 of them use the dataset. With the dataset paper itself, four studies meet both conditions. Four more use the dataset, according to their abstract or to the comparison table of Zhang \textit{et al.}~\cite{zhang2026}, but their full texts could not be read, so no score of theirs is quoted; 33 citing works remain undecided for the same reason.
+Published scores on this dataset are far above the macro-F1 of this study, but they answer other questions, so a score can be read only together with its task, input and split. A study therefore enters Table~\ref{tab:res_lit} only if it trains or tests on this dataset and its full text could be read at the source. The works that cite the dataset paper were searched and screened with the protocol of Appendix~\ref{app:litsearch} (search~C): of the 113 citing works found in OpenAlex on 10 December 2026, 44 needed the full text to decide, 32 of these were read, and 14 of them use the dataset. The other 18 name it only in related work, a table or the reference list, or cite the dataset paper for another dataset. With the dataset paper itself, 15 studies meet both conditions. Rudrakar \textit{et~al.} report the same scores in a conference paper and in a journal paper, which share one row of the table, and Nguyen \textit{et~al.}~\cite{nguyen2024} train on CICDDoS2019 and use this dataset only as unseen test data, without a score for it. The 12 citing works whose full texts could not be read remain undecided, so no score of theirs is quoted.
 
-\begin{table}[htbp]
-\centering
-\small
+{\small
 \setlength{\tabcolsep}{4pt}
-\caption{Published results on the DoS/DDoS-MQTT-IoT dataset, with the task, input and split of each study}
-\label{tab:res_lit}
-\begin{tabularx}{\textwidth}{L{2.2cm}L{2.6cm}XXL{2.4cm}}
+\begin{longtable}{L{2.8cm}L{2.7cm}L{3.1cm}L{3.0cm}L{2.9cm}}
+\caption{Published results on the DoS/DDoS-MQTT-IoT dataset, with the task, input and split of each study}\label{tab:res_lit}\\
 \toprule
 \textbf{Study} & \textbf{Task} & \textbf{Input} & \textbf{Split} & \textbf{Reported result} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{Study} & \textbf{Task} & \textbf{Input} & \textbf{Split} & \textbf{Reported result} \\
+\midrule
+\endhead
 Alatram \textit{et al.}~\cite{alatram2023} & Attack against normal & Packets; the 30-feature list contains source IP, stream index and time columns, and the paper does not say which columns the classifiers received & Not described; 3,654,560 records used & Accuracy of RF 92.69\% to 100\%; no F1 \\
+\midrule
+Saiyed and Al-Anbagi~\cite{saiyed2023} & TCP SYN flood against normal traffic & Flows per time window; flow features, entropy and KL divergence compared with thresholds & No training on attacks; thresholds from the mean of 12 runs of legitimate traffic (which traffic for this dataset is not stated) & Accuracy 97\%, precision 95\%, recall 90\%, F1 93\% \\
+\midrule
+Otor \textit{et al.}~\cite{otor2023} & Binary, on the Invalid Subscription flooding subset & States estimated by a Kalman filter, then RF, ANN, KNN or SVM; features not listed & 75/25; how records were assigned is not stated & F1 (RF) 0.9588, accuracy 95.7\%; ANN 0.9554, 95.5\% \\
+\midrule
+Rudrakar \textit{et al.}~\cite{rudrakar2024, rudrakar2025} & The five attacks listed for the dataset; normal traffic not listed & Not described & Not described & F1 (KNN) 99.56\%; DT, RF, SVM 97.15\% to 98.39\%; averaging not stated; the same scores in both papers \\
+\midrule
+Otor \textit{et al.}~\cite{otor2024} & Normal against SYN flood & Packets of the captures matched by custom Snort rules & No split; the rules were written from the normal and attack captures and run on the same captures & Precision 0.938, recall 0.811, F1 0.870 \\
+\midrule
+Nguyen \textit{et al.}~\cite{nguyen2024} & Detector trained on CICDDoS2019; this dataset as unseen test data & Tabular features turned into images; vision transformer & Training on another dataset & No score for this dataset; accuracy on unseen data stated only as about 2\% to 3\% lower \\
+\midrule
+Swain \textit{et al.}~\cite{swain2025} & Binary, per MQTT TCP flow (also per attack) & Sequences of MQTT messages from deep packet inspection of the payloads & Normal profile from 200,000 normal flows; threshold from normal and attack mismatch values; 3,094,119 benign and 5,544,416 malicious flows tested; overlap with the profile not stated & Accuracy 98.50\% (window 3) to 99.79\% (window 9); false positive rate 0.01\% to 0.02\%; no F1 \\
+\midrule
+Puccetti and Ceccarelli~\cite{puccetti2026} & Attack against normal; five attacks inserted as sequences into normal traffic & Packets; up to 100 features chosen by Laplacian score after removing highly correlated ones & Normal traffic of two different days for training and test; attack packets drawn at random for each & At a false positive rate of at most 0.01: F1 (Extra Trees) 0.787, recall 0.66; F1 per attack 0.716 to 0.843 \\
 \midrule
 Zhang \textit{et al.}~\cite{zhang2026} & Binary, each attack against benign (DDoS variants of BF, Delay, Sub, WILL) & Packet payload: keywords from 30-packet windows, hashed to 8 integers & Contiguous part of the captures, balanced by selection & F1 (RF) 0.993 to 1.000 \\
 \midrule
 Parra and Bayas~\cite{parra2026} & Binary, normal against two flooding attacks & TCP flows in 1\,s windows; 4 statistics; no payload & Stratified 70/30 and 5-fold; no separation by capture stated & F1 0.846, AUC 0.876 (hold-out) \\
 \midrule
-Rudrakar \textit{et al.}~\cite{rudrakar2025} & The five attacks listed for the dataset; normal traffic not listed & Not described & Not described & F1 (KNN) 99.56\%; DT, RF, SVM 97.15\% to 98.39\%; averaging not stated \\
+Dandapat and Mondal~\cite{dandapat2026} & Binary, normal against Basic Connect Flooding (DoS and DDoS) & 3,112,389 records with 33 features, preprocessed as by Alatram \textit{et al.}; duplicates removed; PSO feature selection; SMOTE & Stratified random 80/20; no separation by capture & F1 (XGBoost) 95.4\%, accuracy 91.23\%; LightGBM 94.51\%, 89.62\% \\
+\midrule
+KouhiRonaghi and Lashkari~\cite{kouhironaghi2026} & 10 classes: this dataset merged with MQTTset (normal and 9 attacks) & MQTT flows from MQTTFlowLyzer; at most 3,000 flows per class & Stratified random 80/20 of the merged data; no score per source dataset & TabNet: accuracy 81\%, macro-F1 0.81 \\
+\midrule
+Chaudhary \textit{et al.}~\cite{chaudhary2026} (dataset called DDMI) & Malicious packets hidden among LLM-made fake-normal packets, at four ratios & 30 numeric packet features and the payload text & Disjoint pools of 20,000 packets per category; 5,000 per class held out for test; five seeds & Recall at ratio 15:1: MaID-Agent 0.981 (0.988 in the abstract); TranAD baseline 0.200 \\
+\midrule
+Sunitha and Shaik~\cite{sunitha2026} & Attack windows against normal windows; four MQTT flooding attacks, DoS and DDoS & Distribution of MQTT control-message types per window; Hellinger distance to a normal profile & No training on attacks; benign traffic split into reference, calibration and held-out evaluation subsets & Accuracy 98.18\%, recall 100\%, false positive rate 1.86\% \\
 \midrule
 This study & 6 classes, per packet (and the binary tasks below) & Packets; 59 encoded features without source IP, absolute time or stream index & By capture or by block of a capture; 30,000 balanced test packets & Macro-F1: real 0.448, SMOTE 0.505, MG-eps10 0.433; binary F1: 0.786, 0.821, 0.843 \\
 \bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+}
+
+Most of these studies separate attack from normal traffic or detect a single attack. Rudrakar \textit{et~al.} classify the five attacks, and KouhiRonaghi and Lashkari~\cite{kouhironaghi2026} classify nine attacks and normal traffic on this dataset merged with MQTTset, without a score for each dataset. Three studies split the records at random~\cite{parra2026, dandapat2026, kouhironaghi2026}, and several others do not say how the records were assigned. Puccetti and Ceccarelli~\cite{puccetti2026} are the only ones who keep the normal traffic of different days apart, and the two threshold detectors~\cite{saiyed2023, sunitha2026} do not train on attacks. Swain \textit{et~al.}~\cite{swain2025} do not say whether their normal profile and their test flows overlap, and Otor \textit{et~al.}~\cite{otor2024} write their rules from the captures that they then evaluate.
 
 On the closest binary tasks, the saved predictions are re-scored with every attack class counted as ``attack'', with no retraining (Table~\ref{tab:res_lit_binary}). The tasks are close but not identical: the papers train a binary model, while this study reuses its six-class models.
 
@@ -873,8 +897,10 @@ On the closest binary tasks, the saved predictions are re-scored with every atta
 \midrule
 Normal / BCF + DELAYED & Parra and Bayas~\cite{parra2026} & 0.846 & 0.837 & 0.832 \\
 Normal / BCF & Zhang \textit{et al.}~\cite{zhang2026} & 1.000 & 0.888 & 0.857 \\
+Normal / BCF & Dandapat and Mondal~\cite{dandapat2026} & 0.954 & 0.888 & 0.857 \\
 Normal / DELAYED & Zhang \textit{et al.}~\cite{zhang2026} & 1.000 & 0.738 & 0.723 \\
 Normal / INVALID & Zhang \textit{et al.}~\cite{zhang2026} & 0.993 & 0.786 & 0.728 \\
+Normal / INVALID & Otor \textit{et al.}~\cite{otor2023} & 0.959 & 0.786 & 0.728 \\
 Normal / WILL & Zhang \textit{et al.}~\cite{zhang2026} & 0.999 & 0.853 & 0.836 \\
 \bottomrule
 \end{tabularx}
@@ -902,7 +928,7 @@ Random, row by row & All of them & $0.939 \pm 0.002$ & $0.987 \pm 0.001$ \\
 \end{tabularx}
 \end{table}
 
-The split alone explains little: going from capture to row by row moves the macro-F1 by $+0.017$. Source IP alone adds $+0.032$. The time and stream columns explain the bulk of the gap, adding $+0.476$, because each capture was recorded at its own time and absolute time can identify the capture, and hence the class. A deployed detector cannot rely on such a column, which is why the study removes them. A split by capture does not stop this leak (0.842 with all identifiers), likely because the test rows of 8 of the 11 sub-classes are a block of the same capture as their training rows. These measurements describe this classifier on this data. They do not establish how the classifiers in the cited studies were trained, because those papers do not say, and the study does not claim that their scores are inflated. Differences in task (binary against six classes), input (payload against header features) and identifier columns are enough to make the scores incomparable.
+The split alone explains little: going from capture to row by row moves the macro-F1 by $+0.017$. Source IP alone adds $+0.032$. The time and stream columns explain the bulk of the gap, adding $+0.476$, because each capture was recorded at its own time and absolute time can identify the capture, and hence the class. A deployed detector cannot rely on such a column, which is why the study removes them. A split by capture does not stop this leak (0.842 with all identifiers), likely because the test rows of 8 of the 11 sub-classes are a block of the same capture as their training rows. These measurements describe this classifier on this data. They do not establish how the classifiers in the cited studies were trained, because most of those papers do not say, and the study does not claim that their scores are inflated. Differences in task (binary against six classes), input (payload against header features) and identifier columns are enough to make the scores incomparable.
 
 \subsection{Against Federated and Private Data Generation}
 None of the studies read combines federated learning, differential privacy and synthetic data on this dataset, so the protected results have no direct published reference. Marginal-based DP synthesis in federated settings already exists. FLAIM~\cite{maddock2024} adapts AIM~\cite{mckenna2024aim} to the federated setting, and CaPS~\cite{pentyala2024} relies on secure multi-party computation. As Chapter~2 notes, these studies evaluate workload error, negative log-likelihood, runtime and communication, on tabular benchmarks that are not intrusion-detection traffic. FLAIM and AIM themselves were not run here, since Private-PGM was not installed, so the study cannot rank FedDP-Marginal against them. What this study adds relative to these works is stated in Section~\ref{sec:contribution}; it claims no algorithmic novelty.
