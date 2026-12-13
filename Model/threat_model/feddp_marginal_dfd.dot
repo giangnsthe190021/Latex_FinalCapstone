@@ -1,0 +1,156 @@
+digraph tm {
+    graph [
+        fontname = Arial;
+        fontsize = 14;
+    ]
+    node [
+        fontname = Arial;
+        fontsize = 14;
+        rankdir = lr;
+    ]
+    edge [
+        shape = none;
+        arrowtail = onormal;
+        fontname = Arial;
+        fontsize = 12;
+    ]
+    labelloc = "t";
+    fontsize = 20;
+    nodesep = 1;
+
+    subgraph cluster_boundary_TBGatewaykktrustedwithitsowntraffic_acf3059e70 {
+        graph [
+            fontsize = 10;
+            fontcolor = black;
+            style = dashed;
+            color = firebrick2;
+            label = <<i>TB1 Gateway k (k =\n1-5): trusted with\nits own traffic</i>>;
+        ]
+
+        subgraph cluster_boundary_PBPrivacyboundaryrawrecordsandexactcounts_88f2d9c06f {
+            graph [
+                fontsize = 10;
+                fontcolor = black;
+                style = dashed;
+                color = firebrick2;
+                label = <<i>PB Privacy\nboundary: raw\nrecords and exact\ncounts</i>>;
+            ]
+
+            datastore_DLocalTraffic_f2eb7a3ff7 [
+                shape = none;
+                fixedsize = shape;
+                image = "C:\DaiHocFPT\Do_an_FPT\PP-FedData\Model\threat_model\.venv-pytm\Lib\site-packages\pytm\images\datastore_black.png";
+                imagescale = true;
+                color = black;
+                fontcolor = black;
+                xlabel = "D1 Local Traffic";
+                label = "";
+            ]
+
+            process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+                shape = circle;
+                color = black;
+                fontcolor = black;
+                label = "P2 Local\nStatistics, Noise\nAddition & Masking";
+                margin = 0.02;
+            ]
+
+        }
+
+    }
+
+    subgraph cluster_boundary_TBHonestbutcuriousaggregationserver_579e9aae81 {
+        graph [
+            fontsize = 10;
+            fontcolor = black;
+            style = dashed;
+            color = firebrick2;
+            label = <<i>TB2 Honest-but-\ncurious\naggregation server</i>>;
+        ]
+
+        process_PSecureAggregationSecAgg_f8af758679 [
+            shape = circle;
+            color = black;
+            fontcolor = black;
+            label = "P3 Secure\nAggregation\n(SecAgg+)";
+            margin = 0.02;
+        ]
+
+        datastore_DGlobalNoisyCountTable_2c440ebe53 [
+            shape = none;
+            fixedsize = shape;
+            image = "C:\DaiHocFPT\Do_an_FPT\PP-FedData\Model\threat_model\.venv-pytm\Lib\site-packages\pytm\images\datastore_black.png";
+            imagescale = true;
+            color = black;
+            fontcolor = black;
+            xlabel = "D2 Global Noisy\nCount Table";
+            label = "";
+        ]
+
+        process_PPostProcessingandGenerator_0291419f72 [
+            shape = circle;
+            color = black;
+            fontcolor = black;
+            label = "P4 Post-Processing\nand Generator";
+            margin = 0.02;
+        ]
+
+    }
+
+    datastore_DLocalTraffic_f2eb7a3ff7 -> process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF1 records";
+    ]
+
+    process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb -> process_PSecureAggregationSecAgg_f8af758679 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF2 R1 uplink:\none-way tables\n(fine bins, per\nclass), noisy and\nmasked";
+    ]
+
+    process_PPostProcessingandGenerator_0291419f72 -> process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF3 Downlink for\nR2: noise scale,\ncoarse-bin maps";
+    ]
+
+    process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb -> process_PSecureAggregationSecAgg_f8af758679 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF4 R2 uplink:\npair tables\n(coarse bins),\nnoisy and masked";
+    ]
+
+    process_PPostProcessingandGenerator_0291419f72 -> process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF5 Downlink for\nR3: noise scale,\ncoarse-bin maps,\ntree T*";
+    ]
+
+    process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb -> process_PSecureAggregationSecAgg_f8af758679 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF6 R3 uplink:\ntree tables (root,\nclass; parent,\nchild, class),\nnoisy and masked";
+    ]
+
+    process_PSecureAggregationSecAgg_f8af758679 -> datastore_DGlobalNoisyCountTable_2c440ebe53 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF8 noisy sum";
+    ]
+
+    datastore_DGlobalNoisyCountTable_2c440ebe53 -> process_PPostProcessingandGenerator_0291419f72 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF9 noisy tables";
+    ]
+
+}

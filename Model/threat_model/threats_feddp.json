@@ -1,0 +1,34 @@
+[
+  {
+    "SID": "AV1",
+    "target": [
+      "Dataflow"
+    ],
+    "description": "Curious server inspects one gateway's contribution",
+    "short": "Curious server reads one gateway's vector",
+    "details": "The aggregation server follows the protocol but may look at every message it receives. In each release (R1, R2, R3) a gateway's vector carries only its own share of the distributed noise, so on its own it is much less protected than the released sum.",
+    "Likelihood Of Attack": "High",
+    "severity": "High",
+    "condition": "target.perClientVector and target.sink.serverSide",
+    "prerequisites": "The server receives a vector that belongs to a single gateway.",
+    "mitigations": "Flower SecAgg+ masks every uplink vector (DF2, DF4, DF6); the server can unmask only the sum over the gateways, and the noise shares of the honest gateways add up to the noise of the epsilon reported.",
+    "example": "The server tries to read the noisy one-way tables of gateway 2 from its R1 message.",
+    "references": "docs/ARCHITECTURE.md section 1; SPEC_DEVIATIONS 10.12; src/ppfeddata/fl/mg_app.py"
+  },
+  {
+    "SID": "AV2",
+    "target": [
+      "Dataflow"
+    ],
+    "description": "Eavesdropper on the uplink or downlink between the gateways and the server",
+    "short": "Eavesdropper on the uplink (gateway $\\rightarrow$ server)\\\\and the downlink (server $\\rightarrow$ gateway)",
+    "details": "Uplink (DF2, DF4, DF6): the masked noisy vectors of R1, R2 and R3, with the gateway id and run metadata. Downlink (DF3, DF5): the round configuration (noise scale, coarse-bin maps, Chow-Liu tree). In the study the channel runs inside the Flower simulation engine on one computer; a deployment sends it over the network.",
+    "Likelihood Of Attack": "Medium",
+    "severity": "Medium",
+    "condition": "target.federationChannel",
+    "prerequisites": "Observation of the uplink or the downlink between a gateway and the server.",
+    "mitigations": "Uplink: a masked vector reveals nothing on its own. Downlink: the maps and the tree are post-processing of noisy sums and the noise scale is a public parameter. A deployment must run both directions over TLS, which this study does not exercise.",
+    "example": "A passive observer records the round configuration of R3 and learns the released coarse-bin maps and tree.",
+    "references": "src/ppfeddata/fl/mg_app.py; SPEC_DEVIATIONS 10.12"
+  }
+]
