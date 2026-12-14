@@ -18,139 +18,195 @@ digraph tm {
     fontsize = 20;
     nodesep = 1;
 
-    subgraph cluster_boundary_TBGatewaykktrustedwithitsowntraffic_acf3059e70 {
+    subgraph cluster_boundary_TBxGateway_acf3059e70 {
         graph [
             fontsize = 10;
             fontcolor = black;
             style = dashed;
             color = firebrick2;
-            label = <<i>TB1 Gateway k (k =\n1-5): trusted with\nits own traffic</i>>;
+            label = <<i>TB1 5x Gateway</i>>;
         ]
 
-        subgraph cluster_boundary_PBPrivacyboundaryrawrecordsandexactcounts_88f2d9c06f {
+        subgraph cluster_boundary_PBPrivacyBoundary_88f2d9c06f {
             graph [
                 fontsize = 10;
                 fontcolor = black;
                 style = dashed;
                 color = firebrick2;
-                label = <<i>PB Privacy\nboundary: raw\nrecords and exact\ncounts</i>>;
+                label = <<i>PB Privacy\nBoundary</i>>;
             ]
 
-            datastore_DLocalTraffic_f2eb7a3ff7 [
-                shape = none;
-                fixedsize = shape;
-                image = "C:\DaiHocFPT\Do_an_FPT\PP-FedData\Model\threat_model\.venv-pytm\Lib\site-packages\pytm\images\datastore_black.png";
-                imagescale = true;
-                color = black;
-                fontcolor = black;
-                xlabel = "D1 Local Traffic";
-                label = "";
-            ]
-
-            process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+            process_PLocalStatisticsNoiseAdditionMasking_f8af758679 [
                 shape = circle;
                 color = black;
                 fontcolor = black;
-                label = "P2 Local\nStatistics, Noise\nAddition & Masking";
+                label = "P1 Local\nStatistics, Noise\nAddition & Masking";
                 margin = 0.02;
             ]
 
         }
 
-    }
-
-    subgraph cluster_boundary_TBHonestbutcuriousaggregationserver_579e9aae81 {
-        graph [
-            fontsize = 10;
-            fontcolor = black;
-            style = dashed;
-            color = firebrick2;
-            label = <<i>TB2 Honest-but-\ncurious\naggregation server</i>>;
-        ]
-
-        process_PSecureAggregationSecAgg_f8af758679 [
-            shape = circle;
-            color = black;
-            fontcolor = black;
-            label = "P3 Secure\nAggregation\n(SecAgg+)";
-            margin = 0.02;
-        ]
-
-        datastore_DGlobalNoisyCountTable_2c440ebe53 [
+        datastore_Data_f2eb7a3ff7 [
             shape = none;
             fixedsize = shape;
             image = "C:\DaiHocFPT\Do_an_FPT\PP-FedData\Model\threat_model\.venv-pytm\Lib\site-packages\pytm\images\datastore_black.png";
             imagescale = true;
             color = black;
             fontcolor = black;
-            xlabel = "D2 Global Noisy\nCount Table";
+            xlabel = "Data";
             label = "";
         ]
 
-        process_PPostProcessingandGenerator_0291419f72 [
-            shape = circle;
+        externalentity_Gateway_d2006ce1bb [
+            shape = square;
             color = black;
             fontcolor = black;
-            label = "P4 Post-Processing\nand Generator";
+            label = "Gateway";
             margin = 0.02;
         ]
 
     }
 
-    datastore_DLocalTraffic_f2eb7a3ff7 -> process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+    subgraph cluster_boundary_TBServer_579e9aae81 {
+        graph [
+            fontsize = 10;
+            fontcolor = black;
+            style = dashed;
+            color = firebrick2;
+            label = <<i>TB2 Server</i>>;
+        ]
+
+        process_PSecureAggregationSecAgg_2c440ebe53 [
+            shape = circle;
+            color = black;
+            fontcolor = black;
+            label = "P2 Secure\nAggregation\n(SecAgg+)";
+            margin = 0.02;
+        ]
+
+        datastore_GlobalNoisyCountTable_0291419f72 [
+            shape = none;
+            fixedsize = shape;
+            image = "C:\DaiHocFPT\Do_an_FPT\PP-FedData\Model\threat_model\.venv-pytm\Lib\site-packages\pytm\images\datastore_black.png";
+            imagescale = true;
+            color = black;
+            fontcolor = black;
+            xlabel = "Global Noisy Count\nTable";
+            label = "";
+        ]
+
+        process_PPostProcessingGenerator_c76a0a7067 [
+            shape = circle;
+            color = black;
+            fontcolor = black;
+            label = "P3 Post\nProcessing,\nGenerator";
+            margin = 0.02;
+        ]
+
+    }
+
+    datastore_SyntheticData_c6f87088c2 [
+        shape = none;
+        fixedsize = shape;
+        image = "C:\DaiHocFPT\Do_an_FPT\PP-FedData\Model\threat_model\.venv-pytm\Lib\site-packages\pytm\images\datastore_black.png";
+        imagescale = true;
         color = black;
         fontcolor = black;
-        dir = forward;
-        label = "DF1 records";
+        xlabel = "Synthetic Data";
+        label = "";
     ]
 
-    process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb -> process_PSecureAggregationSecAgg_f8af758679 [
+    process_PIDStrainingandevaluation_9345ab4c19 [
+        shape = circle;
         color = black;
         fontcolor = black;
-        dir = forward;
-        label = "DF2 R1 uplink:\none-way tables\n(fine bins, per\nclass), noisy and\nmasked";
+        label = "P4 IDS training\nand evaluation";
+        margin = 0.02;
     ]
 
-    process_PPostProcessingandGenerator_0291419f72 -> process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+    externalentity_IDSOperator_86e4604564 [
+        shape = square;
         color = black;
         fontcolor = black;
-        dir = forward;
-        label = "DF3 Downlink for\nR2: noise scale,\ncoarse-bin maps";
+        label = "IDS Operator";
+        margin = 0.02;
     ]
 
-    process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb -> process_PSecureAggregationSecAgg_f8af758679 [
+    externalentity_Gateway_d2006ce1bb -> process_PLocalStatisticsNoiseAdditionMasking_f8af758679 [
         color = black;
         fontcolor = black;
         dir = forward;
-        label = "DF4 R2 uplink:\npair tables\n(coarse bins),\nnoisy and masked";
+        label = "Gateway traffic";
     ]
 
-    process_PPostProcessingandGenerator_0291419f72 -> process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb [
+    process_PLocalStatisticsNoiseAdditionMasking_f8af758679 -> process_PSecureAggregationSecAgg_2c440ebe53 [
         color = black;
         fontcolor = black;
         dir = forward;
-        label = "DF5 Downlink for\nR3: noise scale,\ncoarse-bin maps,\ntree T*";
+        label = "DF1 one-way tables\n(fine bins, per\nclass)";
     ]
 
-    process_PLocalStatisticsNoiseAdditionMasking_d2006ce1bb -> process_PSecureAggregationSecAgg_f8af758679 [
+    process_PPostProcessingGenerator_c76a0a7067 -> process_PLocalStatisticsNoiseAdditionMasking_f8af758679 [
         color = black;
         fontcolor = black;
         dir = forward;
-        label = "DF6 R3 uplink:\ntree tables (root,\nclass; parent,\nchild, class),\nnoisy and masked";
+        label = "DF2 noise scale,\ncoarse-bin maps\n(post-processing\nof R1)";
     ]
 
-    process_PSecureAggregationSecAgg_f8af758679 -> datastore_DGlobalNoisyCountTable_2c440ebe53 [
+    process_PLocalStatisticsNoiseAdditionMasking_f8af758679 -> process_PSecureAggregationSecAgg_2c440ebe53 [
         color = black;
         fontcolor = black;
         dir = forward;
-        label = "DF8 noisy sum";
+        label = "DF3 pair tables\n(coarse bins)";
     ]
 
-    datastore_DGlobalNoisyCountTable_2c440ebe53 -> process_PPostProcessingandGenerator_0291419f72 [
+    process_PPostProcessingGenerator_c76a0a7067 -> process_PLocalStatisticsNoiseAdditionMasking_f8af758679 [
         color = black;
         fontcolor = black;
         dir = forward;
-        label = "DF9 noisy tables";
+        label = "DF4 noise scale,\nmaps, tree T*\n(post-processing\nof R1, R2)";
+    ]
+
+    process_PLocalStatisticsNoiseAdditionMasking_f8af758679 -> process_PSecureAggregationSecAgg_2c440ebe53 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF5 tree tables\n(root; parent,\nchild; class)";
+    ]
+
+    process_PSecureAggregationSecAgg_2c440ebe53 -> datastore_GlobalNoisyCountTable_0291419f72 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF6 noisy sum";
+    ]
+
+    datastore_GlobalNoisyCountTable_0291419f72 -> process_PPostProcessingGenerator_c76a0a7067 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "noisy tables";
+    ]
+
+    process_PPostProcessingGenerator_c76a0a7067 -> datastore_SyntheticData_c6f87088c2 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF7 synthetic data";
+    ]
+
+    datastore_SyntheticData_c6f87088c2 -> process_PIDStrainingandevaluation_9345ab4c19 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "synthetic data";
+    ]
+
+    process_PIDStrainingandevaluation_9345ab4c19 -> externalentity_IDSOperator_86e4604564 [
+        color = black;
+        fontcolor = black;
+        dir = forward;
+        label = "DF8 Result";
     ]
 
 }

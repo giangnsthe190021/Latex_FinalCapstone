@@ -311,7 +311,7 @@ The following are outside the threat model, and statements in this thesis about 
 \begin{itemize}
     \item Active attacks by gateways: data poisoning, model poisoning, and Byzantine behaviour.
     \item A server that deviates from the protocol, for example by sending different cut-points to different gateways, by excluding honest gateways to isolate one contribution, or by forging messages. Flower's SecAgg$^+$ is used in its semi-honest setting.
-    \item Attacks on the network links and side channels (timing, message sizes). The links are assumed to be authenticated and encrypted; the simulation does not implement or measure this. The threat model of Section~\ref{subsec:threat_modelling} still lists these channels (AV2), so that what they expose is not mistaken for protected.
+    \item Attacks on the network links and side channels (timing, message sizes). The links are assumed to be authenticated and encrypted; the simulation does not implement or measure this. The threat model of Section~\ref{subsec:threat_modelling} still lists these channels (AV3), so that what they expose is not mistaken for protected.
 \end{itemize}
 
 \subsubsection*{Roles of Secure Aggregation and Differential Privacy}
@@ -355,7 +355,7 @@ The following are treated as known to every party and are outside the accounting
     \item The smallest and the largest raw value of each numeric column in the pooled training split, to which the CVAE and FedDP-Marginal clip every value they generate. A single packet sets each of these values.
     \item The hyper-parameter selection, performed on the real validation split.
 \end{itemize}
-Section~\ref{subsec:mg_selection} tests, for FedDP-Marginal, an encoding that needs none of these statistics and a selection that runs inside the protocol with its privacy cost accounted. The threat model of Section~\ref{subsec:threat_modelling} draws only the federated protocol, so the central statistics and the selection on validation lie outside it; they are limitations of the study (Section~\ref{sec:methodology_limitations}). In the FedDP-Marginal route the client reports \texttt{num\_examples} as a fixed public constant, so client sizes do not travel through that field.
+Section~\ref{subsec:mg_selection} tests, for FedDP-Marginal, an encoding that needs none of these statistics and a selection that runs inside the protocol with its privacy cost accounted. The threat model of Section~\ref{subsec:threat_modelling} draws the federated protocol and the use of the synthetic data, not the preparation of the data or the choice of settings, so the central statistics and the selection on validation lie outside it; they are limitations of the study (Section~\ref{sec:methodology_limitations}). In the FedDP-Marginal route the client reports \texttt{num\_examples} as a fixed public constant, so client sizes do not travel through that field.
 
 \subsubsection*{What the Guarantee Means and What It Does Not}
 A mechanism $\mathcal{M}$ is $(\varepsilon, \delta)$-differentially private if, for any two training sets $\mathcal{D}$ and $\mathcal{D}'$ that differ by one packet and any set $S$ of outputs, $\Pr[\mathcal{M}(\mathcal{D}) \in S] \le e^{\varepsilon} \Pr[\mathcal{M}(\mathcal{D}') \in S] + \delta$~\cite{dwork2014}. Whatever an adversary knows beforehand, seeing the release changes its odds on whether a given packet was in the training data by at most a factor $e^{\varepsilon}$, apart from the probability $\delta$.
@@ -377,46 +377,77 @@ Secure aggregation hides each gateway's contribution from the server, which lear
 \subsection{Threat Modelling of FedDP-Marginal}\label{subsec:threat_modelling}
 
 \subsubsection*{Purpose and Method}
-Section~\ref{subsec:threat_model} states who is trusted and what each party may see. This subsection applies those assumptions to the messages that FedDP-Marginal actually exchanges, so that everything that leaves a gateway is named and its protection is checked one message at a time. The method is \emph{threat modelling}: the system is drawn as a \emph{data-flow diagram} (DFD), the boundaries between parties that trust each other to different degrees are marked on it, and at every point where data cross a boundary the question is asked what a party on the other side could learn. The model answers two questions:
+Section~\ref{subsec:threat_model} states who is trusted and what each party may see. This subsection applies those assumptions to the path that the data take through FedDP-Marginal, so that everything that leaves a gateway is named and its protection is checked one message at a time. The method is \emph{threat modelling}: the system is drawn as a \emph{data-flow diagram} (DFD), the boundaries between parties that trust each other to different degrees are marked on it, and at every point where data cross a boundary the question is asked what a party on the other side could learn. The model answers three questions:
 \begin{itemize}
-    \item Where do the raw records and the exact counts stay, and what leaves the gateway in their place?
-    \item What crosses between a gateway and the server in each of the three releases, and what protects it on the way?
+    \item What has to be protected (the \emph{assets}), and where does it travel?
+    \item Which threat actor can reach each asset, and through which attack vector?
+    \item Which control protects the asset on the way?
 \end{itemize}
 
-The model covers the federated protocol of FedDP-Marginal as it runs through Flower SecAgg$^+$ (MGs and MGr): the three releases R1--R3 described in Section~\ref{subsec:feddp_marginal} and the messages with which the server prepares each next release. The messages that cross the trust boundary between a gateway and the server are the \emph{assets} of the model. The preparation of the data, the training and evaluation of the IDS, and the federated CVAE baseline are not modelled here; what the parties of the CVAE routes see is given in Table~\ref{tab:parties}. The control messages of SecAgg$^+$ (key exchange, secret shares, unmask requests and replies) are not drawn, because they carry key material and no data.
+The model covers FedDP-Marginal as it runs through Flower SecAgg$^+$ (MGs and MGr): the gateway that counts its traffic, the three uplinks and two downlinks of the releases R1--R3 described in Section~\ref{subsec:feddp_marginal}, the server that aggregates and post-processes the noisy tables, and the use of the synthetic data for the IDS. The preparation of the data and the federated CVAE baseline are not modelled here; what the parties of the CVAE routes see is given in Table~\ref{tab:parties}. The control messages of SecAgg$^+$ (key exchange, secret shares, unmask requests and replies) are not drawn, because they carry key material and no data.
 
-The model is written with OWASP pytm~\cite{pytm}, a Python framework in which a system is described as elements, data flows and boundaries and then matched against a library of threats. Each element of the model carries yes/no properties read from the code, for example ``sends one vector per gateway'', ``travels on the federation channel'' or ``carries DP noise''. Each threat in the library has a condition on these properties, and pytm attaches the threat to every element on which the condition holds. The threat tags in Figure~\ref{fig:threat_dfd} are therefore derived from the model and not placed by hand. A script also checks one rule: every flow that leaves the privacy boundary must carry DP noise, and if a flow does not, the script stops with an error instead of drawing the figure.\footnote{The model, the threat library and the script are in the folder \texttt{Model/threat\_model} of the thesis repository. Appendix~\ref{app:threat_details} gives the commands and the details of every finding.} The threat library was written for this system rather than taken from a general catalogue, so a threat that is not in the library cannot appear in the findings.
+The model is written with OWASP pytm~\cite{pytm}, a Python framework in which a system is described as elements, data flows and boundaries and then matched against a library of threats. Each element of the model carries yes/no properties read from the code, for example ``sends one vector per gateway'', ``travels on the federation channel'' or ``carries DP noise''. Each threat in the library has a condition on these properties, and pytm attaches the threat to every element on which the condition holds. The attack-vector tags in Figure~\ref{fig:threat_dfd} are therefore derived from the model and not placed by hand. A script also checks one rule: every flow that leaves the privacy boundary must carry DP noise, and if a flow does not, the script stops with an error instead of drawing the figure.\footnote{The model, the threat library and the script are in the folder \texttt{Model/threat\_model} of the thesis repository. Appendix~\ref{app:threat_details} gives the commands and the details of every finding.} The threat library was written for this system rather than taken from a general catalogue, so a threat that is not in the library cannot appear in the findings.
 
 \subsubsection*{How to Read the Diagram}
-Figure~\ref{fig:threat_dfd} places the two parties side by side. The teal panel on the left is the trust side \textbf{TB1} of one gateway $k$ ($k = 1, \dots, 5$), which is trusted with its own traffic only. The amber panel on the right is the trust side \textbf{TB2} of the honest-but-curious aggregation server. The red dashed arc between them is the \emph{trust boundary}. The elements use the usual DFD symbols: a circle is a \emph{process} (P2--P4), a double circle is a process that runs once at every gateway, two horizontal green lines mark a \emph{data store} (D1, D2), and an arrow is a \emph{data flow}. The flows are numbered DF1--DF9 in the order of the protocol; the number DF7 is not used, because it belonged to the SecAgg$^+$ control messages before they were taken out of the drawing.
-
-Inside the gateway, the violet dash-dotted frame is the \emph{privacy boundary} \textbf{PB}. It holds the local store D1 and the counting in P2, which are the only places where raw records and exact counts exist. Every message that crosses the trust boundary is drawn as a \emph{card} on the arc. The header of a card names the flow and the release; its body states what the message carries and, in italics, what protects it. The colour of the header is that of the side that sends the message: teal for the three \emph{uplinks} from the gateway to the server (DF2, DF4, DF6, above the middle) and amber for the two \emph{downlinks} from the server to the gateway (DF3, DF5, below). The red tag beside each card lists the attack vectors that pytm attached to that flow. The eavesdropper at the bottom of the picture points at the two brackets that group the uplinks and the downlinks, which are the channels of AV2. The legend and the key of the codes sit in the framed boxes under the picture.
+Figure~\ref{fig:threat_dfd} uses the usual DFD symbols. A circle is a \emph{process} (P1--P4), numbered along the path of the data. Two horizontal green lines mark a \emph{data store}. A grey rectangle is an \emph{external entity}, a party outside the system that only receives data (the IDS operator), and a cyan rectangle is an \emph{internal entity}, a party inside the system that supplies data (the gateway). An arrow is a \emph{data flow}; the dark badges DF1--DF8 number the flows in the order of the protocol, and the white box on a flow states what it carries. The frames group the elements:
+\begin{itemize}
+    \item \textbf{Trust boundaries (red dashed frames):} the left frame encloses one gateway, drawn once for the five gateways (5$\times$ Gateway), which is trusted with its own traffic only; the right frame encloses the honest-but-curious aggregation server.
+    \item \textbf{Privacy boundary (violet frame):} it encloses P1, the only place where raw records and exact counts are processed. A flow that leaves it must carry DP noise.
+    \item \textbf{Uplink and downlink (grey brackets):} the three messages from the gateway to the server and the two messages from the server back to the gateway.
+\end{itemize}
+Small tags on the edge of an element or a flow mark its role in the threat model: amber \textbf{A} for an \emph{asset}, the data to be protected (A01--A06); green \textbf{C} for a \emph{control}, the mechanism that protects an asset (C01); red \textbf{AV} for an \emph{attack vector}, the way a threat actor can reach an asset (AV1--AV3). The two \emph{threat actors} are drawn apart from the DFD, each named in a red rounded box, with dashed red arrows to what they observe: the honest-but-curious server and the eavesdropper. The legend and the keys under the picture list every symbol and code.
 
 \subsubsection*{Following the Data Through the Diagram}
-Read from the top down, the cards follow one run of the generator, release by release:
+Read from the gateway on the left to the IDS at the bottom right, the diagram follows one run of the generator:
 \begin{itemize}
-    \item \textbf{At each gateway (DF1):} P2 reads the records of the local store D1, whose privacy unit is one packet. For each release it counts the tables that the release asks for, adds the gateway's share of the Skellam noise and masks the noisy vector for SecAgg$^+$. The raw records and the exact counts do not leave the privacy boundary.
-    \item \textbf{Release 1 (DF2, DF8, DF9, DF3):} the gateway sends its one-way tables on fine bins, per class (DF2). At P3 the masks cancel in the sum, so the server recovers only the noisy sum over the gateways and stores it in the global noisy tables D2 (DF8). P4 reads them (DF9) and derives the coarse-bin maps, which it sends back with the noise scale to prepare Release~2 (DF3).
-    \item \textbf{Release 2 (DF4, DF5):} the gateway sends its pair tables on the coarse bins, over all classes (DF4). From their noisy sum P4 computes the mutual information between features and builds the Chow--Liu tree $T^\star$, which it sends back with the noise scale and the maps to prepare Release~3 (DF5).
-    \item \textbf{Release 3 (DF6):} the gateway sends the tables of the tree, (root, class) and (parent, child, class) for every edge of $T^\star$ (DF6). From their noisy sum P4 builds the generator. Sampling the synthetic records from it is post-processing and is not drawn.
+    \item \textbf{At each gateway:} the gateway, an internal entity, holds its raw traffic (Data, A01) and passes it to P1. P1 counts the tables that the release asks for, adds the gateway's share of the Skellam noise and masks the noisy vector for SecAgg$^+$. The raw records and the exact counts do not leave the privacy boundary. On the way into P1 the gateway could skip its noise share (AV1).
+    \item \textbf{Uplink (DF1, DF3, DF5):} in the three releases the gateway sends its one-way tables on fine bins, per class (DF1, A02), its pair tables on coarse bins (DF3, A03) and the tables of the Chow--Liu tree, (root, class) and (parent, child, class) (DF5, A04). Every uplink is protected by the gateway's noise share and the SecAgg$^+$ mask (C01).
+    \item \textbf{At the server:} at P2 the masks cancel in the sum, so the server recovers only the noisy sum over the gateways and stores it in the global noisy count table (DF6, A05). P3 post-processes the noisy tables: after R1 it sets the coarse bins, after R2 it builds the tree $T^\star$, and after R3 it builds the generator.
+    \item \textbf{Downlink (DF2, DF4):} before R2 the server sends back the noise scale and the coarse-bin maps (DF2), and before R3 the noise scale, the maps and the tree $T^\star$ (DF4). Both are post-processing of the noisy sums of the earlier releases.
+    \item \textbf{Use of the output (DF7, DF8):} P3 samples the synthetic records (DF7, A06). P4 trains the IDS on them and evaluates it, and the IDS operator receives the result (DF8).
 \end{itemize}
 
 \begin{figure}[p]
 \centering
-% Generated from the pytm model by Model/threat_model/to_tikz.py --portrait --out graphics/chapter3/threat_model_dfd.tex;
-% do not edit graphics/chapter3/threat_model_dfd.tex by hand. The size commands are set to their 10 pt values so that the figure
-% prints as in the standalone preview of the model (17.6 cm wide), and the picture is then scaled to the text width (factor about
-% 0.97). The layout is portrait: the figure is not rotated.
+% Generated from the pytm model by Model/threat_model/to_tikz.py --out ../../graphics/chapter3/threat_model_dfd.tex; do not
+% edit graphics/chapter3/threat_model_dfd.tex by hand. The size commands are set to their 10 pt values so that the figure prints
+% as in the standalone preview of the model (20.6 cm wide), and the picture is then scaled to the text width (factor about 0.83).
+% The layout is portrait: the figure is not rotated.
 {\renewcommand{\footnotesize}{\fontsize{8}{9.5}\selectfont}%
 \renewcommand{\scriptsize}{\fontsize{7}{8}\selectfont}%
 \renewcommand{\tiny}{\fontsize{5.5}{6.5}\selectfont}%
+\renewcommand{\normalsize}{\fontsize{10}{12}\selectfont}%
 \resizebox{\linewidth}{!}{\input{graphics/chapter3/threat_model_dfd.tex}}}
-\caption[Data-flow diagram and threat model of FedDP-Marginal.]{Data-flow diagram and threat model of FedDP-Marginal, generated with pytm. The cards on the trust boundary are the messages that cross it: teal, sent by a gateway (the uplinks of R1--R3); amber, sent by the server (the downlinks that prepare R2 and R3). The red tags are the attack vectors attached by the model. Table~\ref{tab:tm_threats} explains each attack vector and Table~\ref{tab:tm_crossings} lists the assets that cross the boundaries.}
+\caption[Data-flow diagram and threat model of FedDP-Marginal.]{Data-flow diagram and threat model of FedDP-Marginal, generated with pytm. Tags: A, asset; C, control; AV, attack vector, attached by the model. The honest-but-curious server and the eavesdropper are the threat actors. Table~\ref{tab:tm_threats} explains the attack vectors, Table~\ref{tab:tm_assets} the assets and the control, and Table~\ref{tab:tm_crossings} the flows that cross the boundaries.}
 \label{fig:threat_dfd}
 \end{figure}
 
+\subsubsection*{Assets and Control}
+Table~\ref{tab:tm_assets} lists the six assets and the one control of the figure. The assets are the data whose disclosure would reveal something about a gateway's traffic: the raw traffic itself, the three kinds of table that the gateway sends, the global noisy tables, and the synthetic records. Only the first is protected by access to the gateway alone. The three uplinked tables are protected by the control C01, and the global tables and the synthetic records are DP outputs, protected through post-processing.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Assets and control of the threat model}
+\label{tab:tm_assets}
+\begin{tabularx}{\textwidth}{L{1.0cm}L{4.9cm}L{2.6cm}X}
+\toprule
+\textbf{Code} & \textbf{Asset or control} & \textbf{Where} & \textbf{What protects it} \\
+\midrule
+A01 & Data: the raw traffic of a gateway & Gateway side & Never leaves the gateway; only its noisy counts do \\
+A02 & One-way tables (fine bins, per class) & DF1 & C01 \\
+A03 & Pair tables (coarse bins) & DF3 & C01 \\
+A04 & Tree tables (root, class; parent, child, class) & DF5 & C01 \\
+A05 & Global noisy count table & Server side (DF6) & DP: noisy sum over the gateways \\
+A06 & Synthetic data & DF7 & DP, through post-processing \\
+\midrule
+C01 & Noise share + SecAgg$^+$ mask & DF1, DF3, DF5 & The gateway's share of the Skellam noise, and the mask that only cancels in the sum over the gateways \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsubsection*{Findings}
-The model attaches two threats of its library to the flows that cross the trust boundary, which gives eight findings: AV1 on the three uplinks and AV2 on all five messages. Both are \emph{attack vectors}, a step that a party takes to learn something it should not, and the question for each is which mechanism stops it. Table~\ref{tab:tm_threats} lists them. The severity and likelihood come from the threat library and are qualitative judgements, made to order the findings for reading. They are not measurements, and the study mounts no attack on these channels; the membership attacks of Section~\ref{subsec:eval_protocols} test the released output, not the channels of the protocol.
+The model attaches three threats of its library to the flows of the figure, which gives nine findings: AV1 on the flow from the gateway into P1, AV2 on the three uplinks, and AV3 on all five messages between a gateway and the server. Table~\ref{tab:tm_threats} lists them. The severity and likelihood come from the threat library and are qualitative judgements, made to order the findings for reading. They are not measurements, and the study mounts no attack on these channels; the membership attacks of Section~\ref{subsec:eval_protocols} test the released output, not the channels of the protocol.
 
 \begin{table}[htbp]
 \centering
@@ -426,38 +457,40 @@ The model attaches two threats of its library to the flows that cross the trust 
 \label{tab:tm_threats}
 \begin{tabularx}{\textwidth}{L{0.9cm}L{4.6cm}L{1.6cm}L{1.7cm}X}
 \toprule
-\textbf{Code} & \textbf{Finding} & \textbf{Where} & \textbf{Severity / likelihood} & \textbf{How the study handles it} \\
+\textbf{Code} & \textbf{Attack vector} & \textbf{Where} & \textbf{Severity / likelihood} & \textbf{How the study handles it} \\
 \midrule
-AV1 & A curious server inspects one gateway's contribution. In each release a gateway's vector carries only its own share of the noise, so on its own it is much less protected than the released sum. & DF2, DF4, DF6 & High / High & SecAgg$^+$ masks every uplink vector, and the server can unmask only the sum over the gateways. The noise shares of the honest gateways add up to the noise of the reported $\varepsilon$. The protection weakens when fewer gateways add their share or when $T_{\text{recon}}$ or more collude (Section~\ref{subsec:threat_model}). \\
+AV1 & \textbf{Skip noise.} A gateway that colludes with the server, or is compromised, leaves out its share of the noise. Fewer gateways then add noise that the server does not know. & Gateway $\to$ P1 & High / Medium & The noise is calibrated for a threshold $t$ of honest gateways, and $\varepsilon(h)$ is reported for every number $h$ of honest gateways (Section~\ref{subsec:threat_model}). \\
 \midrule
-AV2 & An eavesdropper observes the uplink (the masked noisy vectors, with the gateway identity and run metadata) or the downlink (the round configuration: noise scale, coarse-bin maps, tree $T^\star$). & DF2--DF6 & Medium / Medium & A masked vector reveals nothing on its own; the maps and the tree are post-processing of noisy sums, and the noise scale is a public parameter. In the study the channel runs inside the Flower simulation engine on one computer; a deployment must run both directions over TLS, which the study does not exercise. \\
+AV2 & \textbf{Honest-but-curious server.} The server inspects one gateway's uplink. A gateway's vector carries only its own share of the noise, so on its own it is much less protected than the released sum. & DF1, DF3, DF5 & High / High & C01: SecAgg$^+$ masks every uplink vector, and the server can unmask only the sum over the gateways. The protection weakens when $T_{\text{recon}}$ or more gateways collude (Section~\ref{subsec:threat_model}). \\
+\midrule
+AV3 & \textbf{Eavesdropper.} A passive observer records the uplink (the masked noisy tables) or the downlink (noise scale, coarse-bin maps, tree $T^\star$). & DF1--DF5 & Medium / Medium & A masked vector reveals nothing on its own; the downlink carries post-processing of noisy sums and a public parameter. A deployment must run both directions over TLS, which the study does not exercise. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection*{Assets That Cross the Boundaries}
-Table~\ref{tab:tm_crossings} lists the five messages that cross the trust boundary, in the order of the protocol. The same five flows are the only ones that cross the privacy boundary; DF1 stays inside the gateway and DF8 and DF9 inside the server. The three uplinks carry information computed from raw records out of the privacy boundary, and each carries only one gateway's share of the noise. This is why the protection of a single vector rests on SecAgg$^+$ (AV1), and why the guarantee weakens when fewer gateways add their noise (Section~\ref{subsec:threat_model}). The two downlinks go the other way, from the server into the gateway, and carry only post-processing of noisy sums and a public parameter, so a gateway learns from them nothing beyond a DP output.
+\subsubsection*{Flows That Cross the Boundaries}
+Table~\ref{tab:tm_crossings} lists the flows that cross the trust boundary between a gateway and the server, in the order of the protocol. The same five flows, together with the flow from the gateway into P1, are the ones that cross the privacy boundary. The three uplinks carry information computed from raw records out of the privacy boundary, and each carries only one gateway's share of the noise. This is why the protection of a single vector rests on SecAgg$^+$ (AV2), and why the guarantee weakens when fewer gateways add their noise (AV1). The two downlinks go the other way and carry only post-processing of noisy sums and a public parameter, so a gateway learns from them nothing beyond a DP output. DF7 leaves the trust boundary of the server with the synthetic records, which are a DP output as well.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Assets that cross the trust boundary and the privacy boundary}
+\caption{Data flows that cross the trust boundary between a gateway and the server}
 \label{tab:tm_crossings}
-\begin{tabularx}{\textwidth}{L{1.0cm}XL{2.4cm}L{3.1cm}L{1.5cm}}
+\begin{tabularx}{\textwidth}{L{1.0cm}XL{2.5cm}L{3.0cm}L{1.5cm}}
 \toprule
-\textbf{Flow} & \textbf{Asset} & \textbf{Direction} & \textbf{Protection} & \textbf{Threats} \\
+\textbf{Flow} & \textbf{What it carries} & \textbf{Direction} & \textbf{Protection} & \textbf{Threats} \\
 \midrule
-DF2 & R1 uplink: one-way tables (fine bins, per class) & Gateway $\to$ server (out of PB) & Noise share + SecAgg$^+$ mask & AV1, AV2 \\
-DF3 & Downlink for R2: noise scale, coarse-bin maps & Server $\to$ gateway (into PB) & Post-processing of R1 & AV2 \\
-DF4 & R2 uplink: pair tables (coarse bins) & Gateway $\to$ server (out of PB) & Noise share + SecAgg$^+$ mask & AV1, AV2 \\
-DF5 & Downlink for R3: noise scale, maps, tree $T^\star$ & Server $\to$ gateway (into PB) & Post-processing of R1, R2 & AV2 \\
-DF6 & R3 uplink: tree tables (root, class; parent, child, class) & Gateway $\to$ server (out of PB) & Noise share + SecAgg$^+$ mask & AV1, AV2 \\
+DF1 & One-way tables (fine bins, per class), A02 & P1 $\to$ P2 (out of the privacy boundary) & C01 & AV2, AV3 \\
+DF2 & Noise scale, coarse-bin maps & P3 $\to$ P1 (into it) & Post-processing of R1 & AV3 \\
+DF3 & Pair tables (coarse bins), A03 & P1 $\to$ P2 (out) & C01 & AV2, AV3 \\
+DF4 & Noise scale, maps, tree $T^\star$ & P3 $\to$ P1 (into it) & Post-processing of R1, R2 & AV3 \\
+DF5 & Tree tables (root, class; parent, child, class), A04 & P1 $\to$ P2 (out) & C01 & AV2, AV3 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsubsection*{What the Model Leaves Out}
-The model draws only the federated protocol. What it leaves out is not ignored, but it is handled outside the model:
+What the model leaves out is not ignored, but it is handled outside the model:
 \begin{itemize}
     \item \textbf{Shortcuts of the simulation:} because the five gateways are simulated on one computer, each gateway also writes its noisy vector to a diagnostic file that the server reads to check the secure sum, every gateway draws its noise from the run seed, and every simulated gateway reads the whole training file and keeps only its own rows. None of these is part of the protocol, and a deployment must remove all three. They are the reason why the simulation demonstrates utility and accounting, but is not an operational private release (Section~\ref{sec:methodology_limitations}).
     \item \textbf{Limits of the study that are not threats of the protocol:} the encoding statistics fitted on the pooled training split (Section~\ref{subsec:preprocessing}), the settings chosen on the real validation split, the scores on the real test split, and the $\varepsilon$ of the federated selection of Section~\ref{subsec:mg_selection}. They are stated as limitations in Section~\ref{sec:methodology_limitations}.
@@ -466,8 +499,8 @@ The model draws only the federated protocol. What it leaves out is not ignored, 
 
 \subsubsection*{What the Threat Model Shows}
 \begin{itemize}
-    \item \textbf{The protocol path:} in every release the server sees only the sum of the noisy vectors (DF2, DF4, DF6), and everything it sends back (DF3, DF5) is either post-processing of noisy sums or a public parameter. Under the assumptions of Section~\ref{subsec:threat_model}, the two findings are addressed by SecAgg$^+$ and DP together, apart from the encryption of the links, which a deployment must add.
-    \item \textbf{The finding rated high:} AV1 rests on how many gateways add their noise and how many collude; Chapter~\ref{chap:results} reports $\varepsilon(h)$ for every number $h$ of honest gateways.
+    \item \textbf{The protocol path:} in every release the server sees only the sum of the noisy vectors (DF1, DF3, DF5), and everything it sends back (DF2, DF4) is either post-processing of noisy sums or a public parameter. Under the assumptions of Section~\ref{subsec:threat_model}, AV2 and AV3 are addressed by SecAgg$^+$ and DP together, apart from the encryption of the links, which a deployment must add.
+    \item \textbf{The findings rated high:} AV1 and AV2 both rest on how many gateways add their noise and how many collude; Chapter~\ref{chap:results} reports $\varepsilon(h)$ for every number $h$ of honest gateways.
     \item \textbf{Limits of the model:} it is a structured check of the design, not a proof of security. It finds only the threats of its own library, and the shortcuts of the simulation lie outside it by construction.
 \end{itemize}
 

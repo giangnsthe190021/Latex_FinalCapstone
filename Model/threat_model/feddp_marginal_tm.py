@@ -1,37 +1,57 @@
 #!/usr/bin/env python3
-"""Threat model of FedDP-Marginal (OWASP pytm), drawn as two trust sides and the releases that cross between them.
+"""Threat model of FedDP-Marginal (OWASP pytm), following the author's draw.io diagram `Threat_model_final.drawio`.
 
-The model keeps what crosses the trust boundary between the gateways and the aggregation server in the three releases of
-FedDP-Marginal (`src/ppfeddata/fl/mg_app.py`): the uplink of each release (R1 one-way tables, R2 pair tables, R3 tree tables) and
-the downlink that prepares the next one (round configuration). These messages are the assets. The threats are the attack vectors
-(AV) of the custom library `threats_feddp.json`; a threat applies to an element when its `condition` holds on the flags set below,
-so the findings follow from the model, not from hand-placed labels.
+Every element, flow, label and tag of the drawing is kept; the drawing's rectangles are mapped to the DFD shape of their role
+(process = circle, data store = two parallel lines, external entity = rectangle, threat actor = drawn apart from the DFD).
 
-Left out on purpose: the preparation of the data of the simulation, the training and evaluation of the IDS, the steps that only
-the simulation on one personal computer has (see the assumption "Scope: the federated protocol"), and the SecAgg+ control messages
-(key exchange, shares, unmask requests and replies), which the figure does not draw. With every party on one machine there is no
-network interface to count as an entry point, so the model lists none. The flows keep their numbers (DF8, DF9) after the control
-flow DF7 was taken out.
+Elements of the drawing:
+- Trust boundary of the gateway side ("5x Gateway"): the data store Data (A01), the external entity Gateway and, inside the privacy
+  boundary, the process P1 (Local Statistics, Noise Addition & Masking). The flow Gateway -> P1 carries the attack vector AV1
+  (skip noise).
+- Uplink, gateway -> server: DF1 one-way tables (A02), DF3 pair tables (A03), DF5 tree tables (A04); each protected by the control
+  C01 (noise share + SecAgg+ mask) and observed by the honest-but-curious server (AV2).
+- Downlink, server -> gateway: DF2 noise scale and coarse-bin maps (post-processing of R1), DF4 noise scale, maps and tree T*
+  (post-processing of R1, R2).
+- Trust boundary of the server: P2 Secure Aggregation (SecAgg+), the data store Global Noisy Count Table (A05, reached by DF6),
+  P3 Post Processing, Generator, and the threat actor "Honest-but-curious server".
+- After the server: DF7 to the data store Synthetic Data (A06), the process IDS training and evaluation, and DF8 (Result) to the
+  external entity IDS Operator.
+- The eavesdropper (AV3) observes the uplink and the downlink.
 
-Codes: TB1 = trust side of a gateway, TB2 = trust side of the aggregation server, PB = privacy boundary, P = process,
-D = data store, DF = data flow (numbered by release), R1-R3 = the three releases.
+The processes are numbered P1-P4 along the path of the data (the drawing had P1, P3, P4, P4), and the drawing's second "DF7"
+(Result) is DF8, so that every code is unique. Flows that the drawing leaves without a code keep none (`key` starting with an underscore).
+
+The threats are those of `threats_feddp.json`; a threat applies to an element when its `condition` holds on the flags set below,
+so the AV tags follow from the model, not from hand-placed labels. The assets (A) and the control (C) are the author's codes, kept
+in ASSETS and CONTROLS below.
 
 Run with a Python that has pytm (kept out of the study's environment):
 
-    python feddp_marginal_tm.py --report <template>  # pytm's own outputs (--dfd, --seq, --json, --list ...)
-    python to_tikz.py                                # the TikZ figure and the findings report of this folder
+    python to_tikz.py            # the TikZ figure, the preview and the findings report of this folder
 """
 from __future__ import annotations
 
 from pathlib import Path
 
-from pytm import TM, Assumption, Boundary, Dataflow, Datastore, Process
+from pytm import TM, Assumption, Boundary, Dataflow, Datastore, ExternalEntity, Process
 
 HERE = Path(__file__).resolve().parent
 
-# Flags read by the conditions of threats_feddp.json. Every element gets all of them (False by default) so that a condition never
-# fails on a missing attribute.
-FLAGS = ("serverSide", "holdsRaw", "perClientVector", "federationChannel", "uplink", "downlink", "dp")
+# Flags read by the conditions of threats_feddp.json. Every element gets all of them (False by default).
+FLAGS = ("serverSide", "holdsRaw", "noiseInput", "perClientVector", "federationChannel", "uplink", "downlink", "dp")
+
+# Assets (A) and controls (C) of the drawing: code -> (element or flow key, text).
+ASSETS = {
+    "A01": ("D_data", "Data"),
+    "A02": ("DF1", "one-way tables (fine bins, per class)"),
+    "A03": ("DF3", "pair tables (coarse bins)"),
+    "A04": ("DF5", "tree tables (root; parent, child; class)"),
+    "A05": ("D_tab", "Global Noisy Count Table"),
+    "A06": ("D_syn", "Synthetic Data"),
+}
+CONTROLS = {
+    "C01": (("DF1", "DF3", "DF5"), "noise share + SecAgg+ mask"),
+}
 
 
 def _flags(**on):
@@ -42,83 +62,66 @@ def _flags(**on):
 
 
 def build() -> dict:
-    """Builds the model; returns the TM and every element by its short key (P2, D1, DF2, B_gw ...)."""
+    """Builds the model; returns the TM and every element by its short key (P1, D_data, DF1, B_gw ...)."""
     tm = TM("FedDP-Marginal threat model",
-            description="Five IoT/MQTT gateways (TB1) release noisy count tables in three releases (R1 one-way, R2 pairs, R3 tree "
-                        "tables), each gateway adding its Skellam noise share, through Flower SecAgg+ to an honest-but-curious "
-                        "aggregation server (TB2), which builds a Chow-Liu generator from the noisy sums. The messages that cross the "
-                        "trust boundary between the two sides are the assets of the model.",
+            description="Five gateways (5x Gateway) send noisy, masked count tables in three uplinks (one-way, pair and tree tables) "
+                        "through SecAgg+ to an honest-but-curious server, which sums them into the global noisy count table, "
+                        "post-processes them, sends the round configuration back on two downlinks and generates synthetic data "
+                        "for the training and evaluation of an IDS.",
             threatsFile=str(HERE / "threats_feddp.json"))
     tm.isOrdered = False
     tm.assumptions = [
         Assumption("Honest-but-curious server", description="The server follows the protocol and may look at everything it receives."),
         Assumption("Gateways trusted with their own traffic", description="Each gateway holds its raw traffic; it is not trusted with "
                    "the traffic of the others."),
-        Assumption("Privacy boundary", description="Raw records and exact counts exist only inside the privacy boundary of a gateway "
-                   "(D1 and the counting in P2). Every message that leaves it carries the gateway's Skellam noise share and the "
-                   "SecAgg+ mask, so what any party outside sees is a DP output or a masked value; the epsilon of the three releases "
-                   "holds for the noisy sum."),
-        Assumption("Scope: the federated protocol", description="The data preparation and the IDS training and evaluation are not in "
-                   "the model. Shortcuts that exist only because the study simulates the gateways on one personal computer are not "
-                   "part of the protocol and must be removed in a deployment: the diagnostic copy of each gateway's noisy vector that "
-                   "the server reads to check the secure sum, the noise drawn from the run seed, and every simulated gateway reading "
-                   "the whole training file. Limits of the study that are not threats of the protocol (statistics of the pooled "
-                   "encoding, settings chosen on the real validation split, scores on the real test split, the epsilon of a "
-                   "federated selection of the settings) are recorded in SPEC_DEVIATIONS (13.5, C.1, C.5, C.13). The SecAgg+ control "
-                   "messages (key exchange, shares, unmask requests and replies) are not drawn."),
-        Assumption("Out of scope: malicious parties", description="Malicious server or gateways (protocol deviation, forged drop-outs at "
-                   "the SecAgg+ unmask step, poisoning) are not tested (SPEC_DEVIATIONS 10.12)."),
+        Assumption("Privacy boundary", description="Raw records and exact counts exist only inside the privacy boundary (P1). "
+                   "Every uplink that leaves it carries the gateway's noise share and the SecAgg+ mask (C01)."),
+        Assumption("Out of scope: malicious parties", description="Malicious server or gateways (protocol deviation, poisoning) are not "
+                   "tested."),
         Assumption("Out of scope: collusion above the threshold", description="Collusion beyond the SecAgg+ reconstruction threshold is "
-                   "not tested (SPEC_DEVIATIONS 10.12)."),
+                   "not tested."),
         Assumption("Out of scope: availability", description="Network latency, failures and denial of service are not tested."),
-        Assumption("Privacy unit", description="Epsilon protects one packet unless a group option (-strm, -cap) is used; delta = 1e-5."),
     ]
     el: dict = {"TM": tm}
 
-    # The two trust sides, and the privacy boundary inside a gateway. A flow that leaves the privacy boundary must carry DP noise
-    # (to_tikz.py checks this).
-    el["B_gw"] = Boundary("TB1 Gateway k (k = 1-5): trusted with its own traffic", kind="trust")
-    el["B_priv"] = Boundary("PB Privacy boundary: raw records and exact counts", kind="privacy", inBoundary=el["B_gw"])
-    el["B_srv"] = Boundary("TB2 Honest-but-curious aggregation server", kind="trust")
+    el["B_gw"] = Boundary("TB1 5x Gateway", kind="trust")
+    el["B_priv"] = Boundary("PB Privacy Boundary", kind="privacy", inBoundary=el["B_gw"])
+    el["B_srv"] = Boundary("TB2 Server", kind="trust")
 
-    # Gateway side (one per gateway)
-    el["D1"] = Datastore("D1 Local Traffic", inBoundary=el["B_priv"], privacyUnit="packet", **_flags(holdsRaw=True))
-    el["P2"] = Process("P2 Local Statistics, Noise Addition & Masking", inBoundary=el["B_priv"], multiple=True,
-                       description="Count tables of the release, add the gateway's Skellam noise share, mask for SecAgg+.",
-                       **_flags())
-
+    # Gateway side
+    el["D_data"] = Datastore("Data", inBoundary=el["B_gw"], **_flags(holdsRaw=True))
+    el["E_gw"] = ExternalEntity("Gateway", inBoundary=el["B_gw"], **_flags(holdsRaw=True))
+    el["P1"] = Process("P1 Local Statistics, Noise Addition & Masking", inBoundary=el["B_priv"], **_flags())
     # Server side
-    el["P3"] = Process("P3 Secure Aggregation (SecAgg+)", inBoundary=el["B_srv"],
-                       description="Sums the masked noisy vectors; the masks cancel in the sum (masks of dropped gateways are rebuilt "
-                                   "from their shares), so only the noisy sum over the gateways is revealed.",
-                       **_flags(serverSide=True))
-    el["D2"] = Datastore("D2 Global Noisy Count Table", inBoundary=el["B_srv"], **_flags(serverSide=True, dp=True))
-    el["P4"] = Process("P4 Post-Processing and Generator", inBoundary=el["B_srv"],
-                       description="Coarse bins from the noisy R1 sums, noisy mutual information and Chow-Liu tree from R2, generator "
-                                   "from R3; post-processing of the noisy sums.",
-                       **_flags(serverSide=True))
+    el["P2"] = Process("P2 Secure Aggregation (SecAgg+)", inBoundary=el["B_srv"], **_flags(serverSide=True))
+    el["D_tab"] = Datastore("Global Noisy Count Table", inBoundary=el["B_srv"], **_flags(serverSide=True, dp=True))
+    el["P3"] = Process("P3 Post Processing, Generator", inBoundary=el["B_srv"], **_flags(serverSide=True))
+    # Use of the output
+    el["D_syn"] = Datastore("Synthetic Data", **_flags(dp=True))
+    el["P4"] = Process("P4 IDS training and evaluation", **_flags())
+    el["E_op"] = ExternalEntity("IDS Operator", **_flags())
 
     def flow(key, src, dst, name, **kw):
-        extra = {k: kw.pop(k) for k in list(kw) if k not in FLAGS}
-        el[key] = Dataflow(el[src], el[dst], name, key=key, **extra, **_flags(**kw))
+        el[key] = Dataflow(el[src], el[dst], name, key=key, **_flags(**kw))
 
     up = dict(perClientVector=True, federationChannel=True, uplink=True, dp=True)
-    down = dict(federationChannel=True, downlink=True)
-    flow("DF1", "D1", "P2", "DF1 records")
-    # Crossing the trust boundary, in protocol order.
-    flow("DF2", "P2", "P3", "DF2 R1 uplink: one-way tables (fine bins, per class), noisy and masked", **up)
-    flow("DF3", "P4", "P2", "DF3 Downlink for R2: noise scale, coarse-bin maps", **down, dp=True)
-    flow("DF4", "P2", "P3", "DF4 R2 uplink: pair tables (coarse bins), noisy and masked", **up)
-    flow("DF5", "P4", "P2", "DF5 Downlink for R3: noise scale, coarse-bin maps, tree T*", **down, dp=True)
-    flow("DF6", "P2", "P3", "DF6 R3 uplink: tree tables (root, class; parent, child, class), noisy and masked", **up)
-    # Inside the server (DF7, the SecAgg+ control messages, is not drawn).
-    flow("DF8", "P3", "D2", "DF8 noisy sum", dp=True)
-    flow("DF9", "D2", "P4", "DF9 noisy tables", dp=True)
+    down = dict(federationChannel=True, downlink=True, dp=True)
+    flow("_gw", "E_gw", "P1", "Gateway traffic", noiseInput=True)
+    flow("DF1", "P1", "P2", "DF1 one-way tables (fine bins, per class)", **up)
+    flow("DF2", "P3", "P1", "DF2 noise scale, coarse-bin maps (post-processing of R1)", **down)
+    flow("DF3", "P1", "P2", "DF3 pair tables (coarse bins)", **up)
+    flow("DF4", "P3", "P1", "DF4 noise scale, maps, tree T* (post-processing of R1, R2)", **down)
+    flow("DF5", "P1", "P2", "DF5 tree tables (root; parent, child; class)", **up)
+    flow("DF6", "P2", "D_tab", "DF6 noisy sum", serverSide=True, dp=True)
+    flow("_tab", "D_tab", "P3", "noisy tables", serverSide=True, dp=True)
+    flow("DF7", "P3", "D_syn", "DF7 synthetic data", dp=True)
+    flow("_syn", "D_syn", "P4", "synthetic data", dp=True)
+    flow("DF8", "P4", "E_op", "DF8 Result")
     return el
 
 
 def within(element, boundary) -> bool:
-    """True if `element` lies in `boundary`, directly or through nested boundaries (pytm's own `inside` looks one level only)."""
+    """True if `element` lies in `boundary`, directly or through nested boundaries."""
     b = element.inBoundary
     while b is not None:
         if b is boundary:

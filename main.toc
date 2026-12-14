@@ -29,7 +29,7 @@
 \contentsline {subsection}{\numberline {3.1.2}System Architecture and the Two Generator Routes}{34}{subsection.3.1.2}%
 \contentsline {subsection}{\numberline {3.1.3}Threat Model, Trust Assumptions and Privacy Units}{37}{subsection.3.1.3}%
 \contentsline {subsection}{\numberline {3.1.4}Threat Modelling of FedDP-Marginal}{44}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.5}Experimental Configurations}{50}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.5}Experimental Configurations}{51}{subsection.3.1.5}%
 \contentsline {subsection}{\numberline {3.1.6}Requirement-Driven Recommendation Rule}{53}{subsection.3.1.6}%
 \contentsline {section}{\numberline {3.2}Data Collection Methods}{57}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Dataset}{57}{subsection.3.2.1}%
@@ -86,4 +86,4 @@
 \contentsline {appendix}{\chapternumberline {C}Reproducing the Results}{167}{appendix.C}%
 \contentsline {appendix}{\chapternumberline {D}Literature Search Protocol and Flow}{169}{appendix.D}%
 \contentsline {appendix}{\chapternumberline {E}Threat Model Details}{177}{appendix.E}%
-\contentsline {chapter}{References}{180}{chapter*.75}%
+\contentsline {chapter}{References}{180}{chapter*.76}%
