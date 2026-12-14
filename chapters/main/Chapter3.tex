@@ -1,13 +1,22 @@
 \chapter{Methodology}
-This chapter sets out how the study was designed and carried out: the design and threat model, the data and how they were prepared, the two generator routes with their privacy accounting, the evaluation protocols, and the decision rule used to read every difference. It holds design values only; every measured score appears in Chapter~\ref{chap:results}.
+This chapter keeps the object of the study apart from the method used to study it. Section~\ref{sec:research_design} sets out the research design and the experiment matrix. Section~\ref{sec:framework} describes the object, the PP-FedData framework: its architecture, threat model, generators and privacy accounting. Sections~\ref{sec:data_collection} to~\ref{sec:visualisation} give the research method in four steps: how the data were acquired, how they were analysed (features, partition over the gateways and hyper-parameters), how the results are evaluated (metrics, confidence intervals and decision rules), and how they are presented. Section~\ref{sec:environment} describes the environment and the measures taken for reproducibility, and Section~\ref{sec:methodology_limitations} the limitations of the method. The chapter holds design values only; every measured score appears in Chapter~\ref{chap:results}.
 
-\section{Research Design}
+\section{Research Design}\label{sec:research_design}
 
-\subsection{Research Type and Design Overview}
+\subsection{Research Type and Design Overview}\label{subsec:design_overview}
 This study is a quantitative, controlled experimental study carried out on one published network-traffic dataset, DoS/DDoS-MQTT-IoT~\cite{alatram2023}. In the terminology of the FPT thesis guide, it combines Experiments with Archival Research: the independent variables (generator, privacy mechanism, privacy budget) are manipulated by the researchers, while the traffic itself is existing recorded data rather than data collected specifically for this study.
 
 \subsubsection*{Research Object}
 The object of study is a framework, PP-FedData, that lets several IoT/MQTT gateways jointly produce synthetic rows of network traffic without any gateway releasing its raw packets, so that an intrusion detection system (IDS) can be trained on data that no single party could pool. The framework is evaluated along four dimensions: the utility of the synthetic data for the IDS, the privacy guarantee attached to the released artefacts, the communication and computation overhead, and the fit of each configuration to a stated deployment requirement.
+
+\subsubsection*{Framework and Method}
+The thesis separates the artefact under study from the method that studies it. The artefact is the PP-FedData framework (Section~\ref{sec:framework}): the roles of the gateways and the server, the threat model, the primary generator FedDP-Marginal with its privacy accounting, and the federated CVAE kept as a baseline. The method is the procedure applied to every configuration of the framework and to the real-data references, in four steps:
+\begin{itemize}
+    \item \textbf{Data acquisition (Section~\ref{sec:data_collection}):} the dataset, the testbed that recorded it, its provenance and objectivity, the labels, and the split into training, validation and test rows.
+    \item \textbf{Data analytics (Section~\ref{sec:data_analytics}):} the features, the preprocessing and the leakage checks, the partition over the gateways, and the selection of hyper-parameters.
+    \item \textbf{Evaluation (Section~\ref{sec:evaluation}):} the protocols and metrics, the confidence intervals and the decision rule that read every difference, and the rule that turns the scores into a recommendation per deployment requirement.
+    \item \textbf{Visualisation (Section~\ref{sec:visualisation}):} the figures and tables that present the scores, and the spread that each of them shows.
+\end{itemize}
 
 \subsubsection*{Experimental Control}
 Internal validity rests on holding everything except the studied factors fixed. Every configuration in the experiment matrix (Section~\ref{subsec:exp_configs}) is run with:
@@ -130,6 +139,87 @@ The research proceeds in five stages (Figure~\ref{fig:overall_workflow}): data p
 
 \subsubsection*{Evolution of the Design}
 The study was originally designed around a federated conditional variational autoencoder (CVAE)~\cite{sohn2015cvae}, which is the premise of the project. After a first evaluation round, the framework adopted a marginal-based generator, FedDP-Marginal, as its primary generator and retained the CVAE as a baseline. Chapter~\ref{chap:results} presents the evidence and Chapter~5 discusses it. The CVAE configurations remain in the matrix so that the comparison in RQ2 is made under identical federation, privacy, and secure-aggregation conditions.
+
+\subsection{Experimental Configurations}\label{subsec:exp_configs}
+
+\subsubsection*{Experiment Matrix}
+Table~\ref{tab:exp_matrix} lists the configurations; the generators and mechanisms behind their names are described with the framework in Section~\ref{sec:framework}. Every configuration is run with seeds $\{0, 1, 2\}$. The code of each configuration in the ledger carries the suffixes defined at the end of the table.
+
+\begingroup
+\small
+\begin{longtable}{lL{3.4cm}L{2.6cm}L{2.15cm}L{2.7cm}}
+\caption{Experiment matrix of PP-FedData}\label{tab:exp_matrix}\\
+\toprule
+\textbf{Code} & \textbf{Description} & \textbf{Shared / Released} & \textbf{Protection} & \textbf{Role} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Code} & \textbf{Description} & \textbf{Shared / Released} & \textbf{Protection} & \textbf{Role} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{B0} & IDS trained on pooled real data (TRTR) & None & None & Reference \\
+\textbf{B1a} & B0 with balanced class weights (\texttt{class\_weight}=\allowbreak\texttt{"balanced"}, RF only) & None & None & Reference for class imbalance \\
+\textbf{B1b} & B0 with SMOTE~\cite{chawla2002} oversampling to class quota & None & None & Reference for classical interpolation \\
+\textbf{B2} & CVAE trained centrally on pooled data & Pooled data & None & Upper generation reference (pools real data) \\
+\textbf{B3} & CVAE with FedAvg, 5 non-IID gateways, 30 rounds $\times$ 2 epochs & Model weights & None & Federated baseline ($\varepsilon = \infty$) \\
+\textbf{M1-eps\{1,5,10\}} & B3 with DP-SGD at each gateway & Noisy weights & DP (local noise) & DP cost of CVAE route \\
+\textbf{M2} & B3 with Flower SecAgg$^+$ & Masked weights & SecAgg$^+$ & SecAgg cost of CVAE route \\
+\textbf{M3-eps5} & DP-SGD and SecAgg$^+$ together & Noisy, masked weights & DP and SecAgg$^+$ & Combined protection \\
+\textbf{M1o / M3o-eps\{1,5,10\}} & M1 and M3 tuned per $\varepsilon$ at full federated scale & As M1, M3 & As M1, M3 & Optimisation round O1 \\
+\textbf{MGs-eps\{1,5,10\}} & FedDP-Marginal with Skellam noise, summed via SecAgg$^+$ & 3 releases of integer count tables & Distributed DP and SecAgg$^+$ & Main generator \\
+\textbf{MGr-eps\{1,5,10\}} & MGs with server post-processing (fusion, IPF~\cite{deming1940}, smoothing) & As MGs & As MGs & Post-processing (spends no extra $\varepsilon$) \\
+\textbf{MGd-eps\{1,5,10\}} & Gaussian noise, simulated inside one process & Noisy count tables & Distributed DP (zCDP~\cite{bun2016}) & Accounting variant \\
+\textbf{MGl-eps\{1,5,10\}} & Each gateway adds full noise; no secure aggregation & Noisy count tables & Local DP~\cite{kasiviswanathan2011} & No trust in other gateways \\
+\textbf{MGb-eps5} & FedDP-Marginal with 2nd-order Bayesian net (PrivBayes-style~\cite{zhang2017privbayes}) & Pairwise count tables & Distributed DP (simulated) & Dependency extension \\
+\textbf{FedMLP / FedMLPcw} & MLP classifier trained directly with FedAvg, no generator & Classifier weights & None, DP or SecAgg & Reference (releases no data) \\
+\end{longtable}
+\endgroup
+
+\noindent\textbf{Suffixes:} \texttt{-strm\{m\}} protects a whole TCP stream with at most $m$ rows per stream; \texttt{-cap\{m\}} protects a whole capture with at most $m$ rows per capture; \texttt{-t\{t\}} calibrates the noise for $t$ honest gateways (default $t = K = 5$; $t \in \{2, 3\}$ are additional settings).
+
+\subsubsection*{Main Configurations of the Framework}
+Three configurations are designated the framework's main configurations, one per privacy budget: MG-eps1 = MGs-eps1, MG-eps5 = MGr-eps5, MG-eps10 = MGs-eps10, all with $\delta = 10^{-5}$. For each budget, the variant is the one with the highest validation macro-F1 over three seeds (Section~\ref{subsec:hpo}).
+
+\subsubsection*{Hyper-parameter Selection}
+Hyper-parameters are tuned on the real validation split with Optuna~\cite{akiba2019} using the Tree-structured Parzen Estimator (TPE)~\cite{bergstra2011}. The search spaces differ by route (CVAE without DP, CVAE with DP at proxy scale, CVAE with DP at full scale, FedDP-Marginal, IDS side) and are defined in Section~\ref{subsec:hpo}.
+
+\subsubsection*{Robustness and Sensitivity Branches}
+To assess how far the design conclusions depend on settings fixed in the main study, the matrix includes the branches in Table~\ref{tab:robustness_branches}. The run status is stated explicitly; branches without a runner are not part of the study.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Robustness and sensitivity branches}
+\label{tab:robustness_branches}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Branch} & \textbf{Change relative to main study} & \textbf{Status} \\
+\midrule
+\textbf{Heterogeneity} & Dirichlet $\alpha \in \{0.1, 10.0\}$ (main $\alpha = 0.5$) & Run for MGs (one seed per setting) \\
+\midrule
+\textbf{Federation size} & $K \in \{10, 20\}$ (main $K = 5$) & Run for MGs (one seed) and for MGl (three seeds) \\
+\midrule
+\textbf{Label resolution} & 11-class mode separating DoS and DDoS & Run for the real-data reference and FedDP-Marginal \\
+\midrule
+\textbf{A4} & \texttt{split\_seed} changed so other capture groups form validation/test & Run with two alternative choices \\
+\midrule
+\textbf{A5} & At most 20 packets per TCP stream in training pool (\texttt{max\_rows\_per\_stream} = 20) & Run \\
+\midrule
+\textbf{A2} & Rare-class training quotas scaled by 6 (NORMAL:WILL $= 10{:}1$) and by 0.3 (NORMAL:WILL $= 200{:}1$) & Run for the CVAE and FedDP-Marginal \\
+\midrule
+\textbf{A3} & 11-class mode (the Label resolution branch above) & Run for B0, B3 and FedDP-Marginal; the CVAE with DP and SecAgg$^+$ are not run in this mode \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Configurations Written but Not Run}
+Two components exist as code and tests but were not executed after the change of primary generator (Section~\ref{subsec:design_overview}): M3f, a distributed DP-FedSGD variant of the CVAE, and a sweep of the SecAgg$^+$ quantisation width for the CVAE weights. Both are listed again among the limitations (Section~\ref{sec:methodology_limitations}).
+
+\clearpage
+\section{The PP-FedData Framework}\label{sec:framework}
+This section describes the artefact under study. PP-FedData lets $K$ IoT gateways produce synthetic rows of network traffic together while each gateway keeps its raw packets. The section gives the roles of the parties and the two generator routes, the threat model and the threat modelling of the primary route, the primary generator FedDP-Marginal, the privacy accounting of both routes, and the federated CVAE kept as the baseline. The data that feed the framework, the way its settings are chosen and the way its outputs are scored form the method of Sections~\ref{sec:data_collection} to~\ref{sec:visualisation}.
 
 \subsection{System Architecture and the Two Generator Routes}
 
@@ -541,412 +631,6 @@ What the model leaves out is not ignored, but it is handled outside the model:
     \item \textbf{Limits of the model:} it is a structured check of the design, not a proof of security. It finds only the threats of its own library, and the shortcuts of the simulation lie outside it by construction.
 \end{itemize}
 
-\subsection{Experimental Configurations}\label{subsec:exp_configs}
-
-\subsubsection*{Experiment Matrix}
-Table~\ref{tab:exp_matrix} lists the configurations. Every configuration is run with seeds $\{0, 1, 2\}$. The code of each configuration in the ledger carries the suffixes defined at the end of the table.
-
-\begingroup
-\small
-\begin{longtable}{lL{3.4cm}L{2.6cm}L{2.15cm}L{2.7cm}}
-\caption{Experiment matrix of PP-FedData}\label{tab:exp_matrix}\\
-\toprule
-\textbf{Code} & \textbf{Description} & \textbf{Shared / Released} & \textbf{Protection} & \textbf{Role} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Code} & \textbf{Description} & \textbf{Shared / Released} & \textbf{Protection} & \textbf{Role} \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-\textbf{B0} & IDS trained on pooled real data (TRTR) & None & None & Reference \\
-\textbf{B1a} & B0 with balanced class weights (\texttt{class\_weight}=\allowbreak\texttt{"balanced"}, RF only) & None & None & Reference for class imbalance \\
-\textbf{B1b} & B0 with SMOTE~\cite{chawla2002} oversampling to class quota & None & None & Reference for classical interpolation \\
-\textbf{B2} & CVAE trained centrally on pooled data & Pooled data & None & Upper generation reference (pools real data) \\
-\textbf{B3} & CVAE with FedAvg, 5 non-IID gateways, 30 rounds $\times$ 2 epochs & Model weights & None & Federated baseline ($\varepsilon = \infty$) \\
-\textbf{M1-eps\{1,5,10\}} & B3 with DP-SGD at each gateway & Noisy weights & DP (local noise) & DP cost of CVAE route \\
-\textbf{M2} & B3 with Flower SecAgg$^+$ & Masked weights & SecAgg$^+$ & SecAgg cost of CVAE route \\
-\textbf{M3-eps5} & DP-SGD and SecAgg$^+$ together & Noisy, masked weights & DP and SecAgg$^+$ & Combined protection \\
-\textbf{M1o / M3o-eps\{1,5,10\}} & M1 and M3 tuned per $\varepsilon$ at full federated scale & As M1, M3 & As M1, M3 & Optimisation round O1 \\
-\textbf{MGs-eps\{1,5,10\}} & FedDP-Marginal with Skellam noise, summed via SecAgg$^+$ & 3 releases of integer count tables & Distributed DP and SecAgg$^+$ & Main generator \\
-\textbf{MGr-eps\{1,5,10\}} & MGs with server post-processing (fusion, IPF~\cite{deming1940}, smoothing) & As MGs & As MGs & Post-processing (spends no extra $\varepsilon$) \\
-\textbf{MGd-eps\{1,5,10\}} & Gaussian noise, simulated inside one process & Noisy count tables & Distributed DP (zCDP~\cite{bun2016}) & Accounting variant \\
-\textbf{MGl-eps\{1,5,10\}} & Each gateway adds full noise; no secure aggregation & Noisy count tables & Local DP~\cite{kasiviswanathan2011} & No trust in other gateways \\
-\textbf{MGb-eps5} & FedDP-Marginal with 2nd-order Bayesian net (PrivBayes-style~\cite{zhang2017privbayes}) & Pairwise count tables & Distributed DP (simulated) & Dependency extension \\
-\textbf{FedMLP / FedMLPcw} & MLP classifier trained directly with FedAvg, no generator & Classifier weights & None, DP or SecAgg & Reference (releases no data) \\
-\end{longtable}
-\endgroup
-
-\noindent\textbf{Suffixes:} \texttt{-strm\{m\}} protects a whole TCP stream with at most $m$ rows per stream; \texttt{-cap\{m\}} protects a whole capture with at most $m$ rows per capture; \texttt{-t\{t\}} calibrates the noise for $t$ honest gateways (default $t = K = 5$; $t \in \{2, 3\}$ are additional settings).
-
-\subsubsection*{Main Configurations of the Framework}
-Three configurations are designated the framework's main configurations, one per privacy budget: MG-eps1 = MGs-eps1, MG-eps5 = MGr-eps5, MG-eps10 = MGs-eps10, all with $\delta = 10^{-5}$. For each budget, the variant is the one with the highest validation macro-F1 over three seeds (Section~\ref{subsec:hpo}).
-
-\subsubsection*{Hyper-parameter Selection}
-Hyper-parameters are tuned on the real validation split with Optuna~\cite{akiba2019} using the Tree-structured Parzen Estimator (TPE)~\cite{bergstra2011}. The search spaces differ by route (CVAE without DP, CVAE with DP at proxy scale, CVAE with DP at full scale, FedDP-Marginal, IDS side) and are defined in Section~3.3.5.
-
-\subsubsection*{Robustness and Sensitivity Branches}
-To assess how far the design conclusions depend on settings fixed in the main study, the matrix includes the branches in Table~\ref{tab:robustness_branches}. The run status is stated explicitly; branches without a runner are not part of the study.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Robustness and sensitivity branches}
-\label{tab:robustness_branches}
-\begin{tabularx}{\textwidth}{lXX}
-\toprule
-\textbf{Branch} & \textbf{Change relative to main study} & \textbf{Status} \\
-\midrule
-\textbf{Heterogeneity} & Dirichlet $\alpha \in \{0.1, 10.0\}$ (main $\alpha = 0.5$) & Run for MGs (one seed per setting) \\
-\midrule
-\textbf{Federation size} & $K \in \{10, 20\}$ (main $K = 5$) & Run for MGs (one seed) and for MGl (three seeds) \\
-\midrule
-\textbf{Label resolution} & 11-class mode separating DoS and DDoS & Run for the real-data reference and FedDP-Marginal \\
-\midrule
-\textbf{A4} & \texttt{split\_seed} changed so other capture groups form validation/test & Run with two alternative choices \\
-\midrule
-\textbf{A5} & At most 20 packets per TCP stream in training pool (\texttt{max\_rows\_per\_stream} = 20) & Run \\
-\midrule
-\textbf{A2} & Rare-class training quotas scaled by 6 (NORMAL:WILL $= 10{:}1$) and by 0.3 (NORMAL:WILL $= 200{:}1$) & Run for the CVAE and FedDP-Marginal \\
-\midrule
-\textbf{A3} & 11-class mode (the Label resolution branch above) & Run for B0, B3 and FedDP-Marginal; the CVAE with DP and SecAgg$^+$ are not run in this mode \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection*{Configurations Written but Not Run}
-Two components exist as code and tests but were not executed after the change of primary generator (Section~3.1.1): M3f, a distributed DP-FedSGD variant of the CVAE, and a sweep of the SecAgg$^+$ quantisation width for the CVAE weights. Both are listed again among the limitations (Section~\ref{sec:methodology_limitations}).
-
-\subsection{Requirement-Driven Recommendation Rule}\label{subsec:req_rule}
-
-\subsubsection*{Motivation and Relation to Rule R6}
-The original specification fixed a single rule, R6: among the configurations whose membership inference AUC is at most 0.55, whose $\varepsilon$ (maximum over gateways and worst seed) is at most 5 when DP is used, and whose time per round is at most three times that of B3, choose the one with the highest TAug macro-F1 of the Random Forest. Ties within the seed noise are broken by the strength of the formal protection. The thresholds are heuristics fixed by the research team (Section~\ref{sec:methodology_limitations}). R6 is retained as a reference rule. A single fixed criterion cannot express deployments that differ in trust, bandwidth, and privacy unit, so the framework adds a requirement-driven rule, which takes a deployment requirement as input.
-
-\subsubsection*{Requirement Formulation}
-A requirement is the tuple:
-\begin{equation}
-\begin{aligned}
-\mathcal{R} = ( & \text{Trust}_{\text{server}}, \text{Trust}_{\text{gateways}}, \varepsilon_{\max}, \text{BW}_{\text{round}}, \text{BW}_{\text{total}}, \\
-& \text{Rounds}_{\max}, \text{Unit}, \text{Priority}, \text{Recall}_{\text{rare},\min}, \text{MIA}_{\max}, h )
-\end{aligned}
-\label{eq:requirement}
-\end{equation}
-where $\text{Trust}_{\text{server}}$ and $\text{Trust}_{\text{gateways}}$ state whether the server and the other gateways are trusted; $\varepsilon_{\max}$ is the record-level (or unit-level) budget, or none if no DP is required; $\text{BW}_{\text{round}}$, $\text{BW}_{\text{total}}$, and $\text{Rounds}_{\max}$ bound the gateway bandwidth per round, over the whole run, and in rounds; $\text{Unit} \in \{\text{packet}, \text{stream}, \text{capture}\}$ is the unit $\varepsilon$ must cover; $\text{Priority} \in \{\text{macro}, \text{binary}, \text{rare}\}$ selects TSTR macro-F1, binary F1, or mean rare-class recall; $\text{Recall}_{\text{rare},\min}$ is a floor on the rare-class recall; $\text{MIA}_{\max}$ is the maximum acceptable membership inference AUC; and $h$ is the number of gateways assumed to add their noise share.
-
-\subsubsection*{Procedure}
-Inputs are the rows of the scorecard, which are produced from the run ledger; no figure is typed by hand. The rule applies five steps:
-\begin{itemize}
-    \item \textbf{Validity filter:} A row is considered only if its reported quantities correspond to what its name claims. For example, a DP configuration with a component computed from data outside the $\varepsilon$ accounting (residual noise computed from real training data) is not valid; a directly federated classifier is a reference and is excluded from the generator front.
-    \item \textbf{Trust filter:} If the server is not trusted, only rows with secure aggregation or local DP remain. If gateways may collude, the $\varepsilon$ used for a distributed-DP row is the one that holds with the assumed number of honest gateways (one honest gateway by default, or $h$ when it is specified); local-DP rows keep their $\varepsilon$ because each gateway adds the full noise.
-    \item \textbf{Constraint filter:} Rows that exceed the $\varepsilon$ budget (with a 2\% tolerance), the per-round or total bandwidth, the number of rounds, or the MIA bound, that do not protect the requested unit (a row protecting a packet does not satisfy a stream or capture requirement), or whose rare-class recall is below the floor, are removed. Missing cost figures do not exclude a row; they are reported as not available.
-    \item \textbf{Pareto front:} Among the remaining rows, configuration A dominates B if A is at least as good on every axis and better on at least one. The axes are the three utility measures (TSTR macro-F1, binary F1, rare-class recall), $\varepsilon$ under the assumed trust, the presence of secure aggregation, MB per round, and total MB. A utility difference counts only if it exceeds the seed standard deviation of both configurations; $\varepsilon$ values within 2\% and cost values within 5\% are treated as equal; a configuration with secure aggregation is preferred to one without when the other axes are equal.
-    \item \textbf{Selection and ties:} The configuration with the best value on the requested priority is selected, and every configuration within the seed standard deviation of it is listed as tied.
-\end{itemize}
-
-\subsubsection*{Deployment Scenarios}
-Table~\ref{tab:scenarios} defines eleven illustrative requirements. Only the inputs are specified here; the configuration chosen for each is a result and is reported in Chapter~4.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Deployment scenarios (inputs only)}
-\label{tab:scenarios}
-\begin{tabularx}{\textwidth}{l L{4.2cm} X}
-\toprule
-\textbf{Scenario} & \textbf{Setting} & \textbf{Requirement} \\
-\midrule
-\texttt{lab} & One operator owns server and all gateways & Server and gateways trusted; no DP required; priority macro \\
-\midrule
-\texttt{cloud-aggregator} & Gateways of one company, 3rd-party cloud & Server not trusted; gateways trusted; $\varepsilon \le 5$; priority macro \\
-\midrule
-\texttt{hidden-tables} & As \texttt{cloud-aggregator}, but the synthetic data stay inside the company & Server must not see any gateway's tables; gateways trusted; no DP required; priority macro \\
-\midrule
-\texttt{consortium} & Brokers of different companies may collude & Server not trusted; gateways may collude; $\varepsilon \le 10$; priority macro \\
-\midrule
-\texttt{strict-privacy} & Sensitive deployments (e.g., healthcare IoT) & Server not trusted; gateways trusted; $\varepsilon \le 1$; priority macro \\
-\midrule
-\texttt{low-bandwidth} & NB-IoT, LoRa or metered cellular & Server not trusted; $\varepsilon \le 10$; $\le 2$\,MB/round; $\le 100$\,MB total; priority macro \\
-\midrule
-\texttt{rare-attacks} & Rare attacks (DELAYED, SYN, INVALID, WILL) & Server not trusted; gateways trusted; $\varepsilon \le 5$; priority rare \\
-\midrule
-\texttt{honest-majority} & Five operators, at most 2 may collude & Server not trusted; $\ge 3$ honest gateways; $\varepsilon \le 10$; MIA AUC $< 0.55$; priority macro \\
-\midrule
-\texttt{gateway-dropout} & Up to 2 of 5 gateways drop out / leak noise & Server not trusted; $\ge 3$ honest gateways; $\varepsilon \le 5$; priority macro \\
-\midrule
-\texttt{session-privacy} & $\varepsilon$ must cover a whole TCP session & Server not trusted; $\varepsilon \le 5$; unit = stream; priority macro \\
-\midrule
-\texttt{capture-privacy} & $\varepsilon$ must cover a whole capture & Server not trusted; $\varepsilon \le 10$; unit = capture; priority macro \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\clearpage
-\section{Data Collection Methods}\label{sec:data_collection}
-
-\subsection{Dataset}\label{subsec:dataset}
-The data source is the DoS/DDoS-MQTT-IoT dataset of Alatram \textit{et~al.}~\cite{alatram2023}, obtained from the authors' official Kaggle release~\cite{alatram2023kaggle}. It contains normal IoT traffic and several denial-of-service (DoS) and distributed denial-of-service (DDoS) attacks that abuse the MQTT protocol~\cite{mqtt311}. The release is distributed in several formats; this study works on CSV exports that total 39,000,601 rows.
-
-Each row is one network packet described by 33 feature columns. The Normal traffic has two additional columns, \texttt{Label} and \texttt{Capture\_ID}; \texttt{Capture\_ID} assigns the \texttt{group\_id} used for splitting, whereas attack rows take their \texttt{group\_id} from the name of the source file. An inventory step confirms that the row counts match the expected totals. Table~\ref{tab:dataset_composition} gives the composition by class.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Composition of the DoS/DDoS-MQTT-IoT dataset}
-\label{tab:dataset_composition}
-\begin{tabularx}{\textwidth}{X r r r r}
-\toprule
-\textbf{Class} & \textbf{DoS} & \textbf{DDoS} & \textbf{Total rows} & \textbf{Share} \\
-\midrule
-NORMAL & --- & --- & 24,955,877 & 63.99\% \\
-BCF (Basic Connect Flooding) & 5,825,026 & 6,455,848 & 12,280,874 & 31.49\% \\
-DELAYED (Delayed Connect Flooding) & 291,988 & 309,554 & 601,542 & 1.54\% \\
-SYN (SYN TCP Flooding) & 103,828 & 497,611 & 601,439 & 1.54\% \\
-INVALID (Invalid Subscription Flooding) & 109,150 & 181,190 & 290,340 & 0.74\% \\
-WILL (Connect Flooding with WILL payload) & 114,474 & 156,055 & 270,529 & 0.69\% \\
-\midrule
-\textbf{Total} & & & \textbf{39,000,601} & \textbf{100.00\%} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection*{Data Provenance and Verification}
-The attack traffic is used as published: the 48 attack CSV files exported by the dataset authors~\cite{alatram2023}, whose paths and sizes match the Kaggle release~\cite{alatram2023kaggle}. The release provides the Normal traffic only as 49 PCAP files, so the Normal traffic was extracted with TShark 4.4.7~\cite{wireshark} into the same 33 columns, with the export settings of the dataset authors.
-
-The settings were recovered from the attack captures, for which both the PCAP and the authors' CSV exist. Two options reproduce the frame numbers of the official CSV exactly: two-pass dissection (\texttt{-2}) and the display filter \texttt{ip.dst==192.168.80.49}, which keeps the packets sent to the broker. They match 47 of the 48 captures. The remaining capture, SYN\_DDoS-AD\_1, was exported by the authors with the filter \texttt{ip}, which keeps both directions; it is used as published, so the SYN class also holds packets sent by the broker. Over the 14,044,724 rows of these 48 captures, 5,860 rows (0.042\%) differ in at least one column used by the models, and 3,156 of those are TCP retransmissions.
-
-The same two options were then applied to the 49 Normal PCAP files and yield 24,955,877 rows. The extraction is complete in the sense that all 49 captures have one row per kept frame, with no frame missing from a full extraction of the same PCAP, and the time gap of every row is the gap to the previous kept packet. Table~\ref{tab:provenance} summarises the checks.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Data provenance verification}
-\label{tab:provenance}
-\begin{tabularx}{\textwidth}{L{3.6cm}XX}
-\toprule
-\textbf{Question} & \textbf{Method} & \textbf{Result} \\
-\midrule
-Are the files those of the release? & File paths and sizes compared with the public Kaggle manifest~\cite{alatram2023kaggle} & 411/411 files match (49 attack CSVs, 313 attack PCAPs, 49 Normal PCAPs) \\
-\midrule
-Which settings did the authors use? & Script with \texttt{-2} and a display filter run on the attack PCAPs; frame numbers compared with the official CSVs & \texttt{ip.dst==192.168.80.49} in 47/48 captures; \texttt{ip} in SYN\_DDoS-AD\_1 \\
-\midrule
-Do those settings give the authors' feature values? & Output compared row by row with the official CSVs (14,044,724 rows) & 0.042\% of rows differ in a column used by the models; 53.9\% of these are TCP retransmissions \\
-\midrule
-Is the Normal extraction complete? & One row per kept frame; every kept frame also present in a full extraction of the same PCAP & 49/49 captures (24,955,877 rows) \\
-\midrule
-Is the time-gap column consistent with the filter? & Time delta compared with the gap to the previous kept packet & Equal in 100.00\% of the rows of each capture \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Label Harmonisation and Rare Classes}\label{subsec:labels}
-The labels are harmonised into a six-class mode: NORMAL, BCF, DELAYED, SYN, INVALID, and WILL. In this mode, the DoS and DDoS variants of the same attack family are merged into one class. The merge keeps the main matrix at a size where every class has enough rows for the generators; leakage check C5 (Section~\ref{subsec:leakage_checks}) measures how far the two variants of each family can be told apart at packet level. The original eleven-class mode remains available in the pipeline but is used only for the robustness branch (Table~\ref{tab:robustness_branches}).
-
-In this study, the rare classes are the attack classes whose training quota is at most 5,000 rows, namely DELAYED, SYN, INVALID, and WILL. Their rarity in training is a deliberate consequence of the quota design rather than a lack of raw data: as Table~\ref{tab:dataset_composition} shows, the raw dataset contains between 270,529 and 601,542 packets for each of them.
-
-The quotas create an imbalance of 60:1 between the majority class (NORMAL, 60,000 rows) and the smallest class (WILL, 1,000 rows), which makes the evaluation of the generators demanding~\cite{he2009}. The validation and test splits, in contrast, are class-balanced (2,000 and 5,000 rows per class respectively), so that the evaluation measures are not dominated by the majority class.
-
-\subsection{Schema Harmonisation and Feature Selection}\label{subsec:schema}
-Preprocessing starts by harmonising the schema of the raw packet exports. Column names are converted to snake case. Wireshark text labels (such as \texttt{message\_type}, \texttt{qos\_level\_*}, and \texttt{requested\_qos}) are normalised to canonical codes, and boolean indicators (True/False, Set/Not set) are mapped to 0/1. Redundant columns with the suffix \texttt{\_1} are removed. For multi-valued cells that contain several MQTT messages, only the first element is kept, in line with the Normal export, which used the TShark option \texttt{occurrence=f}; the \texttt{n\_mqtt\_msgs} column is therefore dropped. Rows are then restricted to those whose protocol is TCP or MQTT, followed by a format audit of the time-based tokens.
-
-To prevent leakage~\cite{kaufman2012, arp2022}, identifier and metadata columns are removed:
-\begin{itemize}
-    \item \texttt{no} (row sequence), \texttt{epoch\_time} (absolute timestamp), and \texttt{time\_since\_reference\_\allowbreak or\_first\_frame} (which reveals the start time of the capture);
-    \item \texttt{source}, because sender IP addresses would let a model memorise machine identities instead of learning traffic patterns;
-    \item The free-text payload in \texttt{info}, and the \texttt{label} and \texttt{capture\_id} columns, which exist only in the Normal traffic.
-\end{itemize}
-\texttt{stream\_index} is kept only as grouping metadata and is not an input feature. The raw dataset contains no MAC address or port columns. After the feature selection decisions, the final schema has $D = 59$ input columns (Table~\ref{tab:feature_schema}).
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Final feature schema ($D = 59$)}
-\label{tab:feature_schema}
-\begin{tabularx}{\textwidth}{L{2.8cm}>{\raggedright\arraybackslash}Xc}
-\toprule
-\textbf{Feature type} & \textbf{Columns} & \textbf{Dim.} \\
-\midrule
-Numeric & \texttt{time\_delta\_from\_previous\_displayed\_frame}, \texttt{frame\_length\_on\_wire\_2}, \texttt{irtt}, \texttt{time\_since\_first\_frame\_in\_this\_tcp\_stream}, \texttt{tcp\_segment\_len}, \texttt{calculated\_window\_size}, \texttt{keep\_alive}, \texttt{user\_name\_length}, \texttt{password\_length}, \texttt{will\_message\_length}, \texttt{will\_topic\_length}, \texttt{topic\_length}, \texttt{msg\_len} & 13 \\
-\midrule
-Binary & \texttt{syn}, \texttt{reset}, \texttt{acknowledgment}, \texttt{retain}, \texttt{clean\_session\_flag\_2}, \texttt{will\_retain}, \texttt{will\_flag} & 7 \\
-\midrule
-Missingness flags & 12 \texttt{\_is\_na} indicator columns & 12 \\
-\midrule
-Categorical (one-hot) & \texttt{message\_type} (11), \texttt{qos\_level\_1} (5), \texttt{qos\_level\_2} (4), \texttt{requested\_qos} (3), \texttt{protocol} (4) & 27 \\
-\midrule
-\textbf{Total} & & \textbf{59} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Group-Based Split and Quota Sampling}\label{subsec:split}
-The eleven sub-classes (NORMAL and the DoS and DDoS variants of the five attack families) are split by group: whole capture groups are assigned to the training, validation, or test split according to a fixed \texttt{split\_seed}. This keeps highly correlated packets of the same TCP stream or capture session from appearing in more than one split~\cite{arp2022}.
-
-The source data limits this approach: 8 of the 11 sub-classes come from a single capture file. For these sub-classes, the capture is cut into 10 consecutive blocks; the fixed \texttt{split\_seed} sends one block to testing, one to validation and the other 8 to training (block split), so the test block usually has training blocks before and after it, separated by buffers of 1,000 rows to reduce adjacency leakage. TCP streams that straddle a block boundary are dropped entirely. This removes between 1.2\% and 9.9\% of the eligible rows of each affected sub-class and biases the sample slightly toward shorter connections. Table~\ref{tab:split_kind} gives the split of every sub-class.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption[Split of each sub-class]{Split of each sub-class. Group: whole captures go to one split; validation and test each take one capture. Block: the single capture is cut into 10 blocks; validation and test each take one block, training the other 8. The last column gives the share of eligible rows dropped because their TCP stream straddles two blocks.}
-\label{tab:split_kind}
-\begin{tabular}{lcl rrr r}
-\toprule
-\textbf{Sub-class} & \textbf{Captures} & \textbf{Split} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Dropped} \\
-\midrule
-NORMAL & 49 & group & 60,000 & 2,000 & 5,000 & n/a \\
-BCF\_DoS & 19 & group & 10,000 & 1,000 & 2,500 & n/a \\
-BCF\_DDoS & 21 & group & 10,000 & 1,000 & 2,500 & n/a \\
-\midrule
-DELAYED\_DoS & 1 & block & 1,500 & 1,000 & 2,500 & 4.4\% \\
-DELAYED\_DDoS & 1 & block & 1,500 & 1,000 & 2,500 & 2.6\% \\
-SYN\_DoS & 1 & block & 1,500 & 1,000 & 2,500 & 2.6\% \\
-SYN\_DDoS & 1 & block & 1,500 & 1,000 & 2,500 & 9.9\% \\
-INVALID\_DoS & 1 & block & 750 & 1,000 & 2,500 & 1.2\% \\
-INVALID\_DDoS & 1 & block & 750 & 1,000 & 2,500 & 4.9\% \\
-WILL\_DoS & 1 & block & 500 & 1,000 & 2,500 & 1.3\% \\
-WILL\_DDoS & 1 & block & 500 & 1,000 & 2,500 & 1.6\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsubsection*{What the Split Means for Generalisation}
-The split decides what a test score measures, and it does not measure the same thing for every class.
-\begin{itemize}
-    \item \textbf{NORMAL and BCF:} the test rows come from a capture that contributed no training row. Their scores measure detection on a recording the model has not seen, although only one test capture per sub-class.
-    \item \textbf{DELAYED, SYN, INVALID and WILL:} the test rows are one block of the same capture as the training rows, usually with training blocks before and after it. Their scores measure detection of other traffic from the same attack run, on the same testbed and with the same tool settings, not of a new run of the attack. No TCP stream is shared between the splits, but packets of one capture can share characteristics that a new capture would not have.
-    \item \textbf{Comparisons between configurations:} every configuration uses the same split, so a difference between two generators or two protections is measured on the same test rows; the split affects the absolute level of the scores more than their comparison.
-\end{itemize}
-Two measurements in Chapter~4 bound the effect of this choice: how much the score of the real-data IDS changes when the split or the identifier columns change, and, for the classes that have several captures, whether a test on a block of the same capture scores differently from a test on an unseen capture. Neither can test DELAYED, SYN, INVALID or WILL on a new capture, because none exists in the data.
-
-After the split, rows are drawn at random without replacement according to the class quotas in Table~\ref{tab:quota}. The training quotas impose a strong imbalance, whereas the validation and test quotas are balanced.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Class quotas of the training, validation, and test splits}
-\label{tab:quota}
-\begin{tabularx}{\textwidth}{X r r r}
-\toprule
-\textbf{Class} & \textbf{Train} & \textbf{Validation} & \textbf{Test} \\
-\midrule
-NORMAL & 60,000 & 2,000 & 5,000 \\
-BCF & 20,000 & 2,000 & 5,000 \\
-DELAYED & 3,000 & 2,000 & 5,000 \\
-SYN & 3,000 & 2,000 & 5,000 \\
-INVALID & 1,500 & 2,000 & 5,000 \\
-WILL & 1,000 & 2,000 & 5,000 \\
-\midrule
-\textbf{Total} & \textbf{88,500} & \textbf{12,000} & \textbf{30,000} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The 30,000-row test split is locked and used only for the final report. All hyper-parameter tuning, design choices, and threshold calibration use the validation split only.
-
-\subsection{Preprocessing and Encoding}\label{subsec:preprocessing}
-The preprocessing pipeline is fitted on the training split only; the validation and test splits are transformed with the stored parameters. Missing or non-applicable numeric values are imputed with 0, and an indicator column \texttt{\_is\_na} is added for every feature whose missing rate in the training split lies strictly between 0.005 and 0.995.
-
-Numeric features with a skewness greater than 2 are transformed with $\log(1+x)$; time-delta features are first multiplied by 1,000 (seconds to milliseconds). Numeric columns are then standardised to zero mean and unit variance and clipped at $\pm 5\sigma$ to limit the influence of extreme values. Categorical features are one-hot encoded. To bound the dimension, only the ten most frequent training tokens of each categorical column are kept; other valid values are grouped into an \texttt{OTHER} token and missing values are mapped to a \texttt{NONE} token.
-
-The normalisation statistics, category lists, and imputation parameters are fitted centrally on the pooled training split. This is a limitation of the method: it assumes a centralised view of the data before federation, and these statistics lie outside the privacy budget $\varepsilon$ (Section~\ref{subsec:threat_model}). For FedDP-Marginal, Section~\ref{subsec:mg_selection} defines an encoding that needs none of these statistics and compares it with this one.
-
-\subsection{Leakage and Label-Reliability Checks}\label{subsec:leakage_checks}
-Before any synthetic data is generated, a set of diagnostic checks verifies that the learning task is not made artificially easy by the schema and that the attack labels are reliable. Each check uses a Random Forest~\cite{breiman2001} with 100 trees, evaluated on the validation split with seeds $\{0, 1, 2\}$.
-
-The suite consists of five checks (C1--C5). Each has a heuristic threshold that flags an anomaly for manual inspection or a change of schema (Table~\ref{tab:leakage_checks}).
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Leakage and label-reliability checks}
-\label{tab:leakage_checks}
-\begin{tabularx}{\textwidth}{lXL{4.6cm}}
-\toprule
-\textbf{Code} & \textbf{Check} & \textbf{Flag threshold} \\
-\midrule
-C1 & Presence of each column across classes, to find attributes structurally bound to particular attacks & A column is empty in one class but populated in another \\
-\midrule
-C2 & Random Forest trained only on the \texttt{\_is\_na} missingness indicators & Macro-F1 $> 0.5$ \\
-\midrule
-C3 & Class-balanced Random Forest trained on single raw columns, and ablations that omit given features & Macro-F1 or best per-class F1 $> 0.9$ on any single feature \\
-\midrule
-C4 & Gap between a random row split and the group-based stream split & Difference (random minus group) $> 0.05$ \\
-\midrule
-C5 & Binary task separating the DoS and DDoS variants of the same attack family & F1 $< 0.6$ \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\clearpage
-\section{Sampling Data Analysis Techniques}
-
-\subsection{Federated Partitioning}\label{subsec:partitioning}
-
-\subsubsection*{Dirichlet Partition of the Training Data}
-To model non-identically distributed (non-IID) traffic across gateways, the training split is partitioned over a federation of $K$ gateways, indexed by $k \in \{1, 2, \dots, K\}$, with $K = 5$ in the main study. The partition follows the Dirichlet label-skew model of Hsu \textit{et~al.}~\cite[Sec.~3]{hsu2019}, with a symmetric Dirichlet distribution of concentration parameter $\alpha_{\text{dir}}$. Hsu \textit{et~al.}\ draw the class proportions of each client; this study uses the transposed form and draws, for each class $c \in \{1, \dots, C\}$ ($C = 6$ in the six-class mode), the proportions assigned to the $K$ gateways independently:
-\begin{equation}
-p_c = (p_{c,1}, p_{c,2}, \dots, p_{c,K}) \sim \mathrm{Dir}(\alpha_{\text{dir}}, \dots, \alpha_{\text{dir}}).
-\label{eq:dirichlet}
-\end{equation}
-The concentration parameter controls the heterogeneity between gateways~\cite{hsu2019}: small values ($\alpha_{\text{dir}} \to 0$) concentrate each class on few gateways, while large values ($\alpha_{\text{dir}} \to \infty$) approach an IID allocation. The main study uses $\alpha_{\text{dir}} = 0.5$. Under this allocation, some gateways receive few or no examples of the rare attack classes.
-
-\subsubsection*{Record-Level and Unit-Level Partition}
-Two partition modes are distinguished:
-\begin{itemize}
-    \item \textbf{Record-level partition (default):} Each packet record $(x, y)$ of class $c$ is assigned to gateway $k$ with probability $p_{c,k}$. Packets of the same TCP stream or capture group can therefore reach several gateways. This models an open edge network in which the packets of one flow pass through different regional routers.
-    \item \textbf{Unit-level partition (group DP):} Used only for the stream- and capture-level privacy evaluations (Section~\ref{subsec:privacy_accounting}). Capture groups or TCP streams are treated as indivisible units: the Dirichlet proportions are applied to the majority class of each unit, and all records of a unit go to one gateway. No protected unit is split across gateways, which gives a clear boundary for bounding each unit's contribution.
-\end{itemize}
-
-\subsubsection*{Constraints and Safeguards}
-The partition enforces the following constraints:
-\begin{itemize}
-    \item \textbf{Resampling floor:} If any gateway receives fewer than 500 records in total ($\sum_{c} n_{k,c} < 500$), the proportions are rejected and drawn again from $\mathrm{Dir}(\alpha_{\text{dir}}, \dots, \alpha_{\text{dir}})$ until every gateway reaches the floor.
-    \item \textbf{Unit-level floor:} In the unit-level partition, each gateway must hold at least 200 rows, so that every gateway has enough local samples for aggregation.
-    \item \textbf{One partition per seed:} Each seed $s \in \{0, 1, 2\}$ draws an independent partition $p_c^{(s)}$, and every model evaluated with seed $s$ uses that same partition, so the partition does not confound the comparison of models.
-    \item \textbf{Split before partition:} The global train/validation/test split is made before the allocation to gateways, so the validation and test rows never enter the federated training pool. Full session independence between splits is still limited by the data: for 8 of the 11 sub-classes, the validation and test rows are consecutive blocks of the capture used for training (Section~\ref{subsec:split} and Section~\ref{sec:methodology_limitations}).
-\end{itemize}
-Table~\ref{tab:partition_params} summarises the partition parameters.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Federated partition parameters}
-\label{tab:partition_params}
-\begin{tabularx}{\textwidth}{L{3.6cm}L{4.6cm}X}
-\toprule
-\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
-\midrule
-Number of gateways $K$ & 5 (main); $\{10, 20\}$ & Federation size; scalability branch \\
-\midrule
-Concentration $\alpha_{\text{dir}}$ & 0.5 (main); $\{0.1, 10\}$ & Non-IID setting; heterogeneity branch \\
-\midrule
-Partition mechanism & Per-class Dirichlet allocation~\cite{hsu2019} & By row (record DP); by unit (group DP) \\
-\midrule
-Resampling floor & $n_k \ge 500$ records & Rejection threshold, record-level partition \\
-\midrule
-Unit floor & $n_k \ge 200$ records & Rejection threshold, unit-level partition \\
-\midrule
-Seeds & $\{0, 1, 2\}$ & One partition per seed, shared by all models \\
-\midrule
-Training quota ($N = 88{,}500$) & NORMAL 60,000; BCF 20,000; DELAYED 3,000; SYN 3,000; INVALID 1,500; WILL 1,000 & Class distribution partitioned over the gateways (rare classes: quota $\le 5{,}000$) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection*{Invariance of the Summed Marginals to the Partition}
-For any count query summed through SecAgg$^+$~\cite{bell2020}, the global result is the exact, unweighted sum of the local integer count vectors:
-\begin{equation}
-f_{\text{global}} = \sum_{k=1}^{K} f_k = \sum_{k=1}^{K} \sum_{i \in \mathcal{D}_k} e(x_i) = \sum_{i \in \bigcup_{k} \mathcal{D}_k} e(x_i),
-\label{eq:hist_sum}
-\end{equation}
-where $e(x_i)$ is the indicator vector of the bin that contains record $x_i$. Because integer addition is commutative and associative, the summed table without noise is identical to the table computed centrally, whatever the label skew $P_k(Y)$ or covariate shift $P_k(X \mid Y)$.
-
-Running FedDP-Marginal with $\alpha_{\text{dir}} \in \{0.1, 0.5, 10\}$ is therefore a null prediction, or sanity check: without gateway dropout or unit capping, its summed marginals and synthesis are in theory unaffected by the partition skew. In a real federation, heterogeneity affects FedDP-Marginal only in two cases:
-\begin{itemize}
-    \item \textbf{Gateway dropout:} The counts of a dropped gateway are missing from the sum, and under small $\alpha_{\text{dir}}$ that gateway may hold class samples that no surviving gateway has.
-    \item \textbf{Record-level partition with a unit cap $m$:} A unit spread over several gateways is capped at $m$ rows by each of them, whereas on a single gateway it would be capped only once.
-\end{itemize}
-
 \subsection{FedDP-Marginal}\label{subsec:feddp_marginal}
 
 \subsubsection*{Positioning and Overview}
@@ -1223,8 +907,8 @@ The deep baseline is a label-conditional variational autoencoder (CVAE)~\cite{so
     \label{eq:cvae_loss}
     \end{equation}
     where num, bin, and cat denote the numeric, binary, and categorical feature blocks.
-    \item \textbf{Warm-up and early stopping:} $\beta$ rises linearly from 0 to its target 0.5 over the first 10 local epochs (the first 5 global rounds with $E = 2$). Training is monitored by early stopping on the validation loss.
-    \item \textbf{Default parameters:} latent dimension $d_z = 16$, hidden layers $[128, 64]$, learning rate $\eta = 10^{-3}$, batch size $B_{\text{batch}} = 256$, and $\beta = 0.5$.
+    \item \textbf{Warm-up and early stopping:} $\beta$ rises linearly from 0 to its target over the first 10 local epochs (the first 5 global rounds with $E = 2$). Training is monitored by early stopping on the validation loss.
+    \item \textbf{Parameters:} B3, M1, M2 and M3 use the result of search (a) (Section~\ref{subsec:hpo}): latent dimension $d_z = 16$, hidden layers $[256, 128]$, learning rate $\eta = 1.91 \times 10^{-3}$, batch size $B_{\text{batch}} = 256$, and $\beta = 0.24$, with the clipping norm $C_{\text{dp}} = 1$ of the specification under DP. The eleven-class B3 uses the defaults of the specification ($[128, 64]$, $\eta = 10^{-3}$, $\beta = 0.5$). M1o and M3o take their settings from search (c).
 \end{itemize}
 
 \subsubsection*{Federated Optimisation}
@@ -1304,6 +988,288 @@ Table~\ref{tab:generator_matrix} compares the CVAE configurations with the main 
 \end{tabularx}
 \end{table}
 
+\clearpage
+\section{Data Acquisition}\label{sec:data_collection}
+This section is the first step of the method. It describes where the data come from and which rows enter the study: the dataset, the testbed that produced it, the checks of its provenance and the reasons it can serve as an objective test bed, the harmonised labels with the rare classes, and the split into training, validation and test rows with the class quotas.
+
+\subsection{Dataset}\label{subsec:dataset}
+The data source is the DoS/DDoS-MQTT-IoT dataset of Alatram \textit{et~al.}~\cite{alatram2023}, obtained from the authors' official Kaggle release~\cite{alatram2023kaggle}. It contains normal IoT traffic and several denial-of-service (DoS) and distributed denial-of-service (DDoS) attacks that abuse the MQTT protocol~\cite{mqtt311}. The release is distributed in several formats; this study works on CSV exports that total 39,000,601 rows.
+
+Each row is one network packet described by 33 feature columns. The Normal traffic has two additional columns, \texttt{Label} and \texttt{Capture\_ID}; \texttt{Capture\_ID} assigns the \texttt{group\_id} used for splitting, whereas attack rows take their \texttt{group\_id} from the name of the source file. An inventory step confirms that the row counts match the expected totals. Table~\ref{tab:dataset_composition} gives the composition by class.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Composition of the DoS/DDoS-MQTT-IoT dataset}
+\label{tab:dataset_composition}
+\begin{tabularx}{\textwidth}{X r r r r}
+\toprule
+\textbf{Class} & \textbf{DoS} & \textbf{DDoS} & \textbf{Total rows} & \textbf{Share} \\
+\midrule
+NORMAL & --- & --- & 24,955,877 & 63.99\% \\
+BCF (Basic Connect Flooding) & 5,825,026 & 6,455,848 & 12,280,874 & 31.49\% \\
+DELAYED (Delayed Connect Flooding) & 291,988 & 309,554 & 601,542 & 1.54\% \\
+SYN (SYN TCP Flooding) & 103,828 & 497,611 & 601,439 & 1.54\% \\
+INVALID (Invalid Subscription Flooding) & 109,150 & 181,190 & 290,340 & 0.74\% \\
+WILL (Connect Flooding with WILL payload) & 114,474 & 156,055 & 270,529 & 0.69\% \\
+\midrule
+\textbf{Total} & & & \textbf{39,000,601} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Testbed and Collection}
+The dataset was recorded by its authors on a physical IoT testbed built for that purpose~\cite[Sec.~3]{alatram2023}. Sixteen Raspberry Pi~3 Model~B+ boards act as MQTT publishers: each reads physical sensors, of thirteen types with four of each (among them temperature and humidity, gas, flame, motion, vibration and water level), and publishes the readings through one of eleven sensor programs~\cite[Sec.~3.1 and~3.5, Table~2]{alatram2023}. The publishers form two clusters of eight behind two wireless access points, and four further boards subscribe to their topics. An Eclipse Mosquitto 1.6.2 broker, configured with 1,000 credentials and access-control lists, runs on a separate laptop. A Cisco router and switch join six networks, separated by VLANs, for the two clusters, the two subscriber groups, the broker and the attack machine~\cite[Sec.~3.2--3.4, Tables~3--5]{alatram2023}.
+
+Normal traffic follows the states of the protocol: a TCP handshake, a CONNECT packet with valid credentials, then publish or subscribe messages~\cite[Sec.~4]{alatram2023}. The attacks were launched from an attack machine running Kali Linux 2020.3 under VMware, and from three machines at once for the DDoS variants. The CONNECT, delayed CONNECT, invalid subscription and WILL payload floods are Python implementations of published attack scenarios, and the SYN floods use hping3. The parameters are stated: no delay between the attempts of the CONNECT flood, a keep-alive of 3,600~s, and a pause of 0.1~s before the CONNECT packet of the delayed flood~\cite[Sec.~4, Table~4]{alatram2023}. Traffic was captured with TShark 3.2.7 in files of 50~MB and 200~MB, 364 PCAP files in all, and the feature columns were exported from them with TShark~\cite[Sec.~4, Tables~4 and~8]{alatram2023}.
+
+\subsubsection*{Data Provenance and Verification}
+The attack traffic is used as published: the 48 attack CSV files exported by the dataset authors~\cite{alatram2023}, whose paths and sizes match the Kaggle release~\cite{alatram2023kaggle}. The release provides the Normal traffic only as 49 PCAP files, so the Normal traffic was extracted with TShark 4.4.7~\cite{wireshark} into the same 33 columns, with the export settings of the dataset authors.
+
+The settings were recovered from the attack captures, for which both the PCAP and the authors' CSV exist. Two options reproduce the frame numbers of the official CSV exactly: two-pass dissection (\texttt{-2}) and the display filter \texttt{ip.dst==192.168.80.49}, which keeps the packets sent to the broker. They match 47 of the 48 captures. The remaining capture, SYN\_DDoS-AD\_1, was exported by the authors with the filter \texttt{ip}, which keeps both directions; it is used as published, so the SYN class also holds packets sent by the broker. Over the 14,044,724 rows of these 48 captures, 5,860 rows (0.042\%) differ in at least one column used by the models, and 3,156 of those are TCP retransmissions.
+
+The same two options were then applied to the 49 Normal PCAP files and yield 24,955,877 rows. The extraction is complete in the sense that all 49 captures have one row per kept frame, with no frame missing from a full extraction of the same PCAP, and the time gap of every row is the gap to the previous kept packet. Table~\ref{tab:provenance} summarises the checks.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Data provenance verification}
+\label{tab:provenance}
+\begin{tabularx}{\textwidth}{L{3.6cm}XX}
+\toprule
+\textbf{Question} & \textbf{Method} & \textbf{Result} \\
+\midrule
+Are the files those of the release? & File paths and sizes compared with the public Kaggle manifest~\cite{alatram2023kaggle} & 411/411 files match (49 attack CSVs, 313 attack PCAPs, 49 Normal PCAPs) \\
+\midrule
+Which settings did the authors use? & Script with \texttt{-2} and a display filter run on the attack PCAPs; frame numbers compared with the official CSVs & \texttt{ip.dst==192.168.80.49} in 47/48 captures; \texttt{ip} in SYN\_DDoS-AD\_1 \\
+\midrule
+Do those settings give the authors' feature values? & Output compared row by row with the official CSVs (14,044,724 rows) & 0.042\% of rows differ in a column used by the models; 53.9\% of these are TCP retransmissions \\
+\midrule
+Is the Normal extraction complete? & One row per kept frame; every kept frame also present in a full extraction of the same PCAP & 49/49 captures (24,955,877 rows) \\
+\midrule
+Is the time-gap column consistent with the filter? & Time delta compared with the gap to the previous kept packet & Equal in 100.00\% of the rows of each capture \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Choice and Objectivity of the Dataset}
+The dataset was chosen for one property. Among the public intrusion datasets that its authors compare, it is the only one that holds DoS and DDoS attacks on MQTT recorded on IoT hardware; MQTTset and MQTT-IoT-IDS2020 hold MQTT attacks of other kinds~\cite[Sec.~2, Table~1]{alatram2023}. Three points bear on whether it can serve as an objective test bed for this study.
+\begin{itemize}
+    \item \textbf{Independence:} the dataset was recorded and published by a research group with no link to this study, for intrusion detection in general. It was not designed for federated learning or for synthetic data, and its classes, capture files and feature columns were fixed before this study began. The study does not change them: the attack exports are used as published, the Normal traffic is extracted with the authors' export settings, and every attack family of the release is kept.
+    \item \textbf{Stated rules of collection:} the testbed, the tools with their versions, the attack parameters and the capture sizes are published, so what each class contains can be checked against how it was produced.
+    \item \textbf{Known biases, inherited by this study:} one testbed, one broker and one site; normal traffic from eleven sensor programs; each attack from one tool with fixed parameters and at most three attack machines; and captures recorded at their own times, so that time and stream columns identify a capture (Section~\ref{subsec:res_split_check}). The authors label packets by the address of the attack machines~\cite[Sec.~4.1]{alatram2023}, whereas the release gives the class of a file by its folder, and this study gives every row of an attack capture the class of that capture. Benign packets inside an attack capture, if any, therefore carry the attack class; their number was not measured.
+\end{itemize}
+A score on this dataset therefore measures detection on this testbed. It does not show that the detector or the generators carry over to other MQTT deployments (Section~\ref{sec:methodology_limitations}).
+
+\subsection{Label Harmonisation and Rare Classes}\label{subsec:labels}
+The labels are harmonised into a six-class mode: NORMAL, BCF, DELAYED, SYN, INVALID, and WILL. In this mode, the DoS and DDoS variants of the same attack family are merged into one class. The merge keeps the main matrix at a size where every class has enough rows for the generators; leakage check C5 (Section~\ref{subsec:leakage_checks}) measures how far the two variants of each family can be told apart at packet level. The original eleven-class mode remains available in the pipeline but is used only for the robustness branch (Table~\ref{tab:robustness_branches}).
+
+In this study, the rare classes are the attack classes whose training quota is at most 5,000 rows, namely DELAYED, SYN, INVALID, and WILL. Their rarity in training is a deliberate consequence of the quota design rather than a lack of raw data: as Table~\ref{tab:dataset_composition} shows, the raw dataset contains between 270,529 and 601,542 packets for each of them.
+
+The quotas create an imbalance of 60:1 between the majority class (NORMAL, 60,000 rows) and the smallest class (WILL, 1,000 rows), which makes the evaluation of the generators demanding~\cite{he2009}. The validation and test splits, in contrast, are class-balanced (2,000 and 5,000 rows per class respectively), so that the evaluation measures are not dominated by the majority class.
+
+\subsection{Group-Based Split and Quota Sampling}\label{subsec:split}
+The eleven sub-classes (NORMAL and the DoS and DDoS variants of the five attack families) are split by group: whole capture groups are assigned to the training, validation, or test split according to a fixed \texttt{split\_seed}. This keeps highly correlated packets of the same TCP stream or capture session from appearing in more than one split~\cite{arp2022}.
+
+The source data limits this approach: 8 of the 11 sub-classes come from a single capture file. For these sub-classes, the capture is cut into 10 consecutive blocks; the fixed \texttt{split\_seed} sends one block to testing, one to validation and the other 8 to training (block split), so the test block usually has training blocks before and after it, separated by buffers of 1,000 rows to reduce adjacency leakage. TCP streams that straddle a block boundary are dropped entirely. This removes between 1.2\% and 9.9\% of the eligible rows of each affected sub-class and biases the sample slightly toward shorter connections. Table~\ref{tab:split_kind} gives the split of every sub-class.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption[Split of each sub-class]{Split of each sub-class. Group: whole captures go to one split; validation and test each take one capture. Block: the single capture is cut into 10 blocks; validation and test each take one block, training the other 8. The last column gives the share of eligible rows dropped because their TCP stream straddles two blocks.}
+\label{tab:split_kind}
+\begin{tabular}{lcl rrr r}
+\toprule
+\textbf{Sub-class} & \textbf{Captures} & \textbf{Split} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Dropped} \\
+\midrule
+NORMAL & 49 & group & 60,000 & 2,000 & 5,000 & n/a \\
+BCF\_DoS & 19 & group & 10,000 & 1,000 & 2,500 & n/a \\
+BCF\_DDoS & 21 & group & 10,000 & 1,000 & 2,500 & n/a \\
+\midrule
+DELAYED\_DoS & 1 & block & 1,500 & 1,000 & 2,500 & 4.4\% \\
+DELAYED\_DDoS & 1 & block & 1,500 & 1,000 & 2,500 & 2.6\% \\
+SYN\_DoS & 1 & block & 1,500 & 1,000 & 2,500 & 2.6\% \\
+SYN\_DDoS & 1 & block & 1,500 & 1,000 & 2,500 & 9.9\% \\
+INVALID\_DoS & 1 & block & 750 & 1,000 & 2,500 & 1.2\% \\
+INVALID\_DDoS & 1 & block & 750 & 1,000 & 2,500 & 4.9\% \\
+WILL\_DoS & 1 & block & 500 & 1,000 & 2,500 & 1.3\% \\
+WILL\_DDoS & 1 & block & 500 & 1,000 & 2,500 & 1.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{What the Split Means for Generalisation}
+The split decides what a test score measures, and it does not measure the same thing for every class.
+\begin{itemize}
+    \item \textbf{NORMAL and BCF:} the test rows come from a capture that contributed no training row. Their scores measure detection on a recording the model has not seen, although only one test capture per sub-class.
+    \item \textbf{DELAYED, SYN, INVALID and WILL:} the test rows are one block of the same capture as the training rows, usually with training blocks before and after it. Their scores measure detection of other traffic from the same attack run, on the same testbed and with the same tool settings, not of a new run of the attack. No TCP stream is shared between the splits, but packets of one capture can share characteristics that a new capture would not have.
+    \item \textbf{Comparisons between configurations:} every configuration uses the same split, so a difference between two generators or two protections is measured on the same test rows; the split affects the absolute level of the scores more than their comparison.
+\end{itemize}
+Two measurements in Chapter~4 bound the effect of this choice: how much the score of the real-data IDS changes when the split or the identifier columns change, and, for the classes that have several captures, whether a test on a block of the same capture scores differently from a test on an unseen capture. Neither can test DELAYED, SYN, INVALID or WILL on a new capture, because none exists in the data.
+
+After the split, rows are drawn at random without replacement according to the class quotas in Table~\ref{tab:quota}. The training quotas impose a strong imbalance, whereas the validation and test quotas are balanced.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Class quotas of the training, validation, and test splits}
+\label{tab:quota}
+\begin{tabularx}{\textwidth}{X r r r}
+\toprule
+\textbf{Class} & \textbf{Train} & \textbf{Validation} & \textbf{Test} \\
+\midrule
+NORMAL & 60,000 & 2,000 & 5,000 \\
+BCF & 20,000 & 2,000 & 5,000 \\
+DELAYED & 3,000 & 2,000 & 5,000 \\
+SYN & 3,000 & 2,000 & 5,000 \\
+INVALID & 1,500 & 2,000 & 5,000 \\
+WILL & 1,000 & 2,000 & 5,000 \\
+\midrule
+\textbf{Total} & \textbf{88,500} & \textbf{12,000} & \textbf{30,000} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The 30,000-row test split is locked and used only for the final report. All hyper-parameter tuning, design choices, and threshold calibration use the validation split only.
+
+\clearpage
+\section{Data Analytics}\label{sec:data_analytics}
+This section is the second step of the method. It describes how the acquired rows become model inputs and how the settings of the models are chosen: the feature schema, the preprocessing, the leakage checks on the resulting features, the partition of the training rows over the gateways, and the selection of hyper-parameters for both generator routes. The harmonisation of column names and codes runs on the raw exports before the rows are sampled and split; it is described here because, with the feature selection, it fixes the input features.
+
+\subsection{Schema Harmonisation and Feature Selection}\label{subsec:schema}
+Preprocessing starts by harmonising the schema of the raw packet exports. Column names are converted to snake case. Wireshark text labels (such as \texttt{message\_type}, \texttt{qos\_level\_*}, and \texttt{requested\_qos}) are normalised to canonical codes, and boolean indicators (True/False, Set/Not set) are mapped to 0/1. Redundant columns with the suffix \texttt{\_1} are removed. For multi-valued cells that contain several MQTT messages, only the first element is kept, in line with the Normal export, which used the TShark option \texttt{occurrence=f}; the \texttt{n\_mqtt\_msgs} column is therefore dropped. Rows are then restricted to those whose protocol is TCP or MQTT, followed by a format audit of the time-based tokens.
+
+To prevent leakage~\cite{kaufman2012, arp2022}, identifier and metadata columns are removed:
+\begin{itemize}
+    \item \texttt{no} (row sequence), \texttt{epoch\_time} (absolute timestamp), and \texttt{time\_since\_reference\_\allowbreak or\_first\_frame} (which reveals the start time of the capture);
+    \item \texttt{source}, because sender IP addresses would let a model memorise machine identities instead of learning traffic patterns;
+    \item The free-text payload in \texttt{info}, and the \texttt{label} and \texttt{capture\_id} columns, which exist only in the Normal traffic.
+\end{itemize}
+\texttt{stream\_index} is kept only as grouping metadata and is not an input feature. The raw dataset contains no MAC address or port columns. After the feature selection decisions, the final schema has $D = 59$ input columns (Table~\ref{tab:feature_schema}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Final feature schema ($D = 59$)}
+\label{tab:feature_schema}
+\begin{tabularx}{\textwidth}{L{2.8cm}>{\raggedright\arraybackslash}Xc}
+\toprule
+\textbf{Feature type} & \textbf{Columns} & \textbf{Dim.} \\
+\midrule
+Numeric & \texttt{time\_delta\_from\_previous\_displayed\_frame}, \texttt{frame\_length\_on\_wire\_2}, \texttt{irtt}, \texttt{time\_since\_first\_frame\_in\_this\_tcp\_stream}, \texttt{tcp\_segment\_len}, \texttt{calculated\_window\_size}, \texttt{keep\_alive}, \texttt{user\_name\_length}, \texttt{password\_length}, \texttt{will\_message\_length}, \texttt{will\_topic\_length}, \texttt{topic\_length}, \texttt{msg\_len} & 13 \\
+\midrule
+Binary & \texttt{syn}, \texttt{reset}, \texttt{acknowledgment}, \texttt{retain}, \texttt{clean\_session\_flag\_2}, \texttt{will\_retain}, \texttt{will\_flag} & 7 \\
+\midrule
+Missingness flags & 12 \texttt{\_is\_na} indicator columns & 12 \\
+\midrule
+Categorical (one-hot) & \texttt{message\_type} (11), \texttt{qos\_level\_1} (5), \texttt{qos\_level\_2} (4), \texttt{requested\_qos} (3), \texttt{protocol} (4) & 27 \\
+\midrule
+\textbf{Total} & & \textbf{59} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Preprocessing and Encoding}\label{subsec:preprocessing}
+The preprocessing pipeline is fitted on the training split only; the validation and test splits are transformed with the stored parameters. Missing or non-applicable numeric values are imputed with 0, and an indicator column \texttt{\_is\_na} is added for every feature whose missing rate in the training split lies strictly between 0.005 and 0.995.
+
+Numeric features with a skewness greater than 2 are transformed with $\log(1+x)$; time-delta features are first multiplied by 1,000 (seconds to milliseconds). Numeric columns are then standardised to zero mean and unit variance and clipped at $\pm 5\sigma$ to limit the influence of extreme values. Categorical features are one-hot encoded. To bound the dimension, only the ten most frequent training tokens of each categorical column are kept; other valid values are grouped into an \texttt{OTHER} token and missing values are mapped to a \texttt{NONE} token.
+
+The normalisation statistics, category lists, and imputation parameters are fitted centrally on the pooled training split. This is a limitation of the method: it assumes a centralised view of the data before federation, and these statistics lie outside the privacy budget $\varepsilon$ (Section~\ref{subsec:threat_model}). For FedDP-Marginal, Section~\ref{subsec:mg_selection} defines an encoding that needs none of these statistics and compares it with this one.
+
+\subsection{Leakage and Label-Reliability Checks}\label{subsec:leakage_checks}
+Before any synthetic data is generated, a set of diagnostic checks verifies that the learning task is not made artificially easy by the schema and that the attack labels are reliable. Each check uses a Random Forest~\cite{breiman2001} with 100 trees, evaluated on the validation split with seeds $\{0, 1, 2\}$.
+
+The suite consists of five checks (C1--C5). Each has a heuristic threshold that flags an anomaly for manual inspection or a change of schema (Table~\ref{tab:leakage_checks}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Leakage and label-reliability checks}
+\label{tab:leakage_checks}
+\begin{tabularx}{\textwidth}{lXL{4.6cm}}
+\toprule
+\textbf{Code} & \textbf{Check} & \textbf{Flag threshold} \\
+\midrule
+C1 & Presence of each column across classes, to find attributes structurally bound to particular attacks & A column is empty in one class but populated in another \\
+\midrule
+C2 & Random Forest trained only on the \texttt{\_is\_na} missingness indicators & Macro-F1 $> 0.5$ \\
+\midrule
+C3 & Class-balanced Random Forest trained on single raw columns, and ablations that omit given features & Macro-F1 or best per-class F1 $> 0.9$ on any single feature \\
+\midrule
+C4 & Gap between a random row split and the group-based stream split & Difference (random minus group) $> 0.05$ \\
+\midrule
+C5 & Binary task separating the DoS and DDoS variants of the same attack family & F1 $< 0.6$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Federated Partitioning}\label{subsec:partitioning}
+
+\subsubsection*{Dirichlet Partition of the Training Data}
+To model non-identically distributed (non-IID) traffic across gateways, the training split is partitioned over a federation of $K$ gateways, indexed by $k \in \{1, 2, \dots, K\}$, with $K = 5$ in the main study. The partition follows the Dirichlet label-skew model of Hsu \textit{et~al.}~\cite[Sec.~3]{hsu2019}, with a symmetric Dirichlet distribution of concentration parameter $\alpha_{\text{dir}}$. Hsu \textit{et~al.}\ draw the class proportions of each client; this study uses the transposed form and draws, for each class $c \in \{1, \dots, C\}$ ($C = 6$ in the six-class mode), the proportions assigned to the $K$ gateways independently:
+\begin{equation}
+p_c = (p_{c,1}, p_{c,2}, \dots, p_{c,K}) \sim \mathrm{Dir}(\alpha_{\text{dir}}, \dots, \alpha_{\text{dir}}).
+\label{eq:dirichlet}
+\end{equation}
+The concentration parameter controls the heterogeneity between gateways~\cite{hsu2019}: small values ($\alpha_{\text{dir}} \to 0$) concentrate each class on few gateways, while large values ($\alpha_{\text{dir}} \to \infty$) approach an IID allocation. The main study uses $\alpha_{\text{dir}} = 0.5$. Under this allocation, some gateways receive few or no examples of the rare attack classes.
+
+\subsubsection*{Record-Level and Unit-Level Partition}
+Two partition modes are distinguished:
+\begin{itemize}
+    \item \textbf{Record-level partition (default):} Each packet record $(x, y)$ of class $c$ is assigned to gateway $k$ with probability $p_{c,k}$. Packets of the same TCP stream or capture group can therefore reach several gateways. This models an open edge network in which the packets of one flow pass through different regional routers.
+    \item \textbf{Unit-level partition (group DP):} Used only for the stream- and capture-level privacy evaluations (Section~\ref{subsec:privacy_accounting}). Capture groups or TCP streams are treated as indivisible units: the Dirichlet proportions are applied to the majority class of each unit, and all records of a unit go to one gateway. No protected unit is split across gateways, which gives a clear boundary for bounding each unit's contribution.
+\end{itemize}
+
+\subsubsection*{Constraints and Safeguards}
+The partition enforces the following constraints:
+\begin{itemize}
+    \item \textbf{Resampling floor:} If any gateway receives fewer than 500 records in total ($\sum_{c} n_{k,c} < 500$), the proportions are rejected and drawn again from $\mathrm{Dir}(\alpha_{\text{dir}}, \dots, \alpha_{\text{dir}})$ until every gateway reaches the floor.
+    \item \textbf{Unit-level floor:} In the unit-level partition, each gateway must hold at least 200 rows, so that every gateway has enough local samples for aggregation.
+    \item \textbf{One partition per seed:} Each seed $s \in \{0, 1, 2\}$ draws an independent partition $p_c^{(s)}$, and every model evaluated with seed $s$ uses that same partition, so the partition does not confound the comparison of models.
+    \item \textbf{Split before partition:} The global train/validation/test split is made before the allocation to gateways, so the validation and test rows never enter the federated training pool. Full session independence between splits is still limited by the data: for 8 of the 11 sub-classes, the validation and test rows are consecutive blocks of the capture used for training (Section~\ref{subsec:split} and Section~\ref{sec:methodology_limitations}).
+\end{itemize}
+Table~\ref{tab:partition_params} summarises the partition parameters.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Federated partition parameters}
+\label{tab:partition_params}
+\begin{tabularx}{\textwidth}{L{3.6cm}L{4.6cm}X}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
+\midrule
+Number of gateways $K$ & 5 (main); $\{10, 20\}$ & Federation size; scalability branch \\
+\midrule
+Concentration $\alpha_{\text{dir}}$ & 0.5 (main); $\{0.1, 10\}$ & Non-IID setting; heterogeneity branch \\
+\midrule
+Partition mechanism & Per-class Dirichlet allocation~\cite{hsu2019} & By row (record DP); by unit (group DP) \\
+\midrule
+Resampling floor & $n_k \ge 500$ records & Rejection threshold, record-level partition \\
+\midrule
+Unit floor & $n_k \ge 200$ records & Rejection threshold, unit-level partition \\
+\midrule
+Seeds & $\{0, 1, 2\}$ & One partition per seed, shared by all models \\
+\midrule
+Training quota ($N = 88{,}500$) & NORMAL 60,000; BCF 20,000; DELAYED 3,000; SYN 3,000; INVALID 1,500; WILL 1,000 & Class distribution partitioned over the gateways (rare classes: quota $\le 5{,}000$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Invariance of the Summed Marginals to the Partition}
+For any count query summed through SecAgg$^+$~\cite{bell2020}, the global result is the exact, unweighted sum of the local integer count vectors:
+\begin{equation}
+f_{\text{global}} = \sum_{k=1}^{K} f_k = \sum_{k=1}^{K} \sum_{i \in \mathcal{D}_k} e(x_i) = \sum_{i \in \bigcup_{k} \mathcal{D}_k} e(x_i),
+\label{eq:hist_sum}
+\end{equation}
+where $e(x_i)$ is the indicator vector of the bin that contains record $x_i$. Because integer addition is commutative and associative, the summed table without noise is identical to the table computed centrally, whatever the label skew $P_k(Y)$ or covariate shift $P_k(X \mid Y)$.
+
+Running FedDP-Marginal with $\alpha_{\text{dir}} \in \{0.1, 0.5, 10\}$ is therefore a null prediction, or sanity check: without gateway dropout or unit capping, its summed marginals and synthesis are in theory unaffected by the partition skew. In a real federation, heterogeneity affects FedDP-Marginal only in two cases:
+\begin{itemize}
+    \item \textbf{Gateway dropout:} The counts of a dropped gateway are missing from the sum, and under small $\alpha_{\text{dir}}$ that gateway may hold class samples that no surviving gateway has.
+    \item \textbf{Record-level partition with a unit cap $m$:} A unit spread over several gateways is capped at $m$ rows by each of them, whereas on a single gateway it would be capped only once.
+\end{itemize}
+
 \subsection{Hyper-parameter Selection and Search Spaces}\label{subsec:hpo}
 
 \subsubsection*{Optimisation Protocol and Integrity of Selection}
@@ -1358,6 +1324,7 @@ where the means and the population standard deviations ($\text{ddof} = 0$, as in
 \end{itemize}
 
 \FloatBarrier
+
 \subsection{Selection of the Generator Settings Inside the Federated Protocol}\label{subsec:mg_selection}
 The grid of space (d) leaves two parts of FedDP-Marginal without a basis that a federation could reproduce. First, $B_{\text{fine}} = 64$ was fixed without a stated reason, and $B_{\text{coarse}}$ and $\omega$ were taken as the best of twelve candidates by the mean of three seeds, with no allowance for the noise of that mean. Second, every step before the releases uses pooled data: the normalisation statistics, the category lists and therefore the fine bin edges come from the pooled training split (Section~\ref{subsec:preprocessing}), and the selection reads the pooled validation split. This subsection sets out a second selection in which every number of the generator is fixed by a specification, derived, or optimised by a stated rule, and which can be carried out with data available inside the protocol. Its rules were fixed before it ran and are recorded, with the source of every number, in the deviation log of the repository (rows C.2 to C.10). It was run at $\varepsilon = 1$; the results are reported in Section~\ref{subsec:res_mg_selection}.
 
@@ -1431,6 +1398,11 @@ The test split only measures the arms, which the principle stated at the start o
 The full design is a grid of $\varepsilon$ that doubles and halves from 1 until every arm meets its references, with hypotheses on how the chosen bins move with $\varepsilon$ and with the data size, and with checks of the numerical constants. Only the point $\varepsilon = 1$ was run, in full; the other points and the analyses that need them were not run, so the results of this selection hold at $\varepsilon = 1$ only.
 
 \FloatBarrier
+
+\clearpage
+\section{Evaluation}\label{sec:evaluation}
+This section is the third step of the method. It defines how a configuration is scored and how two configurations are compared: the protocols and metrics, the statistical decision rule with its confidence intervals, and the rule that turns the scored configurations into a recommendation per deployment requirement.
+
 \subsection{Evaluation Protocols and Metrics}\label{subsec:eval_protocols}
 
 The study never reads a generator through a single number. Each trained generator is judged on what an IDS can do with its data, on how close the data are to the real traffic, on what an adversary can learn from what is released, and on what the training costs. Each family of scores uses its own reference data (Table~\ref{tab:metric_data}). Downstream utility is always measured on the locked real test split of 30,000 rows (5,000 per class), which plays no part in training or tuning. The fidelity and privacy diagnostics compare the synthetic rows with real training or validation rows and are not test-split scores.
@@ -1532,7 +1504,119 @@ The interval comes from a paired percentile bootstrap~\cite[Sec.~13.3]{efron1993
 
 The rule has known limits, stated here so that the results are read with them. The interval resamples the test rows (or whole test streams), conditional on the three fitted runs of each configuration: every bootstrap replicate averages the same three seed runs, and no model is refitted. Training-seed variability is summarised separately, by the standard deviation over seeds in the second condition, and that condition does not turn a narrow conditional interval into an interval over training randomness. The interval does not reflect which capture groups form the test split, the sampling of the training rows, or the choice of hyper-parameters. A verdict of \emph{no effect} means that no effect was detected by this criterion, not that the two configurations are equal: no equivalence margin or equivalence test was specified. Branch A4 covers the first of these only in part. The rule uses no $p$-values and no correction for multiple comparisons, so a verdict is a statement about this test split and these seeds.
 
-\subsection{Experimental Environment and Reproducibility}
+\subsection{Requirement-Driven Recommendation Rule}\label{subsec:req_rule}
+
+\subsubsection*{Motivation and Relation to Rule R6}
+The original specification fixed a single rule, R6: among the configurations whose membership inference AUC is at most 0.55, whose $\varepsilon$ (maximum over gateways and worst seed) is at most 5 when DP is used, and whose time per round is at most three times that of B3, choose the one with the highest TAug macro-F1 of the Random Forest. Ties within the seed noise are broken by the strength of the formal protection. The thresholds are heuristics fixed by the research team (Section~\ref{sec:methodology_limitations}). R6 is retained as a reference rule. A single fixed criterion cannot express deployments that differ in trust, bandwidth, and privacy unit, so the framework adds a requirement-driven rule, which takes a deployment requirement as input.
+
+\subsubsection*{Requirement Formulation}
+A requirement is the tuple:
+\begin{equation}
+\begin{aligned}
+\mathcal{R} = ( & \text{Trust}_{\text{server}}, \text{Trust}_{\text{gateways}}, \varepsilon_{\max}, \text{BW}_{\text{round}}, \text{BW}_{\text{total}}, \\
+& \text{Rounds}_{\max}, \text{Unit}, \text{Priority}, \text{Recall}_{\text{rare},\min}, \text{MIA}_{\max}, h )
+\end{aligned}
+\label{eq:requirement}
+\end{equation}
+where $\text{Trust}_{\text{server}}$ and $\text{Trust}_{\text{gateways}}$ state whether the server and the other gateways are trusted; $\varepsilon_{\max}$ is the record-level (or unit-level) budget, or none if no DP is required; $\text{BW}_{\text{round}}$, $\text{BW}_{\text{total}}$, and $\text{Rounds}_{\max}$ bound the gateway bandwidth per round, over the whole run, and in rounds; $\text{Unit} \in \{\text{packet}, \text{stream}, \text{capture}\}$ is the unit $\varepsilon$ must cover; $\text{Priority} \in \{\text{macro}, \text{binary}, \text{rare}\}$ selects TSTR macro-F1, binary F1, or mean rare-class recall; $\text{Recall}_{\text{rare},\min}$ is a floor on the rare-class recall; $\text{MIA}_{\max}$ is the maximum acceptable membership inference AUC; and $h$ is the number of gateways assumed to add their noise share.
+
+\subsubsection*{Procedure}
+Inputs are the rows of the scorecard, which are produced from the run ledger; no figure is typed by hand. The rule applies five steps:
+\begin{itemize}
+    \item \textbf{Validity filter:} A row is considered only if its reported quantities correspond to what its name claims. For example, a DP configuration with a component computed from data outside the $\varepsilon$ accounting (residual noise computed from real training data) is not valid; a directly federated classifier is a reference and is excluded from the generator front.
+    \item \textbf{Trust filter:} If the server is not trusted, only rows with secure aggregation or local DP remain. If gateways may collude, the $\varepsilon$ used for a distributed-DP row is the one that holds with the assumed number of honest gateways (one honest gateway by default, or $h$ when it is specified); local-DP rows keep their $\varepsilon$ because each gateway adds the full noise.
+    \item \textbf{Constraint filter:} Rows that exceed the $\varepsilon$ budget (with a 2\% tolerance), the per-round or total bandwidth, the number of rounds, or the MIA bound, that do not protect the requested unit (a row protecting a packet does not satisfy a stream or capture requirement), or whose rare-class recall is below the floor, are removed. Missing cost figures do not exclude a row; they are reported as not available.
+    \item \textbf{Pareto front:} Among the remaining rows, configuration A dominates B if A is at least as good on every axis and better on at least one. The axes are the three utility measures (TSTR macro-F1, binary F1, rare-class recall), $\varepsilon$ under the assumed trust, the presence of secure aggregation, MB per round, and total MB. A utility difference counts only if it exceeds the seed standard deviation of both configurations; $\varepsilon$ values within 2\% and cost values within 5\% are treated as equal; a configuration with secure aggregation is preferred to one without when the other axes are equal.
+    \item \textbf{Selection and ties:} The configuration with the best value on the requested priority is selected, and every configuration within the seed standard deviation of it is listed as tied.
+\end{itemize}
+
+\subsubsection*{Deployment Scenarios}
+Table~\ref{tab:scenarios} defines eleven illustrative requirements. Only the inputs are specified here; the configuration chosen for each is a result and is reported in Chapter~4.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Deployment scenarios (inputs only)}
+\label{tab:scenarios}
+\begin{tabularx}{\textwidth}{l L{4.2cm} X}
+\toprule
+\textbf{Scenario} & \textbf{Setting} & \textbf{Requirement} \\
+\midrule
+\texttt{lab} & One operator owns server and all gateways & Server and gateways trusted; no DP required; priority macro \\
+\midrule
+\texttt{cloud-aggregator} & Gateways of one company, 3rd-party cloud & Server not trusted; gateways trusted; $\varepsilon \le 5$; priority macro \\
+\midrule
+\texttt{hidden-tables} & As \texttt{cloud-aggregator}, but the synthetic data stay inside the company & Server must not see any gateway's tables; gateways trusted; no DP required; priority macro \\
+\midrule
+\texttt{consortium} & Brokers of different companies may collude & Server not trusted; gateways may collude; $\varepsilon \le 10$; priority macro \\
+\midrule
+\texttt{strict-privacy} & Sensitive deployments (e.g., healthcare IoT) & Server not trusted; gateways trusted; $\varepsilon \le 1$; priority macro \\
+\midrule
+\texttt{low-bandwidth} & NB-IoT, LoRa or metered cellular & Server not trusted; $\varepsilon \le 10$; $\le 2$\,MB/round; $\le 100$\,MB total; priority macro \\
+\midrule
+\texttt{rare-attacks} & Rare attacks (DELAYED, SYN, INVALID, WILL) & Server not trusted; gateways trusted; $\varepsilon \le 5$; priority rare \\
+\midrule
+\texttt{honest-majority} & Five operators, at most 2 may collude & Server not trusted; $\ge 3$ honest gateways; $\varepsilon \le 10$; MIA AUC $< 0.55$; priority macro \\
+\midrule
+\texttt{gateway-dropout} & Up to 2 of 5 gateways drop out / leak noise & Server not trusted; $\ge 3$ honest gateways; $\varepsilon \le 5$; priority macro \\
+\midrule
+\texttt{session-privacy} & $\varepsilon$ must cover a whole TCP session & Server not trusted; $\varepsilon \le 5$; unit = stream; priority macro \\
+\midrule
+\texttt{capture-privacy} & $\varepsilon$ must cover a whole capture & Server not trusted; $\varepsilon \le 10$; unit = capture; priority macro \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Visualisation}\label{sec:visualisation}
+This section is the fourth step of the method. It states how the results are presented, so that each figure is read for what it shows and for no more.
+
+\subsubsection*{Source of Every Plotted Number}
+The figures of Chapter~\ref{chap:results} are drawn by scripts that read the result files of the runs: the summary of the run ledger, the scorecard, and the files written by the commands of the project repository (Section~\ref{sec:environment}). The tables of that chapter take their values from the same files and from the reports that the commands generate, and the tables of Appendices~\ref{app:scorecard} and~\ref{app:honest} are written by a script from the scorecard. No plotted number is typed by hand.
+
+\subsubsection*{Forms and the Spread They Show}
+Table~\ref{tab:vis_forms} lists the forms used and the spread drawn with each. A score is the mean over the seeds $\{0, 1, 2\}$. Where a spread is drawn, it is the standard deviation over the seeds ($\mathrm{ddof} = 0$), one standard error for the traces of the selection, or a 95\% bootstrap interval, as the caption of each figure or table states. Colours and markers identify the routes and are named in the legend of each figure. In the figures that compare the routes of FedDP-Marginal and the CVAE (Figures~\ref{fig:res_tstr_eps}, \ref{fig:res_per_class}, \ref{fig:res_traffic} and~\ref{fig:res_honest}), a colour keeps its meaning: blue for FedDP-Marginal with distributed DP (shades of blue for its privacy targets), green for FedDP-Marginal with client-side DP, purple for FedDP-Marginal without DP, red for the federated CVAE (light red and hatched without DP), and grey for real data. The bar chart of all configurations (Figure~\ref{fig:res_f1_by_config}) colours each bar by the protection it uses instead, as its caption states.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Forms used to present the results and the spread drawn with each}
+\label{tab:vis_forms}
+\begin{tabularx}{\textwidth}{L{3.1cm}XL{2.9cm}}
+\toprule
+\textbf{Question} & \textbf{Form} & \textbf{Spread drawn} \\
+\midrule
+How are the classes spread over the gateways? & Heatmap of gateways by sub-class; each cell gives the row count, its colour the share of the sub-class held by the gateway & None (seed~0) \\
+\midrule
+What does each configuration reach? & Bars of test macro-F1 per configuration for the Random Forest and the MLP, under TAug and under TSTR; the B0 level as a dashed line under TSTR & Standard deviation over seeds \\
+\midrule
+How does utility change with the budget? & Points joined by lines: TSTR macro-F1 against $\varepsilon \in \{1, 5, 10\}$ and $\varepsilon = \infty$ (no DP), one line per route; the pooled real-data levels B0 and B1b as horizontal lines & Standard deviation over seeds \\
+\midrule
+Which classes are kept? & Grouped bars of the test F1 of each of the six classes, for the real-data reference and selected routes & None (means) \\
+\midrule
+What does a configuration cost? & Scatter of TSTR macro-F1 against the total traffic of a run; filled markers on the Pareto front & None (means) \\
+\midrule
+How does $\varepsilon$ depend on trust? & Lines of the effective $\varepsilon$ against the number of honest gateways $h$, one per target budget & None; computed by the accounting \\
+\midrule
+What can an attacker learn from the released tables? & Dot with a horizontal interval for the calibrated membership inference AUC; vertical lines at chance (0.5) and at the heuristic detection threshold (0.55) & 95\% bootstrap interval \\
+\midrule
+Why were these settings chosen? & Validation macro-F1 against the number of fine or coarse bins in the last sweep of each search, with the chosen value ringed & One standard error over the selection seeds \\
+\midrule
+How large is a difference, and is it an effect? & Table of the difference with its 95\% paired bootstrap interval and the verdict of the decision rule & 95\% paired bootstrap interval \\
+\midrule
+How do several configurations compare on one measure? & Table of the mean $\pm$ the standard deviation over seeds & Standard deviation over seeds \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Diagrams of the Design}
+Figure~\ref{fig:overall_workflow} and the diagrams of the framework (Figures~\ref{fig:system_arch} and~\ref{fig:three_release}) are drawn in TikZ from the design. The data-flow diagram of the threat model (Figure~\ref{fig:threat_dfd}) is generated from the pytm model of Section~\ref{subsec:threat_modelling}, so that the diagram and the list of threats come from one description (Appendix~\ref{app:threat_details}).
+
+\subsubsection*{How the Figures Are Read}
+A figure shows the size and the direction of a pattern; it does not decide whether a difference is an effect. That verdict comes only from the decision rule of Section~\ref{subsec:decision_rule}, which the tables of Chapter~\ref{chap:results} apply. Overlapping error bars therefore do not show that two configurations are equal, and separate error bars do not show that they differ. With three seeds, the standard deviation drawn is itself a rough estimate (Section~\ref{sec:methodology_limitations}).
+
+\clearpage
+\section{Experimental Environment and Reproducibility}\label{sec:environment}
 
 \subsubsection*{Environment}
 All experiments ran on one Windows 11 machine (build 10.0.26200) with an Intel x86-64 CPU and 16\,GB of RAM, using the CPU only. Federated learning is simulated with Flower and Ray; each gateway is a Ray actor sharing the machine's CPU, so no network latency is measured (see Section~\ref{sec:methodology_limitations}). The values come from the environment record \texttt{results/repro/environment.json} (Table~\ref{tab:env_spec}). The code, configuration files and result files named in this section are in the project repository described in Appendix~\ref{app:repro}.
@@ -1571,7 +1655,7 @@ Every experiment is run with seeds $\{0, 1, 2\}$. The seed controls weight initi
     \item \textbf{Acceptance command:} \texttt{python -m ppfeddata.cli accept} checks the repository against the Definition of Done and writes a checklist of twelve items (D1--D10, with D6 split into three). This command does not run the test suite; the suite is run separately.
     \item \textbf{Clean-copy re-execution:} Phases 1--5 (inventory, harmonisation, sampling, preprocessing, leakage check) were re-run from the raw data in a clean copy of the repository with a fresh virtual environment, and the processed train, validation, and test arrays were compared with those of the main checkout. Phases 6--14 were not re-run in the clean copy.
     \item \textbf{Controlled trial:} A trial run of all ten configurations of the base matrix with seed 0 was compared row by row with the ledger of the main checkout.
-    \item \textbf{Leakage checks:} The data pipeline is guarded by five checks (C1--C5, Section~3.2.6), and the real test split is verified against a stored hash.
+    \item \textbf{Leakage checks:} The data pipeline is guarded by five checks (C1--C5, Section~\ref{subsec:leakage_checks}), and the real test split is verified against a stored hash.
 \end{itemize}
 
 \clearpage
@@ -1580,7 +1664,8 @@ The limitations below arise from the design of the study and the scope of the te
 
 \subsubsection*{Data and Features}
 \begin{itemize}
-    \item Only one dataset is used; the study offers no evidence about other traffic or networks.
+    \item Only one dataset is used; the study offers no evidence about other traffic or networks. The dataset comes from one testbed with one broker, eleven sensor programs and one tool per attack (Section~\ref{subsec:dataset}).
+    \item Every row of an attack capture takes the class of the capture, whereas the dataset authors label packets by the address of the attack machines. Benign packets inside an attack capture, if any, carry the attack class; their number was not measured.
     \item The release has no CSV of the Normal traffic, so it was extracted from the original PCAP files with the authors' export settings. The one attack capture exported by the authors with another filter, SYN\_DDoS-AD\_1, is used as published, so the SYN class also holds packets sent by the broker (Section~\ref{subsec:dataset}).
     \item Records are single packets, and the generators produce packets independently. Session-level temporal structure is therefore not reproduced, and the time-based features depend on how the captures were exported.
     \item Eight of the eleven sub-classes originate from a single capture file, so their validation and test rows are consecutive blocks of the same capture and not other captures. Removing TCP streams that straddle two blocks reduces leakage between splits but biases the sample toward short connections; the share removed per sub-class is documented in the split manifest.
@@ -1613,7 +1698,7 @@ The limitations below arise from the design of the study and the scope of the te
     \item The selection of Section~\ref{subsec:mg_selection} has limits of its own: a coordinate search and its refinements are local, so they can stop at a local optimum; its standard errors and its validation comparisons use the bootstrap over rows, which packets of one stream make too narrow (only the test verdicts are repeated over whole streams); the other points of its grid of $\varepsilon$ and its hypotheses on trends with $\varepsilon$ and data size were not run; and the research team had seen the data and the earlier results when its rules were written.
     \item The bootstrap intervals resample test rows (or whole streams) conditional on the three fitted runs; training-seed variability enters only through the seed standard deviation of the decision rule. The intervals do not cover the choice of capture groups, the hyper-parameters, or the data sampling. Sensitivity A4 explores only two alternative choices of validation and test groups.
     \item A verdict of ``no effect'' or ``level'' means that the rule detected no effect; no equivalence margin was specified, so it is not evidence of equality.
-    \item The decision thresholds (for example the membership inference AUC bound of 0.55, the $\varepsilon$ bound of 5, and the overhead ratio of 3) are heuristics fixed by the research team and not derived from data.
+    \item The decision thresholds (for example the membership inference AUC bound of 0.55, the $\varepsilon$ bound of 5, and the overhead ratio of 3) are heuristics fixed by the research team and not derived from data. Appendix~\ref{app:constants} gives the basis of every fixed constant of the study.
     \item Each membership inference family tests one attack at record level and does not test group-level inference; each attack must pass a positive control to be informative.
     \item The decision rule does not use $p$-values or a multiple-comparison correction.
 \end{itemize}
