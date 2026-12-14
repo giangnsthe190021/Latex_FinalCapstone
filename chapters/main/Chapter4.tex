@@ -164,7 +164,7 @@ MGs-nodp (SecAgg$^+$) & MLP & $\infty$ & $0.459 \pm 0.007$ & 0.885 & 0.367 & 0.1
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{graphics/chapter4/f1_by_config.png}
-\caption{Test macro-F1 by configuration and classifier. Upper row: real plus synthetic data (TAug) and the real-data references. Lower row: synthetic data only (TSTR), with the B0 level as a dashed line. MG-$\varepsilon$ denotes the main FedDP-Marginal configurations.}
+\caption{Test macro-F1 by configuration and classifier. Upper row: real plus synthetic data (TAug) and the real-data references. Lower row: synthetic data only (TSTR), with the B0 level as a dashed line. MG-$\varepsilon$ denotes the main FedDP-Marginal configurations. Colours give the protection: grey, real data; blue, a generator without DP or SecAgg$^+$; orange, DP only; green, SecAgg$^+$ only; purple, DP with SecAgg$^+$.}
 \label{fig:res_f1_by_config}
 \end{figure}
 
@@ -810,7 +810,36 @@ Three points follow. First, the 64 fine and 16 coarse bins of MGs-eps1 have a ba
 \section{Interpretation of Results}\label{sec:res_interpretation}
 
 \subsubsection*{Why FedDP-Marginal Withstands DP Better Than the CVAE}
-The privacy budget of the CVAE is consumed through many noisy optimisation steps: each gateway runs local epochs in each round, and every step composes. FedDP-Marginal spends the budget on three count releases, which are sums with bounded sensitivity. Noise therefore lands directly on what the generator needs. In addition, the CVAE has to learn a joint distribution over 59 columns from noisy gradients, whereas the tree needs only low-order tables. These differences are consistent with the results and with the literature on marginal synthesis, but the study did not isolate them experimentally.
+The two routes spend the same $\varepsilon$ on different objects, and the noise that each adds can be set against the signal it has to carry. Table~\ref{tab:res_noise_signal} does this for every class. The numbers come from the run specifications, the partitions and the pooled training split, computed by the command \texttt{noise-signal} of the project repository; nothing was trained for them.
+
+\emph{DP-SGD.} One step of gateway $k$ adds Gaussian noise of standard deviation $\sigma_k C$ to each of the $d$ parameters, while a class contributes at most $C$ per record of the batch. A batch of M1 holds a median of 1.82 WILL records and 62.54 NORMAL records. At $\varepsilon = 1$ the noise of one step is therefore at least 3.03 times the largest signal of WILL along the direction of that class (median over gateways and seeds; 1.46 for INVALID, 0.94 for DELAYED), against 0.09 for NORMAL. Over the whole update of $d = 105{,}051$ parameters, the norm of the noise is at least 2.6 to 11.7 times the largest norm of the summed gradients. These are lower bounds, because the signal is taken at its largest. The routes tuned for DP use larger batches and give smaller ratios for WILL: 2.04 for M1o-t33 at $\varepsilon = 1$, 0.54 for M3o-t28 at $\varepsilon = 5$ and 0.36 for M1o-t3 at $\varepsilon = 10$.
+
+\emph{What accumulates over the rounds.} The noise does not pile up in the model: stochastic gradient descent averages it over thousands of steps. What accumulates is privacy loss. The accountant charges every step, so a longer schedule needs more noise in each step for the same $\varepsilon$. At $\varepsilon = 5$, the gateways of M1 (seed 0) would need a noise multiplier of 0.59 to 0.81 for one round and need 0.89 to 1.88 for the 30 rounds that were run; the smallest gateway, with 4,810 rows, goes from 0.81 to 1.88.
+
+\emph{FedDP-Marginal.} The tables charge each record once per table, in three releases. At $\varepsilon = 1$ (MGs-eps1), the noise has a standard deviation of 44.9 per cell in Release~1 and 31.8 in Release~3. The records of a class concentrate in a few cells, so the counts that carry the class are much larger than this noise: 1.9\% of the WILL records lie in a cell of Release~3 whose true count is below one noise standard deviation, and for the median WILL record the noise is 3.9\% of the count of its cell. Release~2, whose noise is 330.3 per cell, only chooses the tree.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption[Noise against the signal of each class]{Noise against the signal of each class. DP-SGD (M1): lower bound of the noise-to-signal ratio of one step along the class, $\sigma_k / (B\, n_{ck} / n_k)$, median over gateways and seeds. FedDP-Marginal: noise standard deviation per cell divided by the true count of the cell, median over the records of the class, Release~3. Values above 1 mean more noise than signal.}
+\label{tab:res_noise_signal}
+\begin{tabularx}{\textwidth}{Xrrrrrr}
+\toprule
+\textbf{Route} & \textbf{NORMAL} & \textbf{BCF} & \textbf{DELAYED} & \textbf{SYN} & \textbf{INVALID} & \textbf{WILL} \\
+\midrule
+DP-SGD, M1, $\varepsilon = 1$ & 0.093 & 0.111 & 0.935 & 0.948 & 1.463 & 3.034 \\
+DP-SGD, M1, $\varepsilon = 5$ & 0.024 & 0.035 & 0.241 & 0.278 & 0.396 & 0.803 \\
+DP-SGD, M1, $\varepsilon = 10$ & 0.015 & 0.028 & 0.171 & 0.198 & 0.256 & 0.532 \\
+\midrule
+FedDP-Marginal, MGs-eps1 & 0.0010 & 0.0019 & 0.0131 & 0.0165 & 0.0344 & 0.0388 \\
+FedDP-Marginal, MGr-eps5 & 0.0002 & 0.0004 & 0.0027 & 0.0034 & 0.0071 & 0.0080 \\
+FedDP-Marginal, MGs-eps10 & 0.0002 & 0.0003 & 0.0022 & 0.0028 & 0.0058 & 0.0065 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The two ratios are taken where each route adds its noise and are not the same quantity: a step of DP-SGD is one of thousands, whereas a released count is used as it is. They show where the difference lies. In each step, the signal of a rare class reaches the CVAE at or below the level of the noise, and the step is repeated until the budget is spent. The same budget reaches the count tables once, and for the median record of each rare class the count of its cell is more than 25 times the noise standard deviation at $\varepsilon = 1$. In addition, the CVAE has to learn a joint distribution over 59 columns from these noisy steps, whereas the tree needs only low-order tables. The numbers are consistent with the measured gap between the routes; they give its scale but do not test the cause separately.
 
 The second structural factor is the noise split. Under secure addition, each gateway can add only $1/K$ of the noise, and the sum still carries the calibrated total. That is valid because each release is a single additive sum. It is not valid for multi-epoch DP-SGD, so SecAgg$^+$ hides the updates of M3 in transit but does not change the noise it needs. This is consistent with distributed noise raising FedDP-Marginal by up to 0.10 of macro-F1 at the same $\varepsilon$, while M3 and M1 are the same within the noise.
 

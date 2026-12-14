@@ -206,3 +206,68 @@ The model lives in the folder \texttt{Model/threat\_model} of the thesis reposit
     \item \texttt{python to\_tikz.py --out ../../graphics/chapter3/threat\_model\_dfd.tex} writes the same diagram into the thesis, where it is Figure~\ref{fig:threat_dfd}.
 \end{enumerate}
 The script stops without writing anything if a flow leaves the privacy boundary without DP noise, if a flow enters a trust boundary through no entry point of that boundary, if a flow, element or finding of the model has no place in the layout of the figure, or if an asset marks an element that is not in the model.
+
+\chapter{Basis of the Fixed Constants}\label{app:constants}
+Table~\ref{tab:constants} gives, for every constant fixed in the study, its value, its kind and the basis of the value. The kinds S, T, O, Q and C are those of Table~\ref{tab:number_kinds}. A sixth kind, D (design choice), marks a value that the research team fixed without a search or a cited source; where its effect was measured, the last column says where. A value of kind D is a limitation of the method in the sense of Section~\ref{sec:methodology_limitations}: another value could change the results.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-6.8cm-8\tabcolsep\relax}}
+\caption{Fixed constants of the study, their kind and the basis of their value}
+\label{tab:constants} \\
+\toprule
+\textbf{Constant} & \textbf{Value} & \textbf{Kind} & \textbf{Basis, and where its effect was measured} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\emph{Table~\ref{tab:constants}, continued}} \\
+\toprule
+\textbf{Constant} & \textbf{Value} & \textbf{Kind} & \textbf{Basis, and where its effect was measured} \\
+\midrule
+\endhead
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{l}{\emph{Privacy and federation}} \\*
+Privacy budget $\varepsilon$ & 1, 5, 10 & Q & Not chosen: the routes are run at the three values, with references without DP (Section~\ref{subsec:privacy_accounting}) \\
+\midrule
+Relaxation $\delta$ & $10^{-5}$ & Q & Below $1/N$ for the $N = 88{,}500$ training records, but only just (Section~\ref{subsec:threat_model}); below $1/n_k$ for every gateway (Section~\ref{subsec:privacy_accounting}) \\
+\midrule
+Honest gateways $t$ & 5, 3, 2 & Q & Not chosen: the noise is calibrated for each value (Section~\ref{subsec:privacy_accounting}, Appendix~\ref{app:honest}) \\
+\midrule
+Gateways $K$ & 5 & Q & Fixed for the main study; $K \in \{10, 20\}$ run as a branch (Table~\ref{tab:robustness_branches}, Section~\ref{subsec:res_robustness}) \\
+\midrule
+Dirichlet concentration $\alpha_{\text{dir}}$ & 0.5 & D & The partition model follows Hsu \textit{et~al.}~\cite[Sec.~3]{hsu2019}; the value is a choice of the team. $\alpha_{\text{dir}} \in \{0.1, 10\}$ run as a branch for MGs, one seed per value (Table~\ref{tab:robustness_branches}) \\
+\midrule
+Partition floors & 500 records (by row), 200 (by unit) & D & Redraw until every gateway has enough local rows (Section~\ref{subsec:partitioning}); no other value was run \\
+\midrule
+Reconstruction threshold $T_{\text{recon}}$ of SecAgg$^+$ & 3 of 5 shares & D & A majority of the five gateways; tolerates two dropouts or two colluders, and $t = 2$ needs at least 4 (Section~\ref{subsec:privacy_accounting}) \\
+\midrule
+\multicolumn{4}{l}{\emph{Data}} \\*
+Training quotas & NORMAL 60,000; BCF 20,000; DELAYED 3,000; SYN 3,000; INVALID 1,500; WILL 1,000 & D & An imbalance of 60:1 that makes the evaluation of the generators demanding~\cite{he2009} (Section~\ref{subsec:split}); rare-class quotas scaled by 6 and by 0.3 in branch A2 (Table~\ref{tab:robustness_branches}) \\
+\midrule
+Validation and test rows & 2,000 and 5,000 per class & D & Class-balanced so that the measures are not dominated by the majority class (Section~\ref{subsec:split}); they do not follow the class proportions of real traffic (Section~\ref{sec:methodology_limitations}) \\
+\midrule
+Seeds & 0, 1, 2 & D & Three seeds for every configuration; the selection at $\varepsilon = 1$ uses 18, with the power stated in Section~\ref{subsec:mg_selection} \\
+\midrule
+Preprocessing & skewness $> 2$ for $\log(1+x)$; time $\times 1{,}000$; clipping at $\pm 5\sigma$; indicator for a missing rate in $(0.005, 0.995)$; ten tokens per category & D & No search (Section~\ref{subsec:preprocessing}); the fine bins of FedDP-Marginal span the same $[-5, 5]$ (Section~\ref{subsec:feddp_marginal}), and the selection inside the protocol uses an encoding that needs none of these statistics (Section~\ref{subsec:mg_selection}) \\
+\midrule
+\multicolumn{4}{l}{\emph{Generators}} \\*
+Settings of FedDP-Marginal & $B_{\text{fine}}$, $B_{\text{coarse}}$, $\omega$, structure, $\alpha_{\text{smooth}}$, synthetic rows per class & O & Searched on validation (Table~\ref{tab:search_spaces}, space (d)); at $\varepsilon = 1$ inside the federated protocol (Section~\ref{subsec:mg_selection}) \\
+\midrule
+Noise scales and coarse cut-points & per release & T & Derived from $\varepsilon$, $\delta$, the sensitivity and the budget split, and checked by unit tests (Section~\ref{subsec:privacy_accounting}) \\
+\midrule
+CVAE of B3, M1, M2 and M3 & $d_z = 16$; hidden $[256, 128]$; $\eta = 1.91 \times 10^{-3}$; $B_{\text{batch}} = 256$; $\beta = 0.24$ & O & Search (a) on validation, centralised and without DP (Table~\ref{tab:search_spaces}); M1o and M3o take their settings from search (c) (Section~\ref{subsec:cvae}) \\
+\midrule
+Clipping norm $C_{\text{dp}}$ of M1 and M3 & 1 & D & Value of the specification; searched only for M1o and M3o (Table~\ref{tab:search_spaces}, space (c)) \\
+\midrule
+Rounds and local epochs & $R = 30$, $E = 2$ & D & Default configuration; $R \in \{15, 30, 50\}$ and $E \in \{1, 2, 4\}$ searched for M1o and M3o (Table~\ref{tab:search_spaces}, space (c)). Section~\ref{sec:res_interpretation} gives the noise that fewer rounds would need \\
+\midrule
+\multicolumn{4}{l}{\emph{Evaluation}} \\*
+Synthetic rows in TSTR & 5,000 per class & D & The same for every generator in the main protocols (Section~\ref{subsec:eval_protocols}); searched as kind O only in the selection inside the protocol \\
+\midrule
+Classifier sizes & Random Forest 200 trees (100 during tuning and in the checks); MLP $[128, 64]$ & D & No search of the sizes; the choice between the two models, the augmentation ratio and the class weights are searched on validation (Table~\ref{tab:search_spaces}, space (e)) \\
+\midrule
+Decision thresholds & MIA AUC 0.55; C2ST AUC 0.95; $\varepsilon \le 5$ and overhead ratio 3 in R6; thresholds of the checks C1--C5 & D & Heuristics fixed by the research team, not derived from data (Sections~\ref{subsec:leakage_checks}, \ref{subsec:eval_protocols} and~\ref{sec:methodology_limitations}) \\
+\midrule
+Statistical conventions & level 5\%; power 0.8; one-standard-\allowbreak{}error rule & C & Conventions; the one-standard-error rule follows~\cite[Sec.~7.10.1]{hastie2009}; conclusions also given at other levels (Table~\ref{tab:number_kinds}) \\
+\end{longtable}
+}

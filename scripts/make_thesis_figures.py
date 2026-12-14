@@ -28,6 +28,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 BLUE, RED, PURPLE, GRAY, GREEN = "#1F77B4", "#D62728", "#9467BD", "#595959", "#2CA02C"
+# One colour per family in every figure: blue = FedDP-Marginal with distributed DP, green = FedDP-Marginal with client-side DP,
+# purple = FedDP-Marginal without DP, red = federated CVAE (light red, hatched: without DP), gray = real data.
+LIGHT_RED, BLUE_DARK, BLUE_LIGHT = "#F2A0A0", "#0B3C6E", "#7FB2DE"
 EPS = (1.0, 5.0, 10.0)
 MAIN_MG = {1.0: "MGs-eps1", 5.0: "MGr-eps5", 10.0: "MGs-eps10"}      # the framework's configurations (Chapter 4, MG-eps1/5/10)
 FIGURES = ("tstr_vs_eps", "f1_vs_traffic", "eps_by_honest", "mia_tables", "per_class_f1")
@@ -126,7 +129,7 @@ def f1_vs_traffic(rows: dict) -> None:
 
 
 def eps_by_honest(rows: dict) -> None:
-    series = [("MGs-eps10", "target 10 (MGs)", PURPLE, "s"), ("MGr-eps5", "target 5 (MGr)", RED, "^"), ("MGs-eps1", "target 1 (MGs)", BLUE, "o")]
+    series = [("MGs-eps10", "target 10 (MGs)", BLUE_LIGHT, "s"), ("MGr-eps5", "target 5 (MGr)", BLUE, "^"), ("MGs-eps1", "target 1 (MGs)", BLUE_DARK, "o")]
     fig, ax = plt.subplots(figsize=(5.6, 3.3))
     for key, label, color, marker in series:
         curve = {int(h): float(v) for h, v in rows[key]["eps_honest"].items() if int(h) <= 5}
@@ -175,13 +178,14 @@ def per_class_f1(rows: dict, summary: Path) -> None:
     with summary.open(encoding="utf8") as f:
         table = {r["config"]: r for r in csv.DictReader(f)}
     classes = ["NORMAL", "BCF", "DELAYED", "SYN", "INVALID", "WILL"]
-    series = [("B0-rf", "Real data only (B0, RF)", GRAY), (rows["B3"]["tstr_config"], "CVAE, no DP (B3)", PURPLE),
+    series = [("B0-rf", "Real data only (B0, RF)", GRAY), (rows["B3"]["tstr_config"], "CVAE, no DP (B3)", LIGHT_RED),
               (rows["M3o-eps5"]["tstr_config"], r"CVAE, $\varepsilon = 5$ (M3o)", RED), (rows["MGr-eps5"]["tstr_config"], r"FedDP-Marginal, $\varepsilon = 5$ (MGr)", BLUE)]
     fig, ax = plt.subplots(figsize=(6.0, 3.3))
     width = 0.19
     for i, (config, label, color) in enumerate(series):
         xs = [c + (i - 1.5) * (width + 0.015) for c in range(len(classes))]
-        ax.bar(xs, [float(table[config][f"f1_{c}_mean"]) for c in classes], width=width, color=color, label=label, linewidth=0)
+        ax.bar(xs, [float(table[config][f"f1_{c}_mean"]) for c in classes], width=width, color=color, label=label, linewidth=0,
+               hatch="////" if color == LIGHT_RED else None, edgecolor="white")
     ax.set_xticks(range(len(classes)))
     ax.set_xticklabels(classes)
     ax.set_ylabel("Test F1 of the class")

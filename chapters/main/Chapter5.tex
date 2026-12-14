@@ -126,44 +126,51 @@ All of TRTR, TAug and TAugR need the pooled real data that the threat model excl
 Other generators (WGAN-GP, TVAE or CTGAN-type models, diffusion models, and FLAIM or AIM) were not run. Other ways of using synthetic data, beyond topping classes up and local augmentation, were not studied either. The results therefore compare one CVAE with one marginal generator on one dataset, and they do not show that the CVAE family is inferior in general.
 
 \section{Limitations}\label{sec:disc_limits}
-The limitations that follow from the method are listed in full in Section~\ref{sec:methodology_limitations}. Table~\ref{tab:disc_limits} states which findings the main ones bound, and how much they move the results where this was measured.
+The limitations that follow from the method are listed in full in Section~\ref{sec:methodology_limitations}. Table~\ref{tab:disc_limits} states which findings the main ones bound, how much they move the results where this was measured, and how severe each one is. A limitation is graded \emph{low} when its effect was measured and leaves the findings unchanged; \emph{medium} when it bounds a part of the findings, or its effect was measured and is noticeable; and \emph{high} when it bounds the main findings or the privacy guarantee and its effect is large or was not measured. The grades are the judgement of the research team, made from the last column. The rows go from low to high and end with two scenarios that the study did not cover.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-6.6cm-6\tabcolsep\relax}}
-\caption{Main limitations, the findings they bound, and their measured effect}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-7.8cm-8\tabcolsep\relax}}
+\caption{Main limitations ordered by severity, the findings they bound, and their measured effect}
 \label{tab:disc_limits} \\
 \toprule
-\textbf{Limitation} & \textbf{Findings bounded} & \textbf{Measured effect} \\
+\textbf{Limitation} & \textbf{Severity} & \textbf{Findings bounded} & \textbf{Measured effect} \\
 \midrule
 \endfirsthead
-\multicolumn{3}{l}{\emph{Table~\ref{tab:disc_limits}, continued}} \\
+\multicolumn{4}{l}{\emph{Table~\ref{tab:disc_limits}, continued}} \\
 \toprule
-\textbf{Limitation} & \textbf{Findings bounded} & \textbf{Measured effect} \\
+\textbf{Limitation} & \textbf{Severity} & \textbf{Findings bounded} & \textbf{Measured effect} \\
 \midrule
 \endhead
 \endfoot
 \bottomrule
 \endlastfoot
-One dataset, packet-level records generated independently & All findings & Not measured: nothing shows that the results carry over to other traffic or to session-level patterns \\
+Literature comparison on the 15 studies read in full that use the dataset; 12 citing works could not be read and remain undecided (Appendix~\ref{app:litsearch}) & Low & Section~\ref{sec:res_literature} & Not applicable \\
 \midrule
-DELAYED, SYN, INVALID and WILL tested on a block of their training capture & Absolute scores of these classes & On NORMAL and BCF, a block split moved the class F1 by at most 0.004 (Section~\ref{subsec:res_split_check}); untestable on the four classes themselves \\
+Simulation on one CPU machine & Low & Overhead & Bytes are measured; times are compute times; latency, loss and device behaviour were not measured \\
 \midrule
-One test capture per sub-class & Absolute scores & Two other choices of test groups (A4) give a real-data RF of 0.457 and 0.462 against 0.448, and 8 of 10 verdicts stay the same in both (Table~\ref{tab:res_sensitivity}) \\
+Settings of FedDP-Marginal examined at $\varepsilon = 1$ only & Low & Basis of the settings at $\varepsilon = 5$ and 10 & At $\varepsilon = 5$ and 10 the settings come from 12 candidates over three seeds, and the two best differ by far less than their seed spread (Table~\ref{tab:res_settings}). At $\varepsilon = 1$, three of the four searches stopped at their cap of three cycles \\
 \midrule
-Record-level $\varepsilon$; side information and tuning outside $\varepsilon$; seeded noise in the simulation & Privacy findings & Protecting a TCP stream costs 0.03 to 0.05 of macro-F1; a capture is not usable. The $\varepsilon$ values assume secret noise and are not an operational release. A selection run on the gateways' own data would spend 2.68 to 7.37 on the training rows of one seed and 4.12 to 5.53 on the validation rows (Section~\ref{subsec:res_mg_selection}) \\
+One test capture per sub-class & Medium & Absolute scores & Two other choices of test groups (A4) give a real-data RF of 0.457 and 0.462 against 0.448, and 8 of 10 verdicts stay the same in both (Table~\ref{tab:res_sensitivity}) \\
 \midrule
-Settings of FedDP-Marginal examined at $\varepsilon = 1$ only & Basis of the settings at $\varepsilon = 5$ and 10 & At $\varepsilon = 5$ and 10 the settings come from 12 candidates over three seeds, and the two best differ by far less than their seed spread (Table~\ref{tab:res_settings}). At $\varepsilon = 1$, three of the four searches stopped at their cap of three cycles \\
+DELAYED, SYN, INVALID and WILL tested on a block of their training capture & Medium & Absolute scores of these classes & On NORMAL and BCF, a block split moved the class F1 by at most 0.004 (Section~\ref{subsec:res_split_check}); untestable on the four classes themselves \\
 \midrule
-Trust assumptions of distributed noise & Every $\varepsilon$ of the distributed variants & With one honest gateway out of five, a target of 5 becomes 14.2 (Section~\ref{subsec:res_rq3}) \\
+Three seeds; heuristic decision thresholds & Medium & Verdicts & Verdicts that change under the bootstrap over whole TCP streams are marked in Chapter~4; the selection at $\varepsilon = 1$ uses 18 seeds, with a power of 0.807 for a difference of one seed standard deviation and of 0.053 to 0.733 for the differences it measured \\
 \midrule
-Three seeds; heuristic decision thresholds & Verdicts & Verdicts that change under the bootstrap over whole TCP streams are marked in Chapter~4; the selection at $\varepsilon = 1$ uses 18 seeds, with a power of 0.807 for a difference of one seed standard deviation and of 0.053 to 0.733 for the differences it measured \\
+Synthetic rows remain easy to tell from real ones & Medium & Any claim of realism & C2ST AUC of at least 0.9995 for every generator \\
 \midrule
-One generator per family; FLAIM, AIM and deep tabular generators not run & RQ2 & Not measured \\
+Every row of an attack capture labelled with the class of the capture; the dataset authors label packets by the address of the attack machines & Medium & Per-class scores of the attack classes & Not measured: benign packets inside an attack capture, if any, carry the attack class (Section~\ref{subsec:dataset}) \\
 \midrule
-Synthetic rows remain easy to tell from real ones & Any claim of realism & C2ST AUC of at least 0.9995 for every generator \\
+One generator per family; FLAIM, AIM and deep tabular generators not run & High & RQ2 & Not measured \\
 \midrule
-Simulation on one CPU machine & Overhead & Bytes are measured; times are compute times; latency, loss and device behaviour were not measured \\
+Trust assumptions of distributed noise & High & Every $\varepsilon$ of the distributed variants & With one honest gateway out of five, a target of 5 becomes 14.2 (Section~\ref{subsec:res_rq3}) \\
 \midrule
-Literature comparison on the 15 studies read in full that use the dataset; 12 citing works could not be read and remain undecided (Appendix~\ref{app:litsearch}) & Section~\ref{sec:res_literature} & Not applicable \\
+Record-level $\varepsilon$; side information and tuning outside $\varepsilon$; seeded noise in the simulation & High & Privacy findings & Protecting a TCP stream costs 0.03 to 0.05 of macro-F1; a capture is not usable. The $\varepsilon$ values assume secret noise and are not an operational release. A selection run on the gateways' own data would spend 2.68 to 7.37 on the training rows of one seed and 4.12 to 5.53 on the validation rows (Section~\ref{subsec:res_mg_selection}) \\
+\midrule
+One dataset, packet-level records generated independently & High & All findings & Not measured: nothing shows that the results carry over to other traffic or to session-level patterns \\
+\midrule
+\multicolumn{4}{l}{\emph{Scenarios not studied}} \\*
+Gateway dropout during a release & Medium & Findings on the federation & Not measured: the counts of a dropped gateway are missing from the sum, and under strong label skew it may hold classes that no other gateway has (Section~\ref{subsec:partitioning}) \\
+\midrule
+Malicious gateways that poison their counts or updates & High & All findings under attack & Not measured: the threat model covers honest-but-curious parties and gateways that skip their noise, not poisoning or Byzantine behaviour (Section~\ref{subsec:threat_model}) \\
 \end{longtable}
 }
