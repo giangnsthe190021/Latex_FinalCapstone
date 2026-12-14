@@ -1,5 +1,5 @@
 \chapter{Methodology}
-This chapter keeps the object of the study apart from the method used to study it. Section~\ref{sec:research_design} sets out the research design and the experiment matrix. Section~\ref{sec:framework} describes the object, the PP-FedData framework: its architecture, threat model, generators and privacy accounting. Sections~\ref{sec:data_collection} to~\ref{sec:visualisation} give the research method in four steps: how the data were acquired, how they were analysed (features, partition over the gateways and hyper-parameters), how the results are evaluated (metrics, confidence intervals and decision rules), and how they are presented. Section~\ref{sec:environment} describes the environment and the measures taken for reproducibility, and Section~\ref{sec:methodology_limitations} the limitations of the method. The chapter holds design values only; every measured score appears in Chapter~\ref{chap:results}.
+This chapter follows the four parts of the methodology of the thesis guide: research design, data collection methods, sampling and data analysis techniques, and the limitations of the method. Within them it keeps the object of the study apart from the method used to study it. Section~\ref{sec:research_design} sets out the research design: the research type and the experiment matrix, the environment and the measures taken for reproducibility, and the object of the study, the PP-FedData framework, with its architecture, threat model, generators and privacy accounting (Sections~\ref{sec:framework} to~\ref{subsec:cvae}). Sections~\ref{sec:data_collection} and~\ref{sec:data_analytics} give the research method in four steps: how the data were acquired, how they were sampled and analysed (features, partition over the gateways and hyper-parameters), how the results are evaluated (metrics, confidence intervals and decision rules), and how they are presented. Section~\ref{sec:methodology_limitations} gives the limitations of the method. The chapter holds design values only; every measured score appears in Chapter~\ref{chap:results}.
 
 \section{Research Design}\label{sec:research_design}
 
@@ -10,11 +10,11 @@ This study is a quantitative, controlled experimental study carried out on one p
 The object of study is a framework, PP-FedData, that lets several IoT/MQTT gateways jointly produce synthetic rows of network traffic without any gateway releasing its raw packets, so that an intrusion detection system (IDS) can be trained on data that no single party could pool. The framework is evaluated along four dimensions: the utility of the synthetic data for the IDS, the privacy guarantee attached to the released artefacts, the communication and computation overhead, and the fit of each configuration to a stated deployment requirement.
 
 \subsubsection*{Framework and Method}
-The thesis separates the artefact under study from the method that studies it. The artefact is the PP-FedData framework (Section~\ref{sec:framework}): the roles of the gateways and the server, the threat model, the primary generator FedDP-Marginal with its privacy accounting, and the federated CVAE kept as a baseline. The method is the procedure applied to every configuration of the framework and to the real-data references, in four steps:
+The thesis separates the artefact under study from the method that studies it. The artefact is the PP-FedData framework (Sections~\ref{sec:framework} to~\ref{subsec:cvae}): the roles of the gateways and the server, the threat model, the primary generator FedDP-Marginal with its privacy accounting, and the federated CVAE kept as a baseline. The method is the procedure applied to every configuration of the framework and to the real-data references, in four steps:
 \begin{itemize}
     \item \textbf{Data acquisition (Section~\ref{sec:data_collection}):} the dataset, the testbed that recorded it, its provenance and objectivity, the labels, and the split into training, validation and test rows.
-    \item \textbf{Data analytics (Section~\ref{sec:data_analytics}):} the features, the preprocessing and the leakage checks, the partition over the gateways, and the selection of hyper-parameters.
-    \item \textbf{Evaluation (Section~\ref{sec:evaluation}):} the protocols and metrics, the confidence intervals and the decision rule that read every difference, and the rule that turns the scores into a recommendation per deployment requirement.
+    \item \textbf{Data analytics (Sections~\ref{subsec:schema} to~\ref{subsec:mg_selection}):} the features, the preprocessing and the leakage checks, the partition over the gateways, and the selection of hyper-parameters.
+    \item \textbf{Evaluation (Sections~\ref{subsec:eval_protocols} to~\ref{subsec:req_rule}):} the protocols and metrics, the confidence intervals and the decision rule that read every difference, and the rule that turns the scores into a recommendation per deployment requirement.
     \item \textbf{Visualisation (Section~\ref{sec:visualisation}):} the figures and tables that present the scores, and the spread that each of them shows.
 \end{itemize}
 
@@ -143,7 +143,7 @@ The study was originally designed around a federated conditional variational aut
 \subsection{Experimental Configurations}\label{subsec:exp_configs}
 
 \subsubsection*{Experiment Matrix}
-Table~\ref{tab:exp_matrix} lists the configurations; the generators and mechanisms behind their names are described with the framework in Section~\ref{sec:framework}. Every configuration is run with seeds $\{0, 1, 2\}$. The code of each configuration in the ledger carries the suffixes defined at the end of the table.
+Table~\ref{tab:exp_matrix} lists the configurations; the generators and mechanisms behind their names are described with the framework in Sections~\ref{sec:framework} to~\ref{subsec:cvae}. Every configuration is run with seeds $\{0, 1, 2\}$. The code of each configuration in the ledger carries the suffixes defined at the end of the table.
 
 \begingroup
 \small
@@ -217,11 +217,50 @@ To assess how far the design conclusions depend on settings fixed in the main st
 \subsubsection*{Configurations Written but Not Run}
 Two components exist as code and tests but were not executed after the change of primary generator (Section~\ref{subsec:design_overview}): M3f, a distributed DP-FedSGD variant of the CVAE, and a sweep of the SecAgg$^+$ quantisation width for the CVAE weights. Both are listed again among the limitations (Section~\ref{sec:methodology_limitations}).
 
-\clearpage
-\section{The PP-FedData Framework}\label{sec:framework}
-This section describes the artefact under study. PP-FedData lets $K$ IoT gateways produce synthetic rows of network traffic together while each gateway keeps its raw packets. The section gives the roles of the parties and the two generator routes, the threat model and the threat modelling of the primary route, the primary generator FedDP-Marginal, the privacy accounting of both routes, and the federated CVAE kept as the baseline. The data that feed the framework, the way its settings are chosen and the way its outputs are scored form the method of Sections~\ref{sec:data_collection} to~\ref{sec:visualisation}.
+\subsection{Experimental Environment and Reproducibility}\label{sec:environment}
 
-\subsection{System Architecture and the Two Generator Routes}
+\subsubsection*{Environment}
+All experiments ran on one Windows 11 machine (build 10.0.26200) with an Intel x86-64 CPU and 16\,GB of RAM, using the CPU only. Federated learning is simulated with Flower and Ray; each gateway is a Ray actor sharing the machine's CPU, so no network latency is measured (see Section~\ref{sec:methodology_limitations}). The values come from the environment record \texttt{results/repro/environment.json} (Table~\ref{tab:env_spec}). The code, configuration files and result files named in this subsection are in the project repository described in Appendix~\ref{app:repro}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Experimental environment specification}
+\label{tab:env_spec}
+\begin{tabularx}{\textwidth}{L{4.2cm}X}
+\toprule
+\textbf{Component} & \textbf{Value} \\
+\midrule
+Operating system & Windows 11, build 10.0.26200 (AMD64) \\
+Processor & Intel64 Family 6 Model 186 Stepping 2 (GenuineIntel); CPU only, 10 threads in benchmark \\
+Memory & 16\,GB \\
+Language & Python 3.13.5 \\
+Federated simulation & Flower 1.39.0~\cite{beutel2020}; Ray 2.59.0 \\
+Deep learning and DP & PyTorch 2.14.1; Opacus 1.6.0~\cite{yousefpour2021} \\
+Machine learning and data & scikit-learn 1.9.1; imbalanced-learn 0.14.2; NumPy 2.3.2; pandas 2.3.1; SciPy 1.18.1; PyArrow 25.0.1 \\
+Hyper-parameter search & Optuna 5.0.0~\cite{akiba2019} (TPE sampler~\cite{bergstra2011}) \\
+Other & Joblib 1.6.0; Matplotlib 3.10.5; PyYAML 6.0.3; Streamlit 1.65.0; psutil 7.2.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection*{Random Seeds}
+Every experiment is run with seeds $\{0, 1, 2\}$. The seed controls weight initialisation, the partition over gateways, and the sampling of synthetic data. \texttt{utils.set\_seed} seeds Python's \texttt{random}, NumPy, and PyTorch; the federated and DP code additionally derives per-gateway and per-round generators from the seed, including the generators of the DP noise. This makes runs reproducible, and it is also why the simulation is not an operational private release (Section~\ref{sec:methodology_limitations}).
+
+\subsubsection*{Measures Supporting Reliability and Reproducibility}
+\begin{itemize}
+    \item \textbf{Central run ledger:} Each run appends one row to \texttt{results/runs.csv} with a configuration hash and the Git commit of the code that produced it. The ledger rows of the main study carry commit \texttt{a4c4601}, except the 22 configurations of the $t = 2$ runs, which were run again with $T_{\text{recon}} = 4$ on top of commit \texttt{a400d7d} with identical scores; 407 of the 431 configurations carry configuration hash \texttt{8c86c0b143d4}.
+    \item \textbf{Checkpoint and resume:} Long training jobs save state; re-running a command compares against the ledger and skips completed configurations.
+    \item \textbf{Automated reporting:} The tables, intervals, and figures of the final report are generated by code (\texttt{ppfeddata aggregate}, \texttt{ppfeddata interpret}); no result is typed by hand. A check recomputes macro-F1 from the saved prediction files and compares it with the ledger.
+    \item \textbf{Reproducibility bundle:} \texttt{requirements-lock.txt} pins the 105 libraries the study needs (the packages of \texttt{requirements.txt} and everything they require) at the versions of the runs. \texttt{results/repro/} holds the full package list of the build machine (\texttt{pip\_freeze.txt}, 234 packages, which also lists libraries the study does not use and two indirect dependencies upgraded after the runs), the configuration files, the environment record, and a manifest with SHA-256 digests of the ledger, the split and schema manifests, and the report. The ledger files (\texttt{results/runs.csv}, \texttt{results/summary.csv}), the processed splits and the saved predictions are not in the public repository (Appendix~\ref{app:repro}); the digests are of the files as written on the Windows build machine, where many text files have CRLF line endings, so a checkout with other line endings must be compared after normalising them (all 41 manifest entries match byte for byte on the build machine).
+    \item \textbf{Acceptance command:} \texttt{python -m ppfeddata.cli accept} checks the repository against the Definition of Done and writes a checklist of twelve items (D1--D10, with D6 split into three). This command does not run the test suite; the suite is run separately.
+    \item \textbf{Clean-copy re-execution:} Phases 1--5 (inventory, harmonisation, sampling, preprocessing, leakage check) were re-run from the raw data in a clean copy of the repository with a fresh virtual environment, and the processed train, validation, and test arrays were compared with those of the main checkout. Phases 6--14 were not re-run in the clean copy.
+    \item \textbf{Controlled trial:} A trial run of all ten configurations of the base matrix with seed 0 was compared row by row with the ledger of the main checkout.
+    \item \textbf{Leakage checks:} The data pipeline is guarded by five checks (C1--C5, Section~\ref{subsec:leakage_checks}), and the real test split is verified against a stored hash.
+\end{itemize}
+
+\subsection{System Architecture and the Two Generator Routes}\label{sec:framework}
+This subsection and the five that follow describe the artefact under study, the PP-FedData framework. PP-FedData lets $K$ IoT gateways produce synthetic rows of network traffic together while each gateway keeps its raw packets. They give the roles of the parties and the two generator routes, the threat model and the threat modelling of the primary route, the primary generator FedDP-Marginal, the privacy accounting of both routes, and the federated CVAE kept as the baseline. The data that feed the framework, the way its settings are chosen and the way its outputs are scored form the method of Sections~\ref{sec:data_collection} and~\ref{sec:data_analytics}.
 
 \subsubsection*{Roles}
 The system involves three primary roles (Figure~\ref{fig:system_arch}):
@@ -989,7 +1028,7 @@ Table~\ref{tab:generator_matrix} compares the CVAE configurations with the main 
 \end{table}
 
 \clearpage
-\section{Data Acquisition}\label{sec:data_collection}
+\section{Data Collection Methods}\label{sec:data_collection}
 This section is the first step of the method. It describes where the data come from and which rows enter the study: the dataset, the testbed that produced it, the checks of its provenance and the reasons it can serve as an objective test bed, the harmonised labels with the rare classes, and the split into training, validation and test rows with the class quotas.
 
 \subsection{Dataset}\label{subsec:dataset}
@@ -1133,8 +1172,8 @@ WILL & 1,000 & 2,000 & 5,000 \\
 The 30,000-row test split is locked and used only for the final report. All hyper-parameter tuning, design choices, and threshold calibration use the validation split only.
 
 \clearpage
-\section{Data Analytics}\label{sec:data_analytics}
-This section is the second step of the method. It describes how the acquired rows become model inputs and how the settings of the models are chosen: the feature schema, the preprocessing, the leakage checks on the resulting features, the partition of the training rows over the gateways, and the selection of hyper-parameters for both generator routes. The harmonisation of column names and codes runs on the raw exports before the rows are sampled and split; it is described here because, with the feature selection, it fixes the input features.
+\section{Sampling Data Analysis Techniques}\label{sec:data_analytics}
+This section holds the second, third and fourth steps of the method. Sections~\ref{subsec:schema} to~\ref{subsec:mg_selection} describe how the acquired rows become model inputs, how the training rows are sampled over the gateways and how the settings of the models are chosen: the feature schema, the preprocessing, the leakage checks on the resulting features, the partition of the training rows over the gateways, and the selection of hyper-parameters for both generator routes. Sections~\ref{subsec:eval_protocols} to~\ref{subsec:req_rule} define how the configurations are scored and compared, and Section~\ref{sec:visualisation} how the results are presented. The harmonisation of column names and codes runs on the raw exports before the rows are sampled and split; it is described here because, with the feature selection, it fixes the input features.
 
 \subsection{Schema Harmonisation and Feature Selection}\label{subsec:schema}
 Preprocessing starts by harmonising the schema of the raw packet exports. Column names are converted to snake case. Wireshark text labels (such as \texttt{message\_type}, \texttt{qos\_level\_*}, and \texttt{requested\_qos}) are normalised to canonical codes, and boolean indicators (True/False, Set/Not set) are mapped to 0/1. Redundant columns with the suffix \texttt{\_1} are removed. For multi-valued cells that contain several MQTT messages, only the first element is kept, in line with the Normal export, which used the TShark option \texttt{occurrence=f}; the \texttt{n\_mqtt\_msgs} column is therefore dropped. Rows are then restricted to those whose protocol is TCP or MQTT, followed by a format audit of the time-based tokens.
@@ -1399,11 +1438,8 @@ The full design is a grid of $\varepsilon$ that doubles and halves from 1 until 
 
 \FloatBarrier
 
-\clearpage
-\section{Evaluation}\label{sec:evaluation}
-This section is the third step of the method. It defines how a configuration is scored and how two configurations are compared: the protocols and metrics, the statistical decision rule with its confidence intervals, and the rule that turns the scored configurations into a recommendation per deployment requirement.
-
-\subsection{Evaluation Protocols and Metrics}\label{subsec:eval_protocols}
+\subsection{Evaluation Protocols and Metrics}\label{subsec:eval_protocols}\label{sec:evaluation}
+The evaluation is the third step of the method. This subsection and the next two define how a configuration is scored and how two configurations are compared: the protocols and metrics, the statistical decision rule with its confidence intervals, and the rule that turns the scored configurations into a recommendation per deployment requirement.
 
 The study never reads a generator through a single number. Each trained generator is judged on what an IDS can do with its data, on how close the data are to the real traffic, on what an adversary can learn from what is released, and on what the training costs. Each family of scores uses its own reference data (Table~\ref{tab:metric_data}). Downstream utility is always measured on the locked real test split of 30,000 rows (5,000 per class), which plays no part in training or tuning. The fidelity and privacy diagnostics compare the synthetic rows with real training or validation rows and are not test-split scores.
 
@@ -1567,9 +1603,8 @@ Table~\ref{tab:scenarios} defines eleven illustrative requirements. Only the inp
 \end{tabularx}
 \end{table}
 
-\clearpage
-\section{Visualisation}\label{sec:visualisation}
-This section is the fourth step of the method. It states how the results are presented, so that each figure is read for what it shows and for no more.
+\subsection{Visualisation}\label{sec:visualisation}
+This subsection is the fourth step of the method. It states how the results are presented, so that each figure is read for what it shows and for no more.
 
 \subsubsection*{Source of Every Plotted Number}
 The figures of Chapter~\ref{chap:results} are drawn by scripts that read the result files of the runs: the summary of the run ledger, the scorecard, and the files written by the commands of the project repository (Section~\ref{sec:environment}). The tables of that chapter take their values from the same files and from the reports that the commands generate, and the tables of Appendices~\ref{app:scorecard} and~\ref{app:honest} are written by a script from the scorecard. No plotted number is typed by hand.
@@ -1614,49 +1649,6 @@ Figure~\ref{fig:overall_workflow} and the diagrams of the framework (Figures~\re
 
 \subsubsection*{How the Figures Are Read}
 A figure shows the size and the direction of a pattern; it does not decide whether a difference is an effect. That verdict comes only from the decision rule of Section~\ref{subsec:decision_rule}, which the tables of Chapter~\ref{chap:results} apply. Overlapping error bars therefore do not show that two configurations are equal, and separate error bars do not show that they differ. With three seeds, the standard deviation drawn is itself a rough estimate (Section~\ref{sec:methodology_limitations}).
-
-\clearpage
-\section{Experimental Environment and Reproducibility}\label{sec:environment}
-
-\subsubsection*{Environment}
-All experiments ran on one Windows 11 machine (build 10.0.26200) with an Intel x86-64 CPU and 16\,GB of RAM, using the CPU only. Federated learning is simulated with Flower and Ray; each gateway is a Ray actor sharing the machine's CPU, so no network latency is measured (see Section~\ref{sec:methodology_limitations}). The values come from the environment record \texttt{results/repro/environment.json} (Table~\ref{tab:env_spec}). The code, configuration files and result files named in this section are in the project repository described in Appendix~\ref{app:repro}.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Experimental environment specification}
-\label{tab:env_spec}
-\begin{tabularx}{\textwidth}{L{4.2cm}X}
-\toprule
-\textbf{Component} & \textbf{Value} \\
-\midrule
-Operating system & Windows 11, build 10.0.26200 (AMD64) \\
-Processor & Intel64 Family 6 Model 186 Stepping 2 (GenuineIntel); CPU only, 10 threads in benchmark \\
-Memory & 16\,GB \\
-Language & Python 3.13.5 \\
-Federated simulation & Flower 1.39.0~\cite{beutel2020}; Ray 2.59.0 \\
-Deep learning and DP & PyTorch 2.14.1; Opacus 1.6.0~\cite{yousefpour2021} \\
-Machine learning and data & scikit-learn 1.9.1; imbalanced-learn 0.14.2; NumPy 2.3.2; pandas 2.3.1; SciPy 1.18.1; PyArrow 25.0.1 \\
-Hyper-parameter search & Optuna 5.0.0~\cite{akiba2019} (TPE sampler~\cite{bergstra2011}) \\
-Other & Joblib 1.6.0; Matplotlib 3.10.5; PyYAML 6.0.3; Streamlit 1.65.0; psutil 7.2.2 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection*{Random Seeds}
-Every experiment is run with seeds $\{0, 1, 2\}$. The seed controls weight initialisation, the partition over gateways, and the sampling of synthetic data. \texttt{utils.set\_seed} seeds Python's \texttt{random}, NumPy, and PyTorch; the federated and DP code additionally derives per-gateway and per-round generators from the seed, including the generators of the DP noise. This makes runs reproducible, and it is also why the simulation is not an operational private release (Section~\ref{sec:methodology_limitations}).
-
-\subsubsection*{Measures Supporting Reliability and Reproducibility}
-\begin{itemize}
-    \item \textbf{Central run ledger:} Each run appends one row to \texttt{results/runs.csv} with a configuration hash and the Git commit of the code that produced it. The ledger rows of the main study carry commit \texttt{a4c4601}, except the 22 configurations of the $t = 2$ runs, which were run again with $T_{\text{recon}} = 4$ on top of commit \texttt{a400d7d} with identical scores; 407 of the 431 configurations carry configuration hash \texttt{8c86c0b143d4}.
-    \item \textbf{Checkpoint and resume:} Long training jobs save state; re-running a command compares against the ledger and skips completed configurations.
-    \item \textbf{Automated reporting:} The tables, intervals, and figures of the final report are generated by code (\texttt{ppfeddata aggregate}, \texttt{ppfeddata interpret}); no result is typed by hand. A check recomputes macro-F1 from the saved prediction files and compares it with the ledger.
-    \item \textbf{Reproducibility bundle:} \texttt{requirements-lock.txt} pins the 105 libraries the study needs (the packages of \texttt{requirements.txt} and everything they require) at the versions of the runs. \texttt{results/repro/} holds the full package list of the build machine (\texttt{pip\_freeze.txt}, 234 packages, which also lists libraries the study does not use and two indirect dependencies upgraded after the runs), the configuration files, the environment record, and a manifest with SHA-256 digests of the ledger, the split and schema manifests, and the report. The ledger files (\texttt{results/runs.csv}, \texttt{results/summary.csv}), the processed splits and the saved predictions are not in the public repository (Appendix~\ref{app:repro}); the digests are of the files as written on the Windows build machine, where many text files have CRLF line endings, so a checkout with other line endings must be compared after normalising them (all 41 manifest entries match byte for byte on the build machine).
-    \item \textbf{Acceptance command:} \texttt{python -m ppfeddata.cli accept} checks the repository against the Definition of Done and writes a checklist of twelve items (D1--D10, with D6 split into three). This command does not run the test suite; the suite is run separately.
-    \item \textbf{Clean-copy re-execution:} Phases 1--5 (inventory, harmonisation, sampling, preprocessing, leakage check) were re-run from the raw data in a clean copy of the repository with a fresh virtual environment, and the processed train, validation, and test arrays were compared with those of the main checkout. Phases 6--14 were not re-run in the clean copy.
-    \item \textbf{Controlled trial:} A trial run of all ten configurations of the base matrix with seed 0 was compared row by row with the ledger of the main checkout.
-    \item \textbf{Leakage checks:} The data pipeline is guarded by five checks (C1--C5, Section~\ref{subsec:leakage_checks}), and the real test split is verified against a stored hash.
-\end{itemize}
 
 \clearpage
 \section{Limitations of the Methodology}\label{sec:methodology_limitations}
