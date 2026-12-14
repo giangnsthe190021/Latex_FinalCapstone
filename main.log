@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.9)  14 DEC 2026 16:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.9)  14 DEC 2026 17:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2049,7 +2049,7 @@ Package microtype Warning: I cannot find a protrusion list for font
 \openout2 = `chapters/front/head.aux'.
 
 (chapters/front/head.tex
-<graphics/Image/logo.jpg, id=378, 515.9275pt x 172.645pt>
+<graphics/Image/logo.jpg, id=394, 515.9275pt x 172.645pt>
 File: graphics/Image/logo.jpg Graphic file (type jpg)
 <use graphics/Image/logo.jpg>
 Package pdftex.def Info: graphics/Image/logo.jpg  used on input line 11.
@@ -2180,15 +2180,15 @@ Package microtype Warning: I cannot find a protrusion list for font
 
 ] [8] (main.lot [9
 
-] [10]) [11]
-(chapters/main/Abstract.tex [12
+] [10]) [11] [12]
+(chapters/main/Abstract.tex [13
 
 
-]) (main.gls) (main.acr [13]
-ignored error: Infinite glue shrinkage found in box being split [14
+]) (main.gls) (main.acr [14]
+ignored error: Infinite glue shrinkage found in box being split [15
 
 ])
-(chapters/front/symbols.tex [15]
+(chapters/front/symbols.tex [16]
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/11.86258'. Switching off
@@ -2217,11 +2217,11 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/7.11761'. Switching off
 (microtype)                protrusion for this font on input line 38.
 
-ignored error: Infinite glue shrinkage found in box being split [16
+ignored error: Infinite glue shrinkage found in box being split [17
 
 ]
-ignored error: Infinite glue shrinkage found in box being split [17]
-ignored error: Infinite glue shrinkage found in box being split [18]) [19]
+ignored error: Infinite glue shrinkage found in box being split [18]
+ignored error: Infinite glue shrinkage found in box being split [19]) [20]
 (chapters/main/Chapter1.tex
 Chapter 1.
 
@@ -2251,6 +2251,12 @@ ed-er-ated data gen-er-a-tion
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/b/n/13/-18ls'. Switching off
 (microtype)                protrusion for this font on input line 40.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 42--43
+[]\T5/ptm/b/n/13 (+20) Objective O4 -- Eval-u-a-tion and De-ploy-ment Guid-ance
+: \T5/ptm/m/n/13 (+20) Eval-u-ate the
+ []
 
 [6
 
@@ -2329,70 +2335,75 @@ Underfull \hbox (badness 1701) in paragraph at lines 157--158
 Chapter 3.
 [31
 
-] [32] [33]
+] [32]
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/7'. Switching off
-(microtype)                protrusion for this font on input line 126.
+(microtype)                protrusion for this font on input line 135.
 
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/b/n/7'. Switching off
-(microtype)                protrusion for this font on input line 126.
+(microtype)                protrusion for this font on input line 135.
 
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 126.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 135.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 126.
-[34] [35]
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 135.
+[33] [34]
+ignored error: Infinite glue shrinkage found in box being split [35]
+ignored error: Infinite glue shrinkage found in box being split [36] [37]
+[38] [39] [40
+
+] [41]
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/10'. Switching off
-(microtype)                protrusion for this font on input line 214.
+(microtype)                protrusion for this font on input line 304.
 
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/b/n/10'. Switching off
-(microtype)                protrusion for this font on input line 214.
+(microtype)                protrusion for this font on input line 304.
 
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 214.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 304.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 214.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 304.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 214.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 304.
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/9'. Switching off
-(microtype)                protrusion for this font on input line 216.
+(microtype)                protrusion for this font on input line 306.
 
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/it/9'. Switching off
-(microtype)                protrusion for this font on input line 216.
+(microtype)                protrusion for this font on input line 306.
 
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 218.
-[36] [37] [38] [39] [40] [41] [42] [43] [44]
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 308.
+[42] [43] [44] [45] [46] [47] [48] [49]
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/10.83347'. Switching off
-(microtype)                protrusion for this font on input line 392.
+(microtype)                protrusion for this font on input line 482.
 
-LaTeX Font Info:    Calculating math sizes for size <10.83347> on input line 39
+LaTeX Font Info:    Calculating math sizes for size <10.83347> on input line 48
 2.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.83347> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 392.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 482.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8.01682> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 392.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 482.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6.50014> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 392.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 482.
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/8.01682'. Switching off
-(microtype)                protrusion for this font on input line 392.
+(microtype)                protrusion for this font on input line 482.
 
-[45] [46] (graphics/chapter3/threat_model_dfd.tex
+[50] [51] [52] (graphics/chapter3/threat_model_dfd.tex
 LaTeX Font Info:    Trying to load font information for T5+cmss on input line 4
 0.
 
@@ -2445,159 +2456,163 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/cmss/m/sl/7'. Switching off
 (microtype)                protrusion for this font on input line 88.
 
-) [47] [48] [49] [50] [51] [52]
-ignored error: Infinite glue shrinkage found in box being split [53]
-ignored error: Infinite glue shrinkage found in box being split [54] [55]
-[56] [57] [58] [59] [60
-
-] [61] [62] [63] [64] [65] [66] [67
-
-] [68]
+) [53] [54] [55] [56] [57] [58]
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/11'. Switching off
-(microtype)                protrusion for this font on input line 973.
+(microtype)                protrusion for this font on input line 657.
 
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/b/n/11'. Switching off
-(microtype)                protrusion for this font on input line 973.
+(microtype)                protrusion for this font on input line 657.
 
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 973.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 657.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 973.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 657.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8.14006> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 973.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 657.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6.60007> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 973.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 657.
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/n/9.5'. Switching off
-(microtype)                protrusion for this font on input line 974.
+(microtype)                protrusion for this font on input line 658.
 
-LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 974.
+LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 658.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9.5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 974.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 658.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.03004> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 974.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 658.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5.70006> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 974.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 658.
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/it/9.5'. Switching off
-(microtype)                protrusion for this font on input line 994.
+(microtype)                protrusion for this font on input line 678.
 
-[69] [70] [71] [72] [73] [74] [75] [76] [77] [78] [79] [80] [81]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1211.
-
+[59] [60] [61] [62] [63] [64] [65] [66] [67] [68] [69] [70]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 1211.
+(hyperref)                removing `math shift' on input line 895.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1211.
+(hyperref)                removing `superscript' on input line 895.
 
-[82] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92] [93] [94] [95] [96]
-[97] [98] [99] [100] [101]
-Underfull \hbox (badness 6526) in paragraph at lines 1572--1573
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 895.
+
+[71] [72] [73] [74] [75] [76
+
+] [77] [78] [79] [80] [81] [82] [83
+
+] [84] [85]
+[86] [87] [88] [89] [90] [91] [92] [93] [94] [95] [96] [97] [98
+
+] [99] [100]
+[101] [102] [103] [104] [105] [106
+
+] [107] [108] [109
+
+]
+Underfull \hbox (badness 6526) in paragraph at lines 1656--1657
 []\T5/ptm/b/n/13 (+20) Clean-copy re-execution: \T5/ptm/m/n/13 (+20) Phases 1--
 5 (in-ven-tory, har-mon-i-sa-tion, sam-pling,
  []
 
-[102] [103
+[110] [111] [112
 
-] [104] [105]) (chapters/main/Chapter4.tex [106]
+] [113] [114]) (chapters/main/Chapter4.tex [115]
 Chapter 4.
-[107
+[116
 
-] [108]
-<graphics/chapter4/partition_alpha0.5_seed0.png, id=2015, 787.743pt x 289.08pt>
+] [117]
+<graphics/chapter4/partition_alpha0.5_seed0.png, id=2134, 787.743pt x 289.08pt>
 
 File: graphics/chapter4/partition_alpha0.5_seed0.png Graphic file (type png)
 <use graphics/chapter4/partition_alpha0.5_seed0.png>
 Package pdftex.def Info: graphics/chapter4/partition_alpha0.5_seed0.png  used o
 n input line 32.
 (pdftex.def)             Requested size: 483.69687pt x 177.50745pt.
- [109
+ [118
 
- <./graphics/chapter4/partition_alpha0.5_seed0.png>] [110]
-[111]
-<graphics/chapter4/f1_by_config.png, id=2042, 867.24pt x 542.025pt>
+ <./graphics/chapter4/partition_alpha0.5_seed0.png>] [119]
+[120]
+<graphics/chapter4/f1_by_config.png, id=2162, 867.24pt x 542.025pt>
 File: graphics/chapter4/f1_by_config.png Graphic file (type png)
 <use graphics/chapter4/f1_by_config.png>
 Package pdftex.def Info: graphics/chapter4/f1_by_config.png  used on input line
  166.
 (pdftex.def)             Requested size: 483.69687pt x 302.31615pt.
-<graphics/chapter4/tstr_vs_eps.pdf, id=2044, 404.712pt x 260.17201pt>
+<graphics/chapter4/tstr_vs_eps.pdf, id=2164, 404.712pt x 260.17201pt>
 File: graphics/chapter4/tstr_vs_eps.pdf Graphic file (type pdf)
 <use graphics/chapter4/tstr_vs_eps.pdf>
 Package pdftex.def Info: graphics/chapter4/tstr_vs_eps.pdf  used on input line 
 175.
 (pdftex.def)             Requested size: 362.77264pt x 233.22366pt.
- [112] [113] [114 <./graphics/chapter4/f1_by_config.png>] [115 <./graphics/chap
-ter4/tstr_vs_eps.pdf>] [116
+ [121] [122] [123 <./graphics/chapter4/f1_by_config.png>] [124 <./graphics/chap
+ter4/tstr_vs_eps.pdf>] [125
 
 
-] [117] [118] [119] [120] [121]
-<graphics/chapter4/per_class_f1.pdf, id=2122, 433.62pt x 238.49101pt>
+] [126] [127] [128] [129] [130]
+<graphics/chapter4/per_class_f1.pdf, id=2241, 433.62pt x 238.49101pt>
 File: graphics/chapter4/per_class_f1.pdf Graphic file (type pdf)
 <use graphics/chapter4/per_class_f1.pdf>
 Package pdftex.def Info: graphics/chapter4/per_class_f1.pdf  used on input line
  376.
 (pdftex.def)             Requested size: 411.14528pt x 226.14304pt.
- [122] [123 <./graphics/chapter4/per_class_f1.pdf>] [124] [125]
-<graphics/chapter4/f1_vs_traffic.pdf, id=2168, 404.712pt x 310.761pt>
+ [131] [132 <./graphics/chapter4/per_class_f1.pdf>] [133] [134]
+<graphics/chapter4/f1_vs_traffic.pdf, id=2289, 404.712pt x 310.761pt>
 File: graphics/chapter4/f1_vs_traffic.pdf Graphic file (type pdf)
 <use graphics/chapter4/f1_vs_traffic.pdf>
 Package pdftex.def Info: graphics/chapter4/f1_vs_traffic.pdf  used on input lin
 e 446.
 (pdftex.def)             Requested size: 362.77264pt x 278.57272pt.
- [126 <./graphics/chapter4/f1_vs_traffic.pdf>]
-<graphics/chapter4/eps_by_honest.pdf, id=2184, 404.712pt x 238.49101pt>
+ [135 <./graphics/chapter4/f1_vs_traffic.pdf>]
+<graphics/chapter4/eps_by_honest.pdf, id=2304, 404.712pt x 238.49101pt>
 File: graphics/chapter4/eps_by_honest.pdf Graphic file (type pdf)
 <use graphics/chapter4/eps_by_honest.pdf>
 Package pdftex.def Info: graphics/chapter4/eps_by_honest.pdf  used on input lin
 e 475.
 (pdftex.def)             Requested size: 362.77264pt x 213.78838pt.
- [127] [128 <./graphics/chapter4/eps_by_honest.pdf>]
-<graphics/chapter4/mia_tables.pdf, id=2222, 404.712pt x 180.675pt>
+ [136] [137 <./graphics/chapter4/eps_by_honest.pdf>]
+<graphics/chapter4/mia_tables.pdf, id=2343, 404.712pt x 180.675pt>
 File: graphics/chapter4/mia_tables.pdf Graphic file (type pdf)
 <use graphics/chapter4/mia_tables.pdf>
 Package pdftex.def Info: graphics/chapter4/mia_tables.pdf  used on input line 5
 34.
 (pdftex.def)             Requested size: 362.77264pt x 161.96088pt.
- [129]
-[130 <./graphics/chapter4/mia_tables.pdf>]
+ [138]
+[139 <./graphics/chapter4/mia_tables.pdf>]
 Underfull \hbox (badness 2941) in paragraph at lines 594--594
 []\T5/ptm/b/n/13 (+20) Summary. \T5/ptm/m/n/13 (+20) This sub-sec-tion de-rives
  a con-fig-u-ra-tion guide from the mea-sured
  []
 
-[131] [132] [133] [134] [135]
-<graphics/chapter4/mg_select_bins.pdf, id=2308, 520.34402pt x 390.25798pt>
+[140] [141] [142] [143] [144]
+<graphics/chapter4/mg_select_bins.pdf, id=2429, 520.34402pt x 390.25798pt>
 File: graphics/chapter4/mg_select_bins.pdf Graphic file (type pdf)
 <use graphics/chapter4/mg_select_bins.pdf>
 Package pdftex.def Info: graphics/chapter4/mg_select_bins.pdf  used on input li
 ne 700.
 (pdftex.def)             Requested size: 483.69687pt x 362.79324pt.
- [136] [137 <./graphics/chapter4/mg_select_bins.pdf>]
+ [145] [146 <./graphics/chapter4/mg_select_bins.pdf>]
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/ptm/m/it/10.83347'. Switching off
 (microtype)                protrusion for this font on input line 741.
 
-[138]
-ignored error: Infinite glue shrinkage found in box being split [139] [140]
-[141] [142] [143]
-ignored error: Infinite glue shrinkage found in box being split [144]
-ignored error: Infinite glue shrinkage found in box being split [145]
-ignored error: Infinite glue shrinkage found in box being split [146] [147]
-[148]) (chapters/main/Chapter5.tex [149]
+[147]
+ignored error: Infinite glue shrinkage found in box being split [148] [149]
+[150] [151] [152] [153]
+ignored error: Infinite glue shrinkage found in box being split [154]
+ignored error: Infinite glue shrinkage found in box being split [155]
+ignored error: Infinite glue shrinkage found in box being split [156] [157]
+[158]) (chapters/main/Chapter5.tex [159]
 Chapter 5.
-[150
+[160
 
 ]
 
@@ -2606,18 +2621,19 @@ LaTeX Warning: Float too large for page by 29.32387pt on input line 36.
 
 LaTeX Warning: Float too large for page by 4.83107pt on input line 78.
 
-[151] [152] [153] [154] [155] [156]
-ignored error: Infinite glue shrinkage found in box being split [157]
-ignored error: Infinite glue shrinkage found in box being split [158])
-(chapters/main/Chapter6.tex [159]
+[161] [162] [163] [164] [165] [166]
+ignored error: Infinite glue shrinkage found in box being split [167]
+ignored error: Infinite glue shrinkage found in box being split [168]
+ignored error: Infinite glue shrinkage found in box being split [169])
+(chapters/main/Chapter6.tex [170]
 Chapter 6.
-[160
+[171
 
-] [161] [162
+] [172] [173
 
-]) (chapters/back/apendixA.tex [163]
+]) (chapters/back/apendixA.tex [174]
 Appendix A.
-(chapters/back/scorecard_table.tex [164
+(chapters/back/scorecard_table.tex [175
 
 ]
 
@@ -2637,31 +2653,38 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6.41342> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 6.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5.20009> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 6.
-[165
+[176
 
-] [166] [167])
+] [177] [178])
 Appendix B.
 (chapters/back/eps_honest_table.tex
-ignored error: Infinite glue shrinkage found in box being split [168
+ignored error: Infinite glue shrinkage found in box being split [179
 
 
-]) [169]
+]) [180]
 Appendix C.
-[170
+[181
 
-] [171]
+] [182]
 Appendix D.
-[172
+[183
 
-] [173]
-ignored error: Infinite glue shrinkage found in box being split [174] [175]
-ignored error: Infinite glue shrinkage found in box being split [176]
-ignored error: Infinite glue shrinkage found in box being split [177] [178]
-[179]
+] [184]
+ignored error: Infinite glue shrinkage found in box being split [185] [186]
+ignored error: Infinite glue shrinkage found in box being split [187]
+ignored error: Infinite glue shrinkage found in box being split [188] [189]
+[190]
 Appendix E.
-[180
+[191
 
-] [181]) (main.bbl [182]
+] [192] [193]
+Appendix F.
+ignored error: Infinite glue shrinkage found in box being split [194
+
+]
+ignored error: Infinite glue shrinkage found in box being split [195]
+ignored error: Infinite glue shrinkage found in box being split [196])
+(main.bbl [197]
 Underfull \hbox (badness 5878) in paragraph at lines 31--35
 []\T5/ptm/m/n/13 (+20) A. Ala-tram, L. F. Sikos, M. John-stone, P. Szewczyk, an
 d J. J. Kang,
@@ -2673,27 +2696,27 @@ Underfull \hbox (badness 4013) in paragraph at lines 43--48
 A. y Ar-cas,
  []
 
-[183
+[198
 
-] [184]
+] [199]
 Underfull \hbox (badness 1412) in paragraph at lines 196--200
 []\T5/ptm/m/n/13 (+20) D. Hamouda, M. A. Fer-rag, N. Ben-hamida, H. Seridi, and
  M. C. Ghanem,
  []
 
-[185]
+[200]
 Underfull \hbox (badness 1292) in paragraph at lines 252--256
 []\T5/ptm/m/n/13 (+20) Z. Jiang, W. Wang, and R. Chen, ``Dordis: Ef-fi-cient fe
 d-er-ated learn-ing with
  []
 
-[186]
+[201]
 Underfull \hbox (badness 1205) in paragraph at lines 277--280
 []\T5/ptm/m/n/13 (+20) J. Nakay-iza and J. H. Park, ``PureFL: Trust-weighted fe
 d-er-ated learn-ing with
  []
 
-[187] [188] [189] [190] [191] [192] [193] [194]) [195
+[202] [203] [204] [205] [206] [207] [208] [209]) [210
 runsystem(makeindex -s "kpsewhich:majorissue:Sofar,youhavenotcheckedforMiKTeXup
 dates."\main.ist -t "kpsewhich:majorissue:Sofar,youhavenotcheckedforMiKTeXupdat
 es."\main.glg -o "kpsewhich:majorissue:Sofar,youhavenotcheckedforMiKTeXupdates.
@@ -2723,14 +2746,14 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: EFA759E8E78FD4D37AAA7C6A3C8D6737;17780.
+(rerunfilecheck)             Checksum: 608043B2D0CEF41B6DAA458F22DCAB57;18237.
  ) 
 Here is how much of TeX's memory you used:
- 49021 strings out of 469789
- 918053 string characters out of 5472184
- 1668857 words of memory out of 5000000
- 75692 multiletter control sequences out of 15000+600000
- 919327 words of font info for 699 fonts, out of 8000000 for 9000
+ 49066 strings out of 469789
+ 918562 string characters out of 5472184
+ 1672905 words of memory out of 5000000
+ 75708 multiletter control sequences out of 15000+600000
+ 919777 words of font info for 702 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  123i,19n,121p,2698b,1487s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <E:/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><E:/MiKTeX/fonts/type1/p
@@ -2744,9 +2767,9 @@ ts/type1/urw/times/utmri8a.pfb><E:/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb><
 E:/MiKTeX/fonts/type1/urw/zapfding/uzdr.pfb><E:/MiKTeX/fonts/type1/vntex/vnr/vn
 ss8.pfb><E:/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb><E:/MiKTeX/fonts/type1/vn
 tex/vnr/vnssi8.pfb>
-Output written on main.pdf (214 pages, 1519391 bytes).
+Output written on main.pdf (230 pages, 1578468 bytes).
 PDF statistics:
- 3087 PDF objects out of 3580 (max. 8388607)
- 545 named destinations out of 1000 (max. 500000)
- 135000 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 3286 PDF objects out of 3580 (max. 8388607)
+ 568 named destinations out of 1000 (max. 500000)
+ 135032 words of extra memory for PDF output out of 154059 (max. 10000000)
 

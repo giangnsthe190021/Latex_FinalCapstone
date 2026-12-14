@@ -2,19 +2,20 @@
 \addvspace {10pt}
 \addvspace {10pt}
 \addvspace {10pt}
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Overall research workflow of PP-FedData.}}{34}{figure.caption.14}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces System architecture with both generator routes.}}{37}{figure.caption.16}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Data-flow diagram and threat model of FedDP-Marginal.}}{48}{figure.caption.19}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Three-release protocol of FedDP-Marginal.}}{70}{figure.caption.32}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Overall research workflow of PP-FedData.}}{35}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces System architecture with both generator routes.}}{43}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Data-flow diagram and threat model of FedDP-Marginal.}}{54}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Three-release protocol of FedDP-Marginal.}}{59}{figure.caption.24}%
 \addvspace {10pt}
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Non-IID partition of the training rows over the five gateways (Dirichlet $\alpha = 0.5$, seed 0). Each cell gives the number of rows of a sub-class at a gateway; the colour gives the share of that sub-class held by the gateway.}}{109}{figure.caption.40}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Test macro-F1 by configuration and classifier. Upper row: real plus synthetic data (TAug) and the real-data references. Lower row: synthetic data only (TSTR), with the B0 level as a dashed line. MG-$\varepsilon $ denotes the main FedDP-Marginal configurations.}}{114}{figure.caption.46}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces TSTR macro-F1 against the privacy budget $\varepsilon $ for the main routes (mean over three seeds, with the seed standard deviation), with the reference levels on pooled real data. At each budget the CVAE curve takes the route chosen on validation (M1-eps1, M3o-eps5, M1o-eps10); the points at $\varepsilon = \infty $ are MGs-nodp and B3.}}{115}{figure.caption.47}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Test F1 per class for the real-data reference, the CVAE without DP, and the two generator routes at $\varepsilon = 5$.}}{123}{figure.caption.53}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces TSTR macro-F1 against the total traffic of a run. Filled markers belong to the Pareto front.}}{126}{figure.caption.56}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Effective $\varepsilon $ as a function of the number of honest gateways $h$, for $K = 5$ and calibration at $t = K$.}}{128}{figure.caption.58}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Calibrated membership inference AUC on the released tables, with the 95\% bootstrap interval, against the chance level and the heuristic detection threshold.}}{130}{figure.caption.61}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Validation macro-F1 in the last sweep of the fine bins (left) and the coarse bins (right) of each search at $\varepsilon = 1$, with the other settings as at that step (18 seeds; bars: one standard error). Circles: central selection; squares: federated selection, whose values are the estimates from the noisy confusion matrices that it reads. Rings mark the value chosen in that sweep by the one-standard-error rule, dashed lines the best mean minus one standard error, and the dotted line, marked current, the bins of the main configuration MGs-eps1.}}{137}{figure.caption.67}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Non-IID partition of the training rows over the five gateways (Dirichlet $\alpha = 0.5$, seed 0). Each cell gives the number of rows of a sub-class at a gateway; the colour gives the share of that sub-class held by the gateway.}}{118}{figure.caption.41}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Test macro-F1 by configuration and classifier. Upper row: real plus synthetic data (TAug) and the real-data references. Lower row: synthetic data only (TSTR), with the B0 level as a dashed line. MG-$\varepsilon $ denotes the main FedDP-Marginal configurations. Colours give the protection: grey, real data; blue, a generator without DP or SecAgg$^+$; orange, DP only; green, SecAgg$^+$ only; purple, DP with SecAgg$^+$.}}{123}{figure.caption.47}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces TSTR macro-F1 against the privacy budget $\varepsilon $ for the main routes (mean over three seeds, with the seed standard deviation), with the reference levels on pooled real data. At each budget the CVAE curve takes the route chosen on validation (M1-eps1, M3o-eps5, M1o-eps10); the points at $\varepsilon = \infty $ are MGs-nodp and B3.}}{124}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Test F1 per class for the real-data reference, the CVAE without DP, and the two generator routes at $\varepsilon = 5$.}}{132}{figure.caption.54}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces TSTR macro-F1 against the total traffic of a run. Filled markers belong to the Pareto front.}}{135}{figure.caption.57}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Effective $\varepsilon $ as a function of the number of honest gateways $h$, for $K = 5$ and calibration at $t = K$.}}{137}{figure.caption.59}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Calibrated membership inference AUC on the released tables, with the 95\% bootstrap interval, against the chance level and the heuristic detection threshold.}}{139}{figure.caption.62}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Validation macro-F1 in the last sweep of the fine bins (left) and the coarse bins (right) of each search at $\varepsilon = 1$, with the other settings as at that step (18 seeds; bars: one standard error). Circles: central selection; squares: federated selection, whose values are the estimates from the noisy confusion matrices that it reads. Rings mark the value chosen in that sweep by the one-standard-error rule, dashed lines the best mean minus one standard error, and the dotted line, marked current, the bins of the main configuration MGs-eps1.}}{146}{figure.caption.68}%
+\addvspace {10pt}
 \addvspace {10pt}
 \addvspace {10pt}
 \addvspace {10pt}
