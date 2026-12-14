@@ -1,7 +1,56 @@
-# LaTeX build artifacts
+# The repository holds what is needed to build the thesis:
+#   main.tex, FPTthesis.cls, chapters/, graphics/ (figures in use), references/,
+#   the scripts that regenerate figures and tables (scripts/, analysis/, Model/threat_model/),
+#   and main.pdf, kept on purpose so the latest build can be read on GitHub.
+
+# ---- LaTeX build artifacts (main.pdf is NOT ignored)
+*.aux
+*.log
+*.bbl
+*.blg
+*.toc
+*.lof
+*.lot
+*.lol
+*.out
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.xdy
+*.bcf
+*.run.xml
 *.fdb_latexmk
 *.fls
 *.synctex.gz
 *.synctex(busy)
-*.out
-*.toc
+*.nav
+*.snm
+
+# ---- Working folders not used by the thesis build
+ban_nhap/
+defense_slides/
+overview_diagram/
+huong_dan/
+
+# ---- Slides, scripts and office documents (not part of the thesis)
+*.pptx
+*.docx
+*.doc
+PPFedData_Slides.pdf
+scripts/make_slides.py
+scripts/make_script_docx.py
+
+# ---- Template example figures not used by any chapter
+graphics/chapter1/
+graphics/chapter2/
+
+# ---- Python and OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
