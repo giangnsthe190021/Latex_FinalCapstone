@@ -173,7 +173,7 @@ The model states nine assumptions. They repeat the setting of Section~\ref{subse
     \item \textbf{Authenticated links:} the links between the gateways and the server are authenticated; a deployment also encrypts them (TLS), which the simulation does not exercise.
     \item \textbf{Collusion:} if $T_{\text{recon}}$ or more gateways hand their secret shares to the server, it can unmask one gateway's vector, which carries only that gateway's noise share; $\varepsilon$ is reported for every number of honest gateways (AV1, AV2).
     \item \textbf{Out of scope (O1), malicious gateways:} data or model poisoning and Byzantine behaviour by gateways are not analysed.
-    \item \textbf{Out of scope (O2), malicious server:} a server that deviates from the protocol (for example sends different cut-points to different gateways, or excludes honest gateways) or forges messages is not analysed; SecAgg$^+$ is used in its semi-honest setting.
+    \item \textbf{Out of scope (O2), malicious server:} a server that deviates from the protocol (for example sends different cut-points to different gateways, or excludes honest gateways) or forges messages is not analysed; SecAgg$^+$ is used in its honest-but-curious setting.
     \item \textbf{Out of scope (O3), side channels:} timing and message sizes on the links are not analysed.
     \item \textbf{Out of scope (O4), availability:} network latency, dropouts and denial of service are not tested.
 \end{itemize}
@@ -191,7 +191,7 @@ A finding is attached to an element when the condition of its threat holds on th
 \toprule
 \textbf{Code} & \textbf{Condition in the threat library} & \textbf{Elements} & \textbf{Source in the code} \\
 \midrule
-AV1 & A process adds a gateway's noise share (\texttt{addsNoise}) & P1 & \texttt{fl/mg\_app.py}: each client adds its noise share before masking \\
+AV1 & A process adds a gateway's noise share (\texttt{addsNoise}) & P1 & \texttt{fl/mg\_app.py}: each gateway adds its noise share before masking \\
 AV2 & A flow carries one gateway's vector to a process of the server (\texttt{perClientVector} and \texttt{sink.serverSide}) & DF1, DF3, DF5 & \texttt{fl/mg\_app.py}: the uplink of the three releases through SecAgg$^+$ \\
 AV3 & A flow uses the federation channel (\texttt{federationChannel}) & DF0--DF5 & \texttt{fl/mg\_app.py}: the messages between the server and the gateways, uplink and round configuration \\
 AV4 & A flow releases the synthetic data (\texttt{release}) & DF7 & \texttt{eval/privacy.py} and \texttt{mia\_marginal.py}: the membership attacks on the synthetic data and on the released tables \\

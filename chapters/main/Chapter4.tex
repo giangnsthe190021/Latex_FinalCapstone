@@ -25,7 +25,7 @@ Section~\ref{sec:res_data} presents the data as they were used, the leakage chec
 \subsection{The Data as Used}
 The dataset holds 39,000,601 packets (Table~\ref{tab:dataset_composition}), of which 130,500 are sampled into the training, validation and test splits under the quotas of Table~\ref{tab:quota}. The real test split comes from 11 capture groups and 20,485 TCP streams. The training split has 77,106 TCP streams and 147 capture groups, so a stream contributes 1.15 rows on average, while one capture contributes up to 1,277 rows. No TCP stream appears in more than one split.
 
-Figure~\ref{fig:res_partition} shows the non-IID partition of the first seed. With Dirichlet $\alpha = 0.5$, the five gateways hold between 3,666 and 33,618 rows in this seed, and over the three seeds the client sizes range from 2,862 to 69,578 rows. Several gateways hold almost no rows of some rare sub-classes. Client 1, for example, has no SYN\_DoS row. This is the situation the federation is meant to address.
+Figure~\ref{fig:res_partition} shows the non-IID partition of the first seed. With Dirichlet $\alpha = 0.5$, the five gateways hold between 3,666 and 33,618 rows in this seed, and over the three seeds the gateway row counts range from 2,862 to 69,578 rows. Several gateways hold almost no rows of some rare sub-classes. Gateway 1, for example, has no SYN\_DoS row. This is the situation the federation is meant to address.
 
 \begin{figure}[htbp]
 \centering
@@ -232,21 +232,21 @@ MGl-eps10 & $+0.0011$ $[-0.0000, +0.0022]$ & no effect & $+0.0256$ $[+0.0232, +0
 TAug with the CVAE (B2 centralised, B3 federated) against class weights and SMOTE gives six comparisons, and all six are worse, with a macro-F1 difference between $-0.1177$ and $-0.0471$ and a rare-class recall difference between $-0.167$ and $-0.068$. When real data can be pooled, the two simple methods are the better choice in this study.
 
 \subsubsection*{What Federation Costs a Non-Private CVAE}
-Moving from the centralised CVAE (B2) to five non-IID clients (B3) costs $+0.0257$ $[+0.0225, +0.0291]$ of macro-F1 under TSTR with the RF, which is a relative loss of 6.1\%. Under TSTR with the MLP the cost is $+0.0129$ (3.0\%), and under TAug with the MLP it is $+0.0181$ (4.8\%). TAug with the RF shows no effect ($+0.0001$).
+Moving from the centralised CVAE (B2) to five non-IID gateways (B3) costs $+0.0257$ $[+0.0225, +0.0291]$ of macro-F1 under TSTR with the RF, which is a relative loss of 6.1\%. Under TSTR with the MLP the cost is $+0.0129$ (3.0\%), and under TAug with the MLP it is $+0.0181$ (4.8\%). TAug with the RF shows no effect ($+0.0001$).
 
 \subsubsection*{Local Augmentation at Each Gateway}
-Table~\ref{tab:res_local_aug} shows the setting where synthetic rows give the most. A gateway that has seen little of some classes trains its own RF and receives synthetic rows of the classes it holds fewer than 5,000 rows of. The mean macro-F1 of the 15 client models rises from $0.384 \pm 0.055$ to $0.423$, $0.426$ and $0.427$ with the main FedDP-Marginal configurations. Those are gains of $+0.039$, $+0.042$ and $+0.043$, with 11, 13 and 13 of the 15 client models gaining. Losses are at most 0.005 and gains reach 0.139.
+Table~\ref{tab:res_local_aug} shows the setting where synthetic rows give the most. A gateway that has seen little of some classes trains its own RF and receives synthetic rows of the classes it holds fewer than 5,000 rows of. The mean macro-F1 of the 15 gateway models rises from $0.384 \pm 0.055$ to $0.423$, $0.426$ and $0.427$ with the main FedDP-Marginal configurations. Those are gains of $+0.039$, $+0.042$ and $+0.043$, with 11, 13 and 13 of the 15 gateway models gaining. Losses are at most 0.005 and gains reach 0.139.
 
-The lower part of the table gives the comparison that local augmentation must also beat: an RF trained on the synthetic rows alone (5,000 per class), one model per seed, the same for every client of that seed, so its spread reflects only the seeds. At $\varepsilon = 1$, augmentation is better (0.423 against 0.365). At $\varepsilon = 5$ the two are close (0.426 against 0.427), and at $\varepsilon = 10$ the synthetic rows alone score higher (0.446 against 0.427), with a higher rare-class recall. Augmentation therefore improves on local training alone, but it is not shown to be the best use of the generator at a gateway: synthetic-only training is a competitive option. These are means over the 15 client models; no paired comparison between the two arms was computed. The values come from the local follow-up protocol and do not replace the TSTR values of Table~\ref{tab:res_scorecard}.
+The lower part of the table gives the comparison that local augmentation must also beat: an RF trained on the synthetic rows alone (5,000 per class), one model per seed, the same for every gateway of that seed, so its spread reflects only the seeds. At $\varepsilon = 1$, augmentation is better (0.423 against 0.365). At $\varepsilon = 5$ the two are close (0.426 against 0.427), and at $\varepsilon = 10$ the synthetic rows alone score higher (0.446 against 0.427), with a higher rare-class recall. Augmentation therefore improves on local training alone, but it is not shown to be the best use of the generator at a gateway: synthetic-only training is a competitive option. These are means over the 15 gateway models; no paired comparison between the two arms was computed. The values come from the local follow-up protocol and do not replace the TSTR values of Table~\ref{tab:res_scorecard}.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Local augmentation at each gateway, and synthetic rows alone (RF, 15 client models over 5 clients and 3 seeds, mean $\pm$ standard deviation)}
+\caption{Local augmentation at each gateway, and synthetic rows alone (RF, 15 gateway models over 5 gateways and 3 seeds, mean $\pm$ standard deviation)}
 \label{tab:res_local_aug}
 \begin{tabularx}{\textwidth}{Xcccc}
 \toprule
-\textbf{Training data of a client} & \textbf{Macro-F1} & \textbf{Rare recall} & \textbf{Gain over local} & \textbf{Clients better} \\
+\textbf{Training data of a gateway} & \textbf{Macro-F1} & \textbf{Rare recall} & \textbf{Gain over local} & \textbf{Gateways better} \\
 \midrule
 \multicolumn{5}{l}{\emph{Local rows, alone or with synthetic rows}} \\
 Local real rows only & $0.384 \pm 0.055$ & 0.297 & n/a & n/a \\
@@ -258,7 +258,7 @@ Local + MG-eps5 & $0.426 \pm 0.044$ & 0.311 & $+0.042$ & 13 / 15 \\
 Local + MG-eps10 & $0.427 \pm 0.043$ & 0.313 & $+0.043$ & 13 / 15 \\
 Local + MGl-eps5 & $0.422 \pm 0.044$ & 0.307 & $+0.038$ & 12 / 15 \\
 \midrule
-\multicolumn{5}{l}{\emph{Synthetic rows only (same model for every client of a seed)}} \\
+\multicolumn{5}{l}{\emph{Synthetic rows only (same model for every gateway of a seed)}} \\
 B3 only & $0.399 \pm 0.010$ & 0.361 & $+0.015$ & 9 / 15 \\
 M2 only & $0.400 \pm 0.006$ & 0.363 & $+0.016$ & 9 / 15 \\
 M1o-eps5 only & $0.226 \pm 0.017$ & 0.100 & $-0.158$ & 0 / 15 \\
@@ -274,7 +274,7 @@ MGl-eps5 only & $0.387 \pm 0.006$ & 0.265 & $+0.003$ & 8 / 15 \\
 Class-probability weights chosen on validation, and the use of all 20,000 synthetic rows per class, act on the classifier and leave the generator unchanged. Their effect depends on the generator. For MG-eps1, the RF rises from 0.365 to 0.406 and the rare-class recall from 0.235 to 0.311; the MLP rises from 0.344 to 0.414 with both options. For MG-eps5 and MG-eps10, the changes are small and mixed in sign. The weights correct the tendency of an IDS trained on synthetic rows to predict NORMAL too often. They need labelled real validation data, and they must be chosen again for another class mix, so they are reported as an option only.
 
 \subsubsection*{The Alternative of Training the Detector Directly}
-A federation that needs only a detector can train the classifier itself by FedAvg, with no generator. Table~\ref{tab:res_direct} compares this route with the generators at the same protection. With the first group of settings (DP at each client), the direct MLP is above the CVAE route under DP. With distributed DP, where the noise is split over the gateways as in FedDP-Marginal, the direct MLP (DP-FedSGD) shows no effect against the framework at $\varepsilon = 1$ and is below it at $\varepsilon = 5$ and $\varepsilon = 10$. The two groups of rows use different direct recipes, so they are not merged into one statement. Without any protection, the outcome depends on the recipe and the metric: the plain FedAvg MLP shows no effect against the CVAE route, while the DP-FedSGD recipe run without noise has a higher macro-F1 than FedDP-Marginal without DP but a lower rare-class recall.
+A federation that needs only a detector can train the classifier itself by FedAvg, with no generator. Table~\ref{tab:res_direct} compares this route with the generators at the same protection. With the first group of settings (DP at each gateway), the direct MLP is above the CVAE route under DP. With distributed DP, where the noise is split over the gateways as in FedDP-Marginal, the direct MLP (DP-FedSGD) shows no effect against the framework at $\varepsilon = 1$ and is below it at $\varepsilon = 5$ and $\varepsilon = 10$. The two groups of rows use different direct recipes, so they are not merged into one statement. Without any protection, the outcome depends on the recipe and the metric: the plain FedAvg MLP shows no effect against the CVAE route, while the DP-FedSGD recipe run without noise has a higher macro-F1 than FedDP-Marginal without DP but a lower rare-class recall.
 
 \begin{table}[htbp]
 \centering
@@ -289,9 +289,9 @@ A federation that needs only a detector can train the classifier itself by FedAv
 \multicolumn{5}{l}{\emph{Against the CVAE route}} \\
 No protection & $0.425 \pm 0.026$ & 0.413 & $+0.012$ $[+0.008, +0.015]$ & no effect \\
 SecAgg$^+$ (numerical emulation) & $0.416 \pm 0.021$ & 0.419 & $-0.003$ $[-0.006, +0.000]$ & no effect \\
-DP at each client, $\varepsilon = 1$ & $0.245 \pm 0.008$ & 0.176 & $+0.069$ $[+0.066, +0.073]$ & better \\
-DP at each client, $\varepsilon = 5$ & $0.276 \pm 0.022$ & 0.178 & $+0.098$ $[+0.093, +0.102]$ & better \\
-DP at each client, $\varepsilon = 10$ & $0.290 \pm 0.024$ & 0.189 & $+0.101$ $[+0.097, +0.106]$ & better \\
+DP at each gateway, $\varepsilon = 1$ & $0.245 \pm 0.008$ & 0.176 & $+0.069$ $[+0.066, +0.073]$ & better \\
+DP at each gateway, $\varepsilon = 5$ & $0.276 \pm 0.022$ & 0.178 & $+0.098$ $[+0.093, +0.102]$ & better \\
+DP at each gateway, $\varepsilon = 10$ & $0.290 \pm 0.024$ & 0.189 & $+0.101$ $[+0.097, +0.106]$ & better \\
 \midrule
 \multicolumn{5}{l}{\emph{Against FedDP-Marginal, noise split over the gateways in both routes}} \\
 DP-FedSGD recipe, no noise & $0.467 \pm 0.008$ & 0.459 & $+0.008$ $[+0.004, +0.012]$ & better \\
@@ -302,7 +302,7 @@ DP-FedSGD, $\varepsilon = 10$ & $0.389 \pm 0.011$ & 0.433 & $-0.043$ $[-0.047, -
 \end{tabularx}
 \end{table}
 
-The two routes cost very different amounts of communication. DP-FedSGD needs 2,593 model rounds and about 7.7\,GB in total over the clients (an estimate from the bytes per parameter measured for M2), against three rounds and 0.48 to 0.53\,MB for FedDP-Marginal. Its epsilon with a single honest gateway grows to 3.1, 58.6 and 142.0, against 2.4, 14.2 and 33.1 for FedDP-Marginal. Without noise, the same recipe reaches $0.467 \pm 0.008$, against $0.459$ for FedDP-Marginal without DP. That difference of $+0.008$ $[+0.004, +0.012]$ passes the rule, but the rare-class recall moves the other way, $0.327$ against $0.367$ ($-0.040$ $[-0.045, -0.036]$, also passing the rule). Federated SMOTE, with no generator and no protection, reaches $0.445 \pm 0.016$.
+The two routes cost very different amounts of communication. DP-FedSGD needs 2,593 model rounds and about 7.7\,GB in total over the gateways (an estimate from the bytes per parameter measured for M2), against three rounds and 0.48 to 0.53\,MB for FedDP-Marginal. Its $\varepsilon$ with a single honest gateway grows to 3.1, 58.6 and 142.0, against 2.4, 14.2 and 33.1 for FedDP-Marginal. Without noise, the same recipe reaches $0.467 \pm 0.008$, against $0.459$ for FedDP-Marginal without DP. That difference of $+0.008$ $[+0.004, +0.012]$ passes the rule, but the rare-class recall moves the other way, $0.327$ against $0.367$ ($-0.040$ $[-0.045, -0.036]$, also passing the rule). Federated SMOTE, with no generator and no protection, reaches $0.445 \pm 0.016$.
 
 
 \subsection{RQ2: FedDP-Marginal Against the Federated CVAE}\label{subsec:res_rq2}
@@ -383,7 +383,7 @@ MGs-nodp & 0.585 & 0.485 & 0.379 & 0.429 & 0.432 & 0.440 \\
 \subsubsection*{Fidelity}
 Table~\ref{tab:res_fidelity} gives the fidelity measures. FedDP-Marginal is closer to the real numeric marginals than the CVAE with DP at the same budget: the Wasserstein distance at $\varepsilon = 5$ is 0.037 against 0.194, and at $\varepsilon = 10$ it is 0.049 against 0.176. The distance at $\varepsilon = 5$ is below the one at $\varepsilon = 10$; the two main configurations are not the same variant (MGr with fusion and 16 bins at $\varepsilon = 5$, MGs with 8 bins at $\varepsilon = 10$), so the two values are not points on one curve.
 
-No generator produces rows that a classifier cannot tell from real ones. The C2ST AUC, computed between the real training rows and the synthetic rows (Table~\ref{tab:metric_data}), is between 0.9995 and 1.0000 in every row, DP or not, deep or marginal. It measures how easily the two sets are told apart; it is neither an IDS score nor a membership-inference result. Utility for a detector therefore does not imply that the rows look real.
+No generator produces rows that a classifier cannot tell from real ones. The C2ST AUC, computed between the real training rows and the synthetic rows (Table~\ref{tab:metric_data}), is between 0.9995 and 1.0000 in every row, DP or not, deep or marginal. It measures how easily the two sets are told apart; it is neither an IDS score nor a membership inference result. Utility for a detector therefore does not imply that the rows look real.
 
 \begin{table}[htbp]
 \centering
@@ -437,7 +437,7 @@ MGs-nodp / MGp-nodp & 21.6 s vs 20.4 s (run) & 0.158 vs 0.114 MB & 1.06, 1.39 \\
 \end{tabularx}
 \end{table}
 
-DP-SGD is the expensive part of the CVAE route. In the controlled benchmark of one client-sized dataset with the same model and batch size, a DP-SGD epoch takes 5.77 times as long as a plain epoch. The observed median time per round of M1 (3.76\,s) against B3 (1.95\,s), a ratio of 1.93, compares two configurations whose settings differ, so it is a configuration-level ratio and not the isolated cost of DP-SGD.
+DP-SGD is the expensive part of the CVAE route. In the controlled benchmark of one dataset the size of a gateway's data with the same model and batch size, a DP-SGD epoch takes 5.77 times as long as a plain epoch. The observed median time per round of M1 (3.76\,s) against B3 (1.95\,s), a ratio of 1.93, compares two configurations whose settings differ, so it is a configuration-level ratio and not the isolated cost of DP-SGD.
 
 All traffic figures are protocol byte counts summed over the uploads and downloads of the whole federation, not the uplink or downlink budget of one gateway, and they do not measure latency, energy or congestion on a constrained link. For the three matched comparisons of Table~\ref{tab:res_rq2}, FedDP-Marginal sends 0.53, 0.51 and 0.48\,MB per run (MGs-eps1, MGr-eps5, MGs-eps10) against 16.9, 13.6 and 72.4\,MB for M1-eps1, M3o-eps5 and M1o-eps10, that is 32, 27 and 152 times less. Over all configurations, FedDP-Marginal stays at or below 1.33\,MB per run (the largest value is a capture-level configuration, MGs-cap25-eps1), while the CVAE routes take from 8.4\,MB (M1o-eps5) to 191\,MB (M2, without DP). Figure~\ref{fig:res_traffic} shows the trade-off between total traffic and detection.
 
@@ -468,7 +468,7 @@ $\boldsymbol{\varepsilon}$ & \textbf{Packet} & \textbf{TCP stream} & \textbf{Cap
 \end{table}
 
 \subsubsection*{Honest Gateways}
-With distributed noise, the guarantee holds only if enough gateways add their share. Figure~\ref{fig:res_honest} draws the effective $\varepsilon$ as a function of the number of honest gateways. It grows from 5 to 14.2 at the MGr-eps5 setting when one gateway alone remains honest. The trend worsens with more clients: at $\varepsilon = 5$ with one honest gateway, the value is 25.4 for $K = 10$ and 49.9 for $K = 20$.
+With distributed noise, the guarantee holds only if enough gateways add their share. Figure~\ref{fig:res_honest} draws the effective $\varepsilon$ as a function of the number of honest gateways. It grows from 5 to 14.2 at the MGr-eps5 setting when one gateway alone remains honest. The trend worsens with more gateways: at $\varepsilon = 5$ with one honest gateway, the value is 25.4 for $K = 10$ and 49.9 for $K = 20$.
 
 \begin{figure}[htbp]
 \centering
@@ -532,12 +532,12 @@ $\varepsilon = 1$ (MGs-eps1) & $0.515$ $[0.510, 0.520]$ & 1.14\% & $0.059$ $[0.0
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{graphics/chapter4/mia_tables.pdf}
-\caption{Calibrated membership-inference AUC on the released tables, with the 95\% bootstrap interval, against the chance level and the heuristic detection threshold.}
+\caption{Calibrated membership inference AUC on the released tables, with the 95\% bootstrap interval, against the chance level and the heuristic detection threshold.}
 \label{fig:res_mia}
 \end{figure}
 
 \subsubsection*{Robustness and Sensitivity}\label{subsec:res_robustness}
-Table~\ref{tab:res_robustness} reports the branches of Table~\ref{tab:robustness_branches}. Because the distributed variant releases only sums over the clients, its tables do not depend on how the rows are spread: at $\alpha = 0.1$ and $\alpha = 10$, the macro-F1 is the same, 0.398. Its $\varepsilon$ with one honest gateway grows with $K$, while its macro-F1 stays between 0.400 and 0.415. The local variant, which pays the sum of $K$ noises, loses utility as $K$ grows.
+Table~\ref{tab:res_robustness} reports the branches of Table~\ref{tab:robustness_branches}. Because the distributed variant releases only sums over the gateways, its tables do not depend on how the rows are spread: at $\alpha = 0.1$ and $\alpha = 10$, the macro-F1 is the same, 0.398. Its $\varepsilon$ with one honest gateway grows with $K$, while its macro-F1 stays between 0.400 and 0.415. The local variant, which pays the sum of $K$ noises, loses utility as $K$ grows.
 
 \begin{table}[htbp]
 \centering
@@ -591,7 +591,7 @@ A2: rare quotas $\times 0.3$ & $0.405 \pm 0.001$ & $0.386 \pm 0.038$ & $0.388 \p
 \subsection{Configuration per Deployment Requirement}\label{subsec:res_rq4}
 
 \begin{center}
-\fcolorbox{black!40}{black!3}{\parbox{0.95\textwidth}{\textbf{Summary.} This subsection derives a configuration guide from the measured configurations (objective O4); it answers no research question. No configuration is best everywhere, and the choice depends more on trust than on utility. Where every party is trusted, the versions without DP give the best detection. Where the aggregator must not see any gateway's tables but the released data stay inside the organisation, secure aggregation alone meets the requirement. Where a formal guarantee is required, the distributed variants at $\varepsilon = 5$ to 10 give macro-F1 values of 0.408 to 0.449, and a demand for $\varepsilon \le 1$ costs about 0.05 to 0.08 more. The table below is a proposal for deployment: it applies a fixed rule to measured values, but the requirements and their thresholds are assumptions of the study, not measurements.}}
+\fcolorbox{black!40}{black!3}{\parbox{0.95\textwidth}{\textbf{Summary.} This subsection derives a configuration guide from the measured configurations (objective O4); it answers no research question. No configuration is best everywhere, and the choice depends more on trust than on utility. Where every party is trusted, the versions without DP give the best detection. Where the server must not see any gateway's tables but the released data stay inside the organisation, secure aggregation alone meets the requirement. Where a formal guarantee is required, the distributed variants at $\varepsilon = 5$ to 10 give macro-F1 values of 0.408 to 0.449, and a demand for $\varepsilon \le 1$ costs about 0.05 to 0.08 more. The table below is a proposal for deployment: it applies a fixed rule to measured values, but the requirements and their thresholds are assumptions of the study, not measurements.}}
 \end{center}
 
 The rule of Section~\ref{subsec:req_rule} takes each requirement of Table~\ref{tab:scenarios} and returns the configuration on its Pareto front with the best value on the requested priority. Table~\ref{tab:res_recommend} gives the outcome. The front of the scorecard holds 18 configurations, 17 of which are FedDP-Marginal variants. The remaining one is B3, retained for its binary F1 and rare-class recall.
@@ -645,7 +645,7 @@ Raw data cannot be pooled, formal DP at $\varepsilon = 1$ & Either route & DP-Fe
 \midrule
 Raw data cannot be pooled, formal DP at $\varepsilon = 5$ or 10 & Generator (FedDP-Marginal) & 0.425 and 0.433 against 0.369 and 0.389 for DP-FedSGD; 0.5\,MB against about 7.7\,GB of traffic; effective $\varepsilon$ with one honest gateway 14.2 and 33.1 against 58.6 and 142.0 (Table~\ref{tab:res_direct}) \\
 \midrule
-A gateway holds few or no rows of some classes & Generated rows, added to the local rows or used alone & Macro-F1 of a client model from 0.384 to 0.423--0.427 with augmentation, with 11 to 13 of 15 client models gaining; with the CVAE under DP the gain is only $+0.014$; synthetic rows alone reach 0.427 and 0.446 at $\varepsilon = 5$ and 10 (Table~\ref{tab:res_local_aug}) \\
+A gateway holds few or no rows of some classes & Generated rows, added to the local rows or used alone & Macro-F1 of a gateway model from 0.384 to 0.423--0.427 with augmentation, with 11 to 13 of 15 gateway models gaining; with the CVAE under DP the gain is only $+0.014$; synthetic rows alone reach 0.427 and 0.446 at $\varepsilon = 5$ and 10 (Table~\ref{tab:res_local_aug}) \\
 \midrule
 A dataset is needed that passes for real traffic & Not supported by any generator here & C2ST AUC between 0.9995 and 1.0000 for every generator (Table~\ref{tab:res_fidelity}) \\
 \bottomrule
@@ -810,7 +810,7 @@ Three points follow. First, the 64 fine and 16 coarse bins of MGs-eps1 have a ba
 \section{Interpretation of Results}\label{sec:res_interpretation}
 
 \subsubsection*{Why FedDP-Marginal Withstands DP Better Than the CVAE}
-The privacy budget of the CVAE is consumed through many noisy optimisation steps: each client runs local epochs in each round, and every step composes. FedDP-Marginal spends the budget on three count releases, which are sums with bounded sensitivity. Noise therefore lands directly on what the generator needs. In addition, the CVAE has to learn a joint distribution over 59 columns from noisy gradients, whereas the tree needs only low-order tables. These differences are consistent with the results and with the literature on marginal synthesis, but the study did not isolate them experimentally.
+The privacy budget of the CVAE is consumed through many noisy optimisation steps: each gateway runs local epochs in each round, and every step composes. FedDP-Marginal spends the budget on three count releases, which are sums with bounded sensitivity. Noise therefore lands directly on what the generator needs. In addition, the CVAE has to learn a joint distribution over 59 columns from noisy gradients, whereas the tree needs only low-order tables. These differences are consistent with the results and with the literature on marginal synthesis, but the study did not isolate them experimentally.
 
 The second structural factor is the noise split. Under secure addition, each gateway can add only $1/K$ of the noise, and the sum still carries the calibrated total. That is valid because each release is a single additive sum. It is not valid for multi-epoch DP-SGD, so SecAgg$^+$ hides the updates of M3 in transit but does not change the noise it needs. This is consistent with distributed noise raising FedDP-Marginal by up to 0.10 of macro-F1 at the same $\varepsilon$, while M3 and M1 are the same within the noise.
 
@@ -821,7 +821,7 @@ FedDP-Marginal without DP reaches 0.459, only 0.026 above MG-eps10. Beyond a mod
 Across the main configurations of Table~\ref{tab:res_scorecard}, the binary F1 ranges from 0.75 to 0.90, and macro-F1 ranges from 0.18 to 0.46. Saying that a packet belongs to an attack is much easier than saying which attack. Most of the difficulty lies in separating the attack families, and part of the literature's high scores comes from reporting only the binary task (Section~\ref{sec:res_literature}).
 
 \subsubsection*{Why Synthetic Rows Add Little to Pooled Real Data}
-TAug adds synthetic rows to a classifier that already sees all the real rows of every class. A generator trained on those rows, and in particular one that models each packet independently, adds little information about the boundary between classes: the gains are at most $+0.001$ for the RF and up to $+0.038$ for the MLP, whose imbalanced real baseline leaves more room, and they stay below class weights and SMOTE. Local augmentation differs, since the client there receives classes it has rarely seen, which is consistent with its gain of about 0.04.
+TAug adds synthetic rows to a classifier that already sees all the real rows of every class. A generator trained on those rows, and in particular one that models each packet independently, adds little information about the boundary between classes: the gains are at most $+0.001$ for the RF and up to $+0.038$ for the MLP, whose imbalanced real baseline leaves more room, and they stay below class weights and SMOTE. Local augmentation differs, since the gateway there receives classes it has rarely seen, which is consistent with its gain of about 0.04.
 
 \subsubsection*{Why the Attacks Behave Differently}
 The attack on the synthetic set measures near-copies and sees none. The attack on the released CVAE sees nothing either, including in the unprotected B3, which suggests that the training regime of the federated CVAE leaves little membership signal for this attack family. The attack on the tables does see the release without DP, because a count table responds directly to the presence of a record, especially in the sparse cells of rare classes. DP then reduces the signal in a measurable way, and the ordering of the AUC follows $\varepsilon$. Secure aggregation alone does not affect this, since it hides each gateway's tables from the server but not what the released sum reveals.

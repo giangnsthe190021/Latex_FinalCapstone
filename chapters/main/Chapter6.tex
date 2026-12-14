@@ -2,7 +2,7 @@
 
 \section{Conclusion}
 
-This thesis studied how several MQTT gateways can jointly produce data for training an intrusion detection system without releasing their raw packets, and what each protection costs. It built PP-FedData, a framework evaluated on the DoS/DDoS-MQTT-IoT dataset under a split by capture (by block of the capture for the four classes recorded in a single capture), with five leakage checks, a locked test set and a paired-bootstrap decision rule. Two generator routes were compared under the same federation: FedDP-Marginal, which releases noisy count tables in three rounds and samples from a Chow--Liu tree, and a federated conditional variational autoencoder trained with DP-SGD.
+This thesis studied how several MQTT gateways can jointly produce data for training an intrusion detection system without releasing their raw packets, and what each protection costs. It built PP-FedData, a framework evaluated on the DoS/DDoS-MQTT-IoT dataset under a split by capture (by block of the capture for the four classes recorded in a single capture), with five leakage checks, a locked test split and a paired-bootstrap decision rule. Two generator routes were compared under the same federation: FedDP-Marginal, which releases noisy count tables in three rounds and samples from a Chow--Liu tree, and a federated conditional variational autoencoder trained with DP-SGD.
 
 Four conclusions stand out.
 
@@ -27,8 +27,8 @@ These conclusions apply to one dataset, packet-level records, five gateways simu
     \item \textbf{Ablations of the tree structure.} Compare the plug-in, Miller--Madow and normalised MI for the Chow--Liu tree, and measure the stability of its edges across partition seeds, which this study proposed but did not run.
     \item \textbf{Private preprocessing and selection.} Run the selection of Section~\ref{subsec:res_mg_selection}, which fixes the encoding in advance and selects through noisy sums, at the other budgets and data sizes, so that the dependence of the bins on $\varepsilon$ and on the data can be tested, and find a selection whose cost fits inside the total privacy budget.
     \item \textbf{Real deployment measurements.} Run the protocol on real gateways over constrained links such as NB-IoT or LoRa, to measure latency, packet loss, dropouts and energy use.
-    \item \textbf{Other datasets and larger federations.} Repeat the study on other MQTT and IoT traffic, with a wider range of $K$ and with client dropout, so that the effect of $t$ can be studied beyond $K = 5$.
-    \item \textbf{Malicious participants.} Extend the threat model to poisoning and Byzantine behaviour, including robust aggregation compatible with distributed noise.
+    \item \textbf{Other datasets and larger federations.} Repeat the study on other MQTT and IoT traffic, with a wider range of $K$ and with gateway dropout, so that the effect of $t$ can be studied beyond $K = 5$.
+    \item \textbf{Malicious gateways.} Extend the threat model to poisoning and Byzantine behaviour, including robust aggregation compatible with distributed noise.
     \item \textbf{Group-level attacks.} Develop membership and attribute attacks at the level of a TCP stream or capture, to test what the group bounds protect in practice.
     \item \textbf{Hybrid detection.} Combine a privately trained detector with local augmentation by generated data, and measure whether the two routes complement each other on the rare classes.
 \end{itemize}

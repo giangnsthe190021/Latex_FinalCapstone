@@ -45,7 +45,7 @@ $T_{\text{recon}}$ & Reconstruction threshold of the Shamir shares in SecAgg$^+$
 $n_{\text{col}}$ & Number of colluding gateways, $n_{\text{col}} = K - t$ & Sec.~\ref{subsec:privacy_accounting} \\
 $m$ & Cap on the records of one protected unit & Sec.~\ref{subsec:threat_model} \\
 $\ell$ & Number of records of a unit under record-level privacy & Sec.~\ref{subsec:privacy_accounting} \\
-$\mathcal{A}$ & Set of clients active in a round & Sec.~\ref{subsec:cvae} \\
+$\mathcal{A}$ & Set of gateways active in a round & Sec.~\ref{subsec:cvae} \\
 \midrule
 \multicolumn{3}{l}{\textbf{FedDP-Marginal}} \\
 $B_{\text{fine}}, B_{\text{coarse}}$ & Number of fine bins (64) and coarse bins of a numeric attribute & Sec.~\ref{subsec:feddp_marginal} \\
@@ -78,7 +78,7 @@ $C_{\text{clip}}$ & Clipping range of secure aggregation under group DP & Sec.~\
 \midrule
 \multicolumn{3}{l}{\textbf{Privacy accounting}} \\
 $\varepsilon, \delta$ & Privacy budget and relaxation of $(\varepsilon, \delta)$-DP ($\delta = 10^{-5}$) & Sec.~\ref{subsec:threat_model} \\
-$\varepsilon_k, \varepsilon_{\text{effective}}$ & Budget of client $k$; worst value over the clients & Eq.~\eqref{eq:eps_effective} \\
+$\varepsilon_k, \varepsilon_{\text{effective}}$ & Budget of gateway $k$; worst value over the gateways & Eq.~\eqref{eq:eps_effective} \\
 $\rho, \rho_r, \rho_{\text{group}}$ & zCDP parameter: total, of release $r$, for a group & Eq.~\eqref{eq:zcdp}, \eqref{eq:group_zcdp} \\
 $\lambda, \varepsilon(\lambda)$ & Rényi order; RDP guarantee at that order & Eq.~\eqref{eq:skellam_rdp} \\
 $\Delta_1, \Delta_2$ & $\ell_1$ and $\ell_2$ sensitivities of a release & Sec.~\ref{subsec:threat_model} \\
@@ -99,14 +99,14 @@ $x_b, x_g$ & Numeric or binary column $b$; categorical group $g$ & Eq.~\eqref{eq
 $D_{\mathrm{KL}}$ & Kullback--Leibler divergence & Eq.~\eqref{eq:cvae_loss} \\
 $\mathcal{N}(0, I)$ & Standard normal distribution; $I$ is the identity matrix & Eq.~\eqref{eq:cvae_loss} \\
 $\eta$ & Learning rate & Sec.~\ref{subsec:cvae} \\
-$w^{\tau}, w_k^{\tau}$ & Global and client weights at round $\tau$ & Eq.~\eqref{eq:fedavg} \\
+$w^{\tau}, w_k^{\tau}$ & Global and gateway weights at round $\tau$ & Eq.~\eqref{eq:fedavg} \\
 $g_i, \bar{g}_i, \tilde{g}$ & Gradient of example $i$; clipped gradient; noisy mean gradient & Eq.~\eqref{eq:dpsgd} \\
 $C_{\text{dp}}$ & Clipping norm of DP-SGD & Sec.~\ref{subsec:privacy_accounting} \\
-$\sigma_k$ & Noise multiplier of client $k$ in DP-SGD & Sec.~\ref{subsec:privacy_accounting} \\
-$q_k$ & Sampling rate of client $k$ & Sec.~\ref{subsec:privacy_accounting} \\
-$B_{\text{batch}}, B_k$ & Batch size; effective batch size of client $k$ & Sec.~\ref{subsec:privacy_accounting} \\
+$\sigma_k$ & Noise multiplier of gateway $k$ in DP-SGD & Sec.~\ref{subsec:privacy_accounting} \\
+$q_k$ & Sampling rate of gateway $k$ & Sec.~\ref{subsec:privacy_accounting} \\
+$B_{\text{batch}}, B_k$ & Batch size; effective batch size of gateway $k$ & Sec.~\ref{subsec:privacy_accounting} \\
 $Q$ & Number of quantisation levels ($Q = 2^{22}$) & Sec.~\ref{subsec:cvae} \\
-$p_k$ & Relative weight of client $k$ in the round & Sec.~\ref{subsec:cvae} \\
+$p_k$ & Relative weight of gateway $k$ in the round & Sec.~\ref{subsec:cvae} \\
 $\bar{w}_k, u_k, \tilde{u}_k$ & Clipped update; update scaled by $p_k$; its quantised form & Eq.~\eqref{eq:secagg_sum} \\
 \midrule
 \multicolumn{3}{l}{\textbf{Evaluation and recommendation}} \\

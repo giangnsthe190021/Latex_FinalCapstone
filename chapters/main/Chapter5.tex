@@ -3,7 +3,7 @@ This chapter returns to the problem that motivated the study, gathers the main f
 
 \section{The Research Problem and Objectives}
 
-IoT gateways that broker MQTT traffic see attacks that a single site observes rarely, or not at all. An intrusion detection system would need data from many sites, yet raw packet traces reveal devices, topics and behaviour, and their owners cannot always share them. Secure aggregation hides what each site sends. Differential privacy bounds what the output reveals. Each has a cost in utility, bandwidth or trust, and the literature offers few controlled measurements of what these costs are for a detector on MQTT traffic.
+IoT gateways that broker MQTT traffic see attacks that a single gateway observes rarely, or not at all. An intrusion detection system would need data from many gateways, yet raw packet traces reveal devices, topics and behaviour, and their owners cannot always share them. Secure aggregation hides what each gateway sends. Differential privacy bounds what the output reveals. Each has a cost in utility, bandwidth or trust, and the literature offers few controlled measurements of what these costs are for a detector on MQTT traffic.
 
 The study therefore set four objectives (Section~1.3): build a federated architecture in which each gateway is a client that sends only protected statistics to an honest-but-curious server (O1), extend marginal-based private synthesis to this federation, with the noise split across gateways or added locally (O2), implement a federated CVAE baseline under the same partitions and protections (O3), and evaluate every configuration on a locked real test split and turn the measurements into a configuration guide per deployment requirement (O4). Three research questions follow from the three parts of the problem: whether synthetic data built by the federation can replace pooling and a detector trained directly under the same guarantee (RQ1), whether the count-table generator keeps more of the rare classes than the deep generator at the same budget and whether the per-class differences follow H1 and H2 (RQ2), and how much detection it costs to keep the target $\varepsilon$ under weaker trust or for a larger protected unit (RQ3). The configuration guide of objective O4 is derived from their answers.
 
@@ -64,7 +64,7 @@ At $\varepsilon = 1$ (18 seeds), settings chosen without pooled statistics or po
 The server is honest-but-curious, gateways follow the protocol, at least $t$ of them add their noise, and fewer than $T_{\text{recon}}$ collude & Section~\ref{subsec:threat_model} \\
 Links are authenticated and encrypted, and there are no side channels & Section~\ref{subsec:threat_model} \\
 The noise is secret and independent; the research simulation draws it from public seeds and keeps diagnostic files, so it is not an operational private release & Section~\ref{sec:methodology_limitations} \\
-Labels, class counts, client sizes and preprocessing statistics are public, and hyper-parameter selection is not charged to $\varepsilon$; at $\varepsilon = 1$, FedDP-Marginal was also run without the preprocessing statistics and with its selection charged & Sections~\ref{subsec:threat_model} and~\ref{subsec:res_mg_selection} \\
+Labels, class and gateway row counts, and preprocessing statistics are public, and hyper-parameter selection is not charged to $\varepsilon$; at $\varepsilon = 1$, FedDP-Marginal also ran without these statistics and with its selection charged & Sections~\ref{subsec:threat_model} and~\ref{subsec:res_mg_selection} \\
 Packets can be modelled as independent records, and one dataset stands for DoS traffic on MQTT & Section~\ref{sec:methodology_limitations} \\
 The four single-capture classes are affected by the block split no more than NORMAL and BCF & Section~\ref{subsec:res_split_check} \\
 \midrule
@@ -102,7 +102,7 @@ A federation of gateways can train a detector without pooling raw traffic. On th
     \item A marginal generator is a better default than a deep generator when a formal guarantee is required at small or moderate $\varepsilon$ on tabular traffic data, in the setting tested.
     \item The $\varepsilon$ should be reported with its unit and its trust assumption. A value of 5 per packet with all gateways honest is not the same guarantee as 14.2 with one honest gateway, or as 5 per TCP stream.
     \item If only the detector matters and traffic is not a constraint, the directly trained federated classifier is a competitor. Where a shareable dataset is needed, where communication is scarce, or where the budget is moderate, the generator route is preferable.
-    \item Secure aggregation hides individual gateways from the aggregator at modest cost and does not protect what the final tables reveal. Both mechanisms are needed, for different reasons.
+    \item Secure aggregation hides individual gateways from the server at modest cost and does not protect what the final tables reveal. Both mechanisms are needed, for different reasons.
     \item On this data at $\varepsilon = 1$, the settings of the marginal generator needed no pooled data: the value ranges were read from the protocol specifications and the settings chosen through noisy sums, at the same utility. A search run on the gateways' own data adds to the privacy cost, so a federation held to a total budget would start from settings found elsewhere, such as those of Table~\ref{tab:mg_sel_chosen}, if its traffic resembles this data.
 \end{itemize}
 
@@ -114,7 +114,7 @@ Reports on this dataset should state the task, the input columns and the split, 
 A reader may ask why this thesis keeps a generator whose results are negative. The reason lies in how the study was built.
 
 \subsubsection*{The Premise}
-The study began from a specific premise: that a label-conditional CVAE trained by federated learning under non-IID clients, and protected by DP-SGD, secure aggregation or both, could generate data that balance the classes of an IDS. The CVAE was the premise of the study and was not selected by a comparison between generators. RQ1 and RQ2 are the test of that premise.
+The study began from a specific premise: that a label-conditional CVAE trained by federated learning under non-IID gateways, and protected by DP-SGD, secure aggregation or both, could generate data that balance the classes of an IDS. The CVAE was the premise of the study and was not selected by a comparison between generators. RQ1 and RQ2 are the test of that premise.
 
 \subsubsection*{What the Numbers Say}
 When real data can be pooled, the premise fails on utility. TAug with the CVAE is worse than class weights and SMOTE in 6 of 6 comparisons, by $-0.047$ to $-0.118$ of macro-F1. Generators pass the decision rule against real data only in 2 of 13 cases with the RF (at most $+0.001$) and in 9 of 13 with the MLP (at most $+0.038$, against $+0.134$ for SMOTE). DP lowers the synthetic-only score of the CVAE by 12\% to 58\%, and re-tuning at full scale did not close the gap.
