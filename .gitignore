@@ -48,6 +48,15 @@ scripts/make_script_docx.py
 graphics/chapter1/
 graphics/chapter2/
 
+# ---- Threat model: keep the sources only (feddp_marginal_tm.py, threats_feddp.json, to_tikz.py,
+#      preview.tex). The rest is written by `python to_tikz.py` or is a note; the thesis figure is
+#      graphics/chapter3/threat_model_dfd.tex, from `python to_tikz.py --out ../../graphics/chapter3/threat_model_dfd.tex`
+Model/threat_model/*
+!Model/threat_model/feddp_marginal_tm.py
+!Model/threat_model/threats_feddp.json
+!Model/threat_model/to_tikz.py
+!Model/threat_model/preview.tex
+
 # ---- Python and OS clutter
 __pycache__/
 *.pyc
