@@ -165,19 +165,22 @@ Each change is logged in the protocol file with its reason. The arXiv interface 
 Section~\ref{subsec:threat_modelling} summarises the threat model of FedDP-Marginal. This appendix gives the assumptions written into the model, the condition and the code behind each finding, and the commands that regenerate Figure~\ref{fig:threat_dfd}.
 
 \subsubsection*{Assumptions Written into the Model}
-The model states six assumptions. They repeat the setting of Section~\ref{subsec:threat_model}, and everything outside them is out of the model's reach:
+The model states nine assumptions. They repeat the setting of Section~\ref{subsec:threat_model}, and everything outside them is out of the model's reach:
 \begin{itemize}
     \item \textbf{Honest-but-curious server:} the server follows the protocol and may look at everything it receives.
     \item \textbf{Gateways trusted with their own traffic:} each gateway holds its raw traffic and is not trusted with the traffic of the others.
-    \item \textbf{Privacy boundary:} raw records and exact counts exist only inside the privacy boundary (P1). Every uplink that leaves it carries the gateway's noise share and the SecAgg$^+$ mask (C01).
-    \item \textbf{Out of scope, malicious parties:} a malicious server or malicious gateways (deviation from the protocol, poisoning) are not tested.
-    \item \textbf{Out of scope, collusion above the threshold:} collusion beyond the reconstruction threshold $T_{\text{recon}}$ of SecAgg$^+$ is not tested.
-    \item \textbf{Out of scope, availability:} network latency, failures and denial of service are not tested.
+    \item \textbf{Privacy boundary:} raw records and exact counts exist only inside the privacy boundary (Data and P1). Every uplink that leaves it carries the gateway's noise share and the SecAgg$^+$ mask (C01).
+    \item \textbf{Authenticated links:} the links between the gateways and the server are authenticated; a deployment also encrypts them (TLS), which the simulation does not exercise.
+    \item \textbf{Collusion:} if $T_{\text{recon}}$ or more gateways hand their secret shares to the server, it can unmask one gateway's vector, which carries only that gateway's noise share; $\varepsilon$ is reported for every number of honest gateways (AV1, AV2).
+    \item \textbf{Out of scope (O1), malicious gateways:} data or model poisoning and Byzantine behaviour by gateways are not analysed.
+    \item \textbf{Out of scope (O2), malicious server:} a server that deviates from the protocol (for example sends different cut-points to different gateways, or excludes honest gateways) or forges messages is not analysed; SecAgg$^+$ is used in its semi-honest setting.
+    \item \textbf{Out of scope (O3), side channels:} timing and message sizes on the links are not analysed.
+    \item \textbf{Out of scope (O4), availability:} network latency, dropouts and denial of service are not tested.
 \end{itemize}
 The privacy unit is the one of Section~\ref{subsec:threat_model}: $\varepsilon$ protects one packet unless a unit-level variant (\texttt{-strm}, \texttt{-cap}) is used, and $\delta = 10^{-5}$.
 
 \subsubsection*{Where Each Finding Comes From}
-A finding is attached to an element when the condition of its threat holds on the properties of that element. Table~\ref{tab:app_tm_sources} gives, for each of the three threats, the condition that triggers it, the flows on which it holds, and the part of the code that the condition describes. The files are those of the project repository (Appendix~\ref{app:repro}).
+A finding is attached to an element when the condition of its threat holds on the properties of that element. Table~\ref{tab:app_tm_sources} gives, for each of the four threats, the condition that triggers it, the elements on which it holds, and the part of the code that the condition describes. The files are those of the project repository (Appendix~\ref{app:repro}).
 
 \begin{table}[htbp]
 \centering
@@ -186,11 +189,12 @@ A finding is attached to an element when the condition of its threat holds on th
 \label{tab:app_tm_sources}
 \begin{tabularx}{\textwidth}{L{0.95cm}L{4.6cm}L{2.0cm}X}
 \toprule
-\textbf{Code} & \textbf{Condition in the threat library} & \textbf{Flows} & \textbf{Source in the code} \\
+\textbf{Code} & \textbf{Condition in the threat library} & \textbf{Elements} & \textbf{Source in the code} \\
 \midrule
-AV1 & A flow feeds the noise addition of a gateway (\texttt{noiseInput}) & Gateway $\to$ P1 & \texttt{fl/mg\_app.py}: each client adds its noise share before masking \\
+AV1 & A process adds a gateway's noise share (\texttt{addsNoise}) & P1 & \texttt{fl/mg\_app.py}: each client adds its noise share before masking \\
 AV2 & A flow carries one gateway's vector to a process of the server (\texttt{perClientVector} and \texttt{sink.serverSide}) & DF1, DF3, DF5 & \texttt{fl/mg\_app.py}: the uplink of the three releases through SecAgg$^+$ \\
-AV3 & A flow uses the federation channel (\texttt{federationChannel}) & DF1--DF5 & \texttt{fl/mg\_app.py}: the messages between the server and the gateways, uplink and round configuration \\
+AV3 & A flow uses the federation channel (\texttt{federationChannel}) & DF0--DF5 & \texttt{fl/mg\_app.py}: the messages between the server and the gateways, uplink and round configuration \\
+AV4 & A flow releases the synthetic data (\texttt{release}) & DF7 & \texttt{eval/privacy.py} and \texttt{mia\_marginal.py}: the membership attacks on the synthetic data and on the released tables \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -198,7 +202,7 @@ AV3 & A flow uses the federation channel (\texttt{federationChannel}) & DF1--DF5
 \subsubsection*{Regenerating the Figure and the Findings}
 The model lives in the folder \texttt{Model/threat\_model} of the thesis repository, which is not part of the reproducibility package of Appendix~\ref{app:repro}. It needs a Python environment with pytm~1.4.1~\cite{pytm}, kept apart from the environment of the study. From that folder:
 \begin{enumerate}
-    \item \texttt{python to\_tikz.py} builds the model of \texttt{feddp\_marginal\_tm.py}, attaches the threats of \texttt{threats\_feddp.json}, runs the privacy-boundary check, and writes the diagram (\texttt{feddp\_marginal\_dfd.tex}, previewed by \texttt{preview.tex}), the findings report (\texttt{feddp\_marginal\_findings.md}) and pytm's own Graphviz diagram (\texttt{feddp\_marginal\_dfd.dot}). The run reports nine findings from three threats and six flows that cross the privacy boundary.
+    \item \texttt{python to\_tikz.py} builds the model of \texttt{feddp\_marginal\_tm.py}, attaches the threats of \texttt{threats\_feddp.json}, runs the checks of the privacy boundary and of the entry points, and writes the diagram (\texttt{feddp\_marginal\_dfd.tex}, previewed by \texttt{preview.tex}), the findings report (\texttt{feddp\_marginal\_findings.md}) and pytm's own Graphviz diagram (\texttt{feddp\_marginal\_dfd.dot}). The run reports eleven findings from four threats, eight flows that cross a trust boundary and seven that cross the privacy boundary.
     \item \texttt{python to\_tikz.py --out ../../graphics/chapter3/threat\_model\_dfd.tex} writes the same diagram into the thesis, where it is Figure~\ref{fig:threat_dfd}.
 \end{enumerate}
-The script stops without writing anything if a flow leaves the privacy boundary without DP noise, if a flow or element of the model has no place in the layout of the figure, or if an asset marks an element that is not in the model.
+The script stops without writing anything if a flow leaves the privacy boundary without DP noise, if a flow enters a trust boundary through no entry point of that boundary, if a flow, element or finding of the model has no place in the layout of the figure, or if an asset marks an element that is not in the model.

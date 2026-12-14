@@ -2,14 +2,15 @@
   {
     "SID": "AV1",
     "target": [
-      "Dataflow"
+      "Process"
     ],
     "description": "A gateway skips its noise share",
     "short": "Skip noise",
-    "details": "A gateway that colludes with the server, or is compromised, may leave out its share of the noise before masking. Fewer gateways then add noise that the server does not know, and the effective epsilon grows.",
+    "stride": "T, leads to I",
+    "details": "A gateway that colludes with the server, or is compromised, may leave out its share of the noise in P1 before masking. Fewer gateways then add noise that the server does not know, and the effective epsilon grows.",
     "Likelihood Of Attack": "Medium",
     "severity": "High",
-    "condition": "target.noiseInput",
+    "condition": "target.addsNoise",
     "prerequisites": "A gateway does not run the noise addition of P1 as specified.",
     "mitigations": "The noise is calibrated for a threshold of honest gateways, and epsilon is reported for every number of honest gateways.",
     "example": "One of the five gateways sends its tables without its noise share.",
@@ -22,12 +23,13 @@
     ],
     "description": "Honest-but-curious server inspects one gateway's uplink",
     "short": "Honest-but-curious server reads the uplinks",
+    "stride": "I",
     "details": "The aggregation server follows the protocol but may look at every message it receives. A gateway's vector carries only its own share of the noise, so on its own it is much less protected than the released sum.",
     "Likelihood Of Attack": "High",
     "severity": "High",
     "condition": "target.perClientVector and target.sink.serverSide",
     "prerequisites": "The server receives a vector that belongs to a single gateway.",
-    "mitigations": "C01: every uplink carries the gateway's noise share and the SecAgg+ mask; the server can unmask only the sum over the gateways.",
+    "mitigations": "C01: every uplink carries the gateway's noise share and the SecAgg+ mask; the server can unmask only the sum over the gateways, unless T_recon or more gateways hand it their shares.",
     "example": "The server tries to read the one-way tables of gateway 2 from its DF1 message.",
     "references": "src/ppfeddata/fl/mg_app.py"
   },
@@ -38,13 +40,31 @@
     ],
     "description": "Eavesdropper on the uplink and the downlink",
     "short": "Eavesdropper on the uplink and the downlink",
-    "details": "Uplink (DF1, DF3, DF5): the masked noisy tables. Downlink (DF2, DF4): the round configuration (noise scale, coarse-bin maps, tree T*).",
+    "stride": "I",
+    "details": "Uplink (DF1, DF3, DF5): the masked noisy tables. Downlink (DF0, DF2, DF4): the round configuration (release stage, noise scale, coarse-bin maps, tree T*).",
     "Likelihood Of Attack": "Medium",
     "severity": "Medium",
     "condition": "target.federationChannel",
     "prerequisites": "Observation of the channel between a gateway and the server.",
-    "mitigations": "A masked vector reveals nothing on its own; the downlink carries post-processing of noisy sums and a public parameter. A deployment must run both directions over TLS.",
+    "mitigations": "A masked vector reveals nothing on its own; the downlink carries public parameters and post-processing of noisy sums. A deployment must run both directions over TLS.",
     "example": "A passive observer records the round configuration of DF4.",
     "references": "src/ppfeddata/fl/mg_app.py"
+  },
+  {
+    "SID": "AV4",
+    "target": [
+      "Dataflow"
+    ],
+    "description": "Reader of the release infers membership or reconstructs records",
+    "short": "Membership inference on the release",
+    "stride": "I",
+    "details": "Whoever receives the synthetic data (DF7) may try to tell whether a record of a gateway was in the training data, or to reconstruct records from near-copies.",
+    "Likelihood Of Attack": "Medium",
+    "severity": "Medium",
+    "condition": "target.release",
+    "prerequisites": "Access to the released synthetic data and to candidate records.",
+    "mitigations": "The synthetic data are post-processing of the DP release, so the epsilon of the run bounds what they reveal about one record. The study runs membership attacks on the synthetic data and on the released tables, each with a positive control; an attack that fails does not prove privacy.",
+    "example": "An attacker scores candidate records by their distance to the synthetic rows.",
+    "references": "src/ppfeddata/eval/privacy.py, src/ppfeddata/mia_marginal.py"
   }
 ]

@@ -11,7 +11,6 @@
   storeline/.style={draw=green!40!black, line width=1.2pt},
   entity/.style={rectangle, draw=black!70, line width=.9pt, fill=gray!14, align=center, minimum height=11mm,
     inner sep=3pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}},
-  internal/.style={entity, draw=cyan!45!black, fill=cyan!14},
   flow/.style={->, line width=.8pt, draw=black!72},
   carry/.style={rectangle, rounded corners=2pt, draw=black!35, line width=.5pt, fill=white, align=center,
     font=\sffamily\scriptsize, inner sep=2.4pt, text width=3.25cm},
@@ -23,50 +22,62 @@
   atag/.style={tag, fill=orange!22, draw=orange!72!black, text=orange!30!black},
   ctag/.style={tag, fill=green!20, draw=green!45!black, text=green!25!black},
   avtag/.style={tag, fill=red!72!black, draw=red!45!black, text=white},
+  eptag/.style={tag, fill=teal!14, draw=teal!60!black, text=teal!30!black},
+  otag/.style={tag, fill=gray!10, draw=gray!60, text=gray!40!black, dash pattern=on 1.6pt off 1pt},
+  epbar/.style={draw=teal!60!black, line width=3.2pt, line cap=round},
   trust/.style={draw=red!70!black, line width=1.4pt, dash pattern=on 6pt off 3pt, rounded corners=4pt},
   privacy/.style={draw=violet!70!black, line width=1.2pt, dash pattern=on 6pt off 2pt on 1.5pt off 2pt, rounded corners=5pt},
+  netzone/.style={fill=black!4, draw=black!38, line width=.8pt, dash pattern=on .7pt off 1.8pt, line cap=round,
+    rounded corners=4pt},
   blabel/.style={font=\sffamily\scriptsize\bfseries, inner sep=2pt},
   actor/.style={rectangle, rounded corners=5pt, draw=red!72!black, line width=1pt, fill=red!6, align=center,
     font=\sffamily\scriptsize\bfseries, text=red!72!black, inner xsep=5pt, inner ysep=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}},
   threat/.style={-{Latex[length=2mm, width=1.7mm]}, draw=red!72!black, line width=.85pt, dash pattern=on 3pt off 2pt},
   bracket/.style={draw=black!55, line width=.9pt, double=white, double distance=1.2pt, line cap=butt},
   bracketlab/.style={font=\sffamily\scriptsize\bfseries, text=black!65, inner sep=2pt},
-  pill/.style={font=\sffamily\scriptsize\bfseries, align=center, inner xsep=5pt, inner ysep=2.5pt, text=white,
-    rounded corners=2.5pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}},
 ]
 % --- elements
-\node[store, minimum width=18mm] (D_data) at (1.3,11.0) {Data};
+\node[entity, minimum width=30mm] (E_iot) at (3.0,12.95) {IoT devices,\\MQTT broker};
+\node[store, minimum width=18mm] (D_data) at (3.0,10.3) {Data};
 \draw[storeline] (D_data.north west) -- (D_data.north east) (D_data.south west) -- (D_data.south east);
-\node[atag, anchor=south west] at ([xshift=-1.5mm, yshift=-1.4mm]D_data.north west) {A01};
-\node[internal, minimum width=18mm] (E_gw) at (1.3,9.35) {Gateway};
+\node[atag, anchor=south east] (tA01) at ([xshift=1.5mm, yshift=-1.4mm]D_data.north east) {A01};
 \node[process, minimum size=27.5mm] (P1) at (3.0,6.0) {\textbf{P1} Local\\Statistics,\\Noise Addition\\\& Masking};
 \node[process, minimum size=26mm] (P2) at (17.4,7.4) {\textbf{P2} Secure\\Aggregation\\(SecAgg$^{+}$)};
 \node[store, minimum width=25mm] (D_tab) at (17.4,4.95) {Global Noisy\\Count Table};
 \draw[storeline] (D_tab.north west) -- (D_tab.north east) (D_tab.south west) -- (D_tab.south east);
-\node[atag, anchor=north west] at ([xshift=-1.5mm, yshift=1.4mm]D_tab.south west) {A05};
+\node[atag, anchor=north west] (tA05) at ([xshift=-1.5mm, yshift=1.4mm]D_tab.south west) {A05};
 \node[process, minimum size=26mm] (P3) at (17.4,2.7) {\textbf{P3} Post\\Processing,\\Generator};
-\node[store, minimum width=24mm] (D_syn) at (17.4,-0.6) {Synthetic Data};
+\node[store, minimum width=24mm] (D_syn) at (17.9,-0.7) {Synthetic Data};
 \draw[storeline] (D_syn.north west) -- (D_syn.north east) (D_syn.south west) -- (D_syn.south east);
-\node[atag, anchor=south west] at ([xshift=-1.5mm, yshift=-1.4mm]D_syn.north west) {A06};
-\node[process, minimum size=25mm] (P4) at (17.4,-3.15) {\textbf{P4} IDS\\training and\\evaluation};
-\node[entity, minimum width=20mm] (E_op) at (13.3,-3.15) {IDS Operator};
-% --- trust boundaries and the privacy boundary
+\node[atag, anchor=north west] (tA06) at ([xshift=-1.5mm, yshift=1.4mm]D_syn.south west) {A06};
+\node[process, minimum size=21mm] (P4) at (17.9,-2.8) {\textbf{P4} IDS\\training and\\evaluation};
+\node[entity, minimum width=12mm] (E_op) at (14.85,-2.8) {IDS\\Operator};
+% --- assets held by a process, and the attack vectors on a process
+\node[atag, anchor=east] (tA07) at (P1.160) {A07};
+\node[atag, anchor=east] (tA08) at (P1.200) {A08};
+\node[avtag, anchor=north east] (tAV1) at (P1.235) {AV1};
+% --- untrusted network, trust boundaries and the privacy boundary
 \begin{scope}[on background layer]
-\draw[trust] (0.0,0.9) rectangle (5.0,12.4);
-\draw[trust] (14.0,0.9) rectangle (19.8,12.4);
-\node[fit=(P1), inner sep=2.4mm, rounded corners=5pt, fill=violet!4, draw=none] (PB) {};
+\path[netzone] (5.15,-2.95) rectangle (13.85,12.0);
+\draw[trust] (0.0,1.0) rectangle (5.0,12.0);
+\draw[trust] (14.0,1.0) rectangle (19.8,12.0);
+\draw[trust] (14.0,-4.05) rectangle (19.8,0.45);
+\node[fit=(D_data)(P1)(tA01)(tA07)(tA08)(tAV1), inner sep=2.4mm, rounded corners=5pt, fill=violet!4, draw=none] (PB) {};
 \draw[privacy] (PB.south west) rectangle (PB.north east);
 \end{scope}
-\node[blabel, text=red!70!black, anchor=north west] at (0.08,12.34) {Trust Boundary};
-\node[font=\sffamily\normalsize\bfseries, anchor=south] at (2.5,12.5) {5$\times$ Gateway};
-\node[blabel, text=red!70!black, anchor=north west] at (14.08,12.34) {Trust Boundary};
-\node[blabel, text=violet!70!black, font=\sffamily\tiny\bfseries, anchor=north west, align=left] at ([xshift=1pt, yshift=-1pt]PB.north west) {Privacy\\Boundary};
-% --- flows inside the trust boundaries
-\draw[flow] (E_gw.east) -| (P1.north);
-\node[avtag] at ($(E_gw.east -| P1.north)!.52!(P1.north)$) {AV1\enspace\mdseries Skip noise};
+\node[blabel, text=black!55, anchor=north] at (9.500,11.94) {Untrusted network (federation channel)};
+\node[blabel, text=red!70!black, anchor=north west] at (0.08,11.94) {TB1: Gateway ($\times$5)};
+\node[blabel, text=red!70!black, anchor=north west] at (14.08,11.94) {TB2: Aggregation server};
+\node[blabel, text=red!70!black, anchor=north west] at (14.08,0.39) {TB3: Data user};
+\node[blabel, text=violet!70!black, font=\sffamily\tiny\bfseries, anchor=north west, align=left] at ([xshift=1pt, yshift=-1pt]PB.north west) {Privacy boundary\\(DP perimeter)};
+% --- flows inside the boundaries
+\draw[flow] (E_iot.south) -- (D_data.north);
+\draw[flow] (D_data.south) -- node[carry, text width=, left=3pt] {raw records} (P1.north);
 \draw[flow] (P2.south) -- node[dfpill, right=4pt] {DF6} (D_tab.north);
 \draw[flow] (D_tab.south) -- (P3.north);
-\draw[flow] (P3.south) -- node[dfpill, right=4pt, pos=.45] {DF7} (D_syn.north);
+\draw[flow] (P3.south) -- (17.4,0 |- D_syn.north);
+\node[dfpill, anchor=east] at (17.279999999999998,0.75) {DF7};
+\node[avtag, anchor=east] at (17.279999999999998,0.0) {AV4};
 \draw[flow] (D_syn.south) -- (P4.north);
 \draw[flow] (P4.west) -- node[dfpill, above=3pt] {DF8} node[carry, text width=, below=2pt] {Result} (E_op.east);
 % --- uplinks (gateway -> server)
@@ -92,19 +103,36 @@
 \node[ctag, anchor=south west] at ([xshift=-1.5mm, yshift=-1.4mm]KDF5.north west) {C01};
 \node[avtag] (ADF5) at (13.38,5.9) {AV2};
 % --- downlinks (server -> gateway)
-\draw[flow] (P3.160) to[out=160, in=0] (13.85,3.4) -- (5.3,3.4) to[out=180, in=-35] (P1.-35);
-\node[carry, text width=3.6cm] at (7.75,3.4) {noise scale, coarse-bin maps\\\textit{post-processing of R1}};
-\node[dfpill] at (10.05,3.4) {DF2};
-\draw[flow] (P3.200) to[out=200, in=0] (13.85,2.0) -- (5.3,2.0) to[out=180, in=-70] (P1.-70);
-\node[carry, text width=3.6cm] at (7.75,2.0) {noise scale, maps, tree $T^{\star}$\\\textit{post-processing of R1, R2}};
-\node[dfpill] at (10.05,2.0) {DF4};
+\draw[flow] (P3.140) to[out=180, in=0] (13.85,3.55) -- (5.3,3.55) to[out=180, in=-20] (P1.-20);
+\node[carry, text width=3.7cm] at (7.75,3.55) {release stage, noise scale\\\textit{public parameters, before R1}};
+\node[dfpill] at (10.05,3.55) {DF0};
+\draw[flow] (P3.191) to[out=180, in=0] (13.85,2.45) -- (5.3,2.45) to[out=180, in=-45] (P1.-45);
+\node[carry, text width=3.7cm] at (7.75,2.45) {noise scale, coarse-bin maps\\\textit{post-processing of R1}};
+\node[dfpill] at (10.05,2.45) {DF2};
+\draw[flow] (P3.232) to[out=205, in=0] (13.85,1.35) -- (5.3,1.35) to[out=180, in=-70] (P1.-70);
+\node[carry, text width=3.7cm] at (7.75,1.35) {noise scale, maps, tree $T^{\star}$\\\textit{post-processing of R1, R2}};
+\node[dfpill] at (10.05,1.35) {DF4};
 % --- uplink and downlink groups
 \draw[bracket] (12.58,5.2) -- (12.72,5.2) -- (12.72,9.62) -- (12.58,9.62);
 \node[bracketlab, above=1pt] at (12.72,9.62) {Uplink};
-\draw[bracket] (12.58,1.42) -- (12.72,1.42) -- (12.72,3.98) -- (12.58,3.98);
-\node[bracketlab, below=1pt] at (12.72,1.42) {Downlink};
+\draw[bracket] (12.58,1.05) -- (12.72,1.05) -- (12.72,3.9) -- (12.58,3.9);
+\node[bracketlab, below=1pt] at (12.72,1.05) {Downlink};
+% --- entry points on the trust boundaries
+\draw[epbar] (2.55,12.0) -- (3.45,12.0);
+\node[eptag, anchor=west] at (3.55,12.0) {EP1};
+\draw[epbar] (14.0,5.6) -- (14.0,9.25);
+\node[eptag, anchor=north west] at (14.08,5.5) {EP2};
+\draw[epbar] (5.0,1.1) -- (5.0,3.85);
+\node[eptag, anchor=south west] at (5.08,3.95) {EP3};
+\draw[epbar] (17.1,0.45) -- (17.7,0.45);
+\node[eptag, anchor=west] at (17.8,0.45) {EP4};
+% --- threats out of scope
+\node[otag, anchor=north east] at ([yshift=-1.2mm]tAV1.south east) {O1};
+\node[otag, anchor=west] at ([xshift=1.2mm]P3.east) {O2};
+\node[otag, anchor=center] at (9.1,11.3) {O3};
+\node[otag, anchor=center] at (9.9,11.3) {O4};
 % --- threat actors
-\node[actor] (CUR) at (16.9,10.9) {Honest-but-curious\\server};
+\node[actor] (CUR) at (17.3,10.75) {Honest-but-curious\\server};
 \draw[threat] (CUR.west) -- (ADF1.east);
 \draw[threat] (CUR.south west) -- (ADF3.east);
 \draw[threat] (CUR.south) -- (ADF5.east);
@@ -122,23 +150,23 @@
   \fill[gray!62, rounded corners=.8pt] (-0.84,0) rectangle (0.84,0.1);
 \end{scope}
 \node[actor, anchor=north] (SPY) at (10.6,-2.07) {Eavesdropper};
-\draw[threat] (10.9,-0.05) -- node[avtag, pos=0.38] {AV3} (12.67,2.7);
+\draw[threat] (10.9,-0.05) -- node[avtag, pos=0.38] {AV3} (12.67,2.45);
 \draw[threat] (10.299999999999999,-0.05) -- node[avtag, pos=0.55] {AV3} (12.67,5.2);
 % --- legend and key
-\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (-0.2,-7.210000000000001) rectangle (20.0,-4.95);
-\begin{scope} \clip[rounded corners=4pt] (-0.2,-7.210000000000001) rectangle (20.0,-4.95); \fill[black!62] (-0.2,-5.41) rectangle (20.0,-4.95); \end{scope}
-\draw[draw=black!62, line width=.8pt, rounded corners=4pt] (-0.2,-7.210000000000001) rectangle (20.0,-4.95);
-\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (0.04999999999999999,-5.180) {Legend};
+\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (-0.2,-6.710000000000001) rectangle (20.0,-4.45);
+\begin{scope} \clip[rounded corners=4pt] (-0.2,-6.710000000000001) rectangle (20.0,-4.45); \fill[black!62] (-0.2,-4.91) rectangle (20.0,-4.45); \end{scope}
+\draw[draw=black!62, line width=.8pt, rounded corners=4pt] (-0.2,-6.710000000000001) rectangle (20.0,-4.45);
+\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (0.04999999999999999,-4.680) {Legend};
 \begin{scope}[font=\sffamily\scriptsize]
-\coordinate (lg0s0) at (0.14999999999999997,-5.770);
+\coordinate (lg0s0) at (0.14999999999999997,-5.270);
 \begin{scope}[shift={(lg0s0)}] \node[process, minimum size=5mm, inner sep=0pt] at (0.25,0) {}; \end{scope}
 \node[anchor=west, inner sep=0pt] (lg0t0) at ([xshift=0.65cm]lg0s0) {process};
 \coordinate (lg0s1) at ([xshift=0.6cm]lg0t0.east);
 \begin{scope}[shift={(lg0s1)}] \node[entity, minimum width=8mm, minimum height=3.6mm, inner sep=0pt] at (0.4,0) {}; \end{scope}
 \node[anchor=west, inner sep=0pt] (lg0t1) at ([xshift=0.9500000000000001cm]lg0s1) {external entity};
 \coordinate (lg0s2) at ([xshift=0.6cm]lg0t1.east);
-\begin{scope}[shift={(lg0s2)}] \node[internal, minimum width=8mm, minimum height=3.6mm, inner sep=0pt] at (0.4,0) {}; \end{scope}
-\node[anchor=west, inner sep=0pt] (lg0t2) at ([xshift=0.9500000000000001cm]lg0s2) {internal entity};
+\begin{scope}[shift={(lg0s2)}] \fill[green!5] (0,-0.17) rectangle (0.8,0.17); \draw[storeline] (0,0.17) -- (0.8,0.17) (0,-0.17) -- (0.8,-0.17); \end{scope}
+\node[anchor=west, inner sep=0pt] (lg0t2) at ([xshift=0.9500000000000001cm]lg0s2) {data store};
 \coordinate (lg0s3) at ([xshift=0.6cm]lg0t2.east);
 \begin{scope}[shift={(lg0s3)}] \draw[flow] (0,0) -- (0.8,0); \end{scope}
 \node[anchor=west, inner sep=0pt] (lg0t3) at ([xshift=0.9500000000000001cm]lg0s3) {data flow};
@@ -148,59 +176,68 @@
 \coordinate (lg0s5) at ([xshift=0.6cm]lg0t4.east);
 \begin{scope}[shift={(lg0s5)}] \node[carry, text width=6mm, minimum height=3.6mm, inner sep=0pt] at (0.4,0) {}; \end{scope}
 \node[anchor=west, inner sep=0pt] (lg0t5) at ([xshift=0.9500000000000001cm]lg0s5) {what the flow carries};
-\coordinate (lg1s0) at (0.14999999999999997,-6.320);
+\coordinate (lg1s0) at (0.14999999999999997,-5.820);
 \begin{scope}[shift={(lg1s0)}] \draw[trust] (0,0) -- (0.8,0); \end{scope}
-\node[anchor=west, inner sep=0pt] (lg1t0) at ([xshift=0.9500000000000001cm]lg1s0) {trust boundary};
+\node[anchor=west, inner sep=0pt] (lg1t0) at ([xshift=0.9500000000000001cm]lg1s0) {trust boundary (TB)};
 \coordinate (lg1s1) at ([xshift=0.6cm]lg1t0.east);
 \begin{scope}[shift={(lg1s1)}] \draw[privacy] (0,0) -- (0.8,0); \end{scope}
 \node[anchor=west, inner sep=0pt] (lg1t1) at ([xshift=0.9500000000000001cm]lg1s1) {privacy boundary};
 \coordinate (lg1s2) at ([xshift=0.6cm]lg1t1.east);
-\begin{scope}[shift={(lg1s2)}] \node[actor, minimum width=8mm, minimum height=3.6mm, inner sep=0pt] at (0.4,0) {}; \end{scope}
-\node[anchor=west, inner sep=0pt] (lg1t2) at ([xshift=0.9500000000000001cm]lg1s2) {threat actor};
+\begin{scope}[shift={(lg1s2)}] \path[netzone] (0,-0.17) rectangle (0.8,0.17); \end{scope}
+\node[anchor=west, inner sep=0pt] (lg1t2) at ([xshift=0.9500000000000001cm]lg1s2) {untrusted network};
 \coordinate (lg1s3) at ([xshift=0.6cm]lg1t2.east);
-\begin{scope}[shift={(lg1s3)}] \draw[threat] (0,0) -- (0.8,0); \end{scope}
-\node[anchor=west, inner sep=0pt] (lg1t3) at ([xshift=0.9500000000000001cm]lg1s3) {what a threat actor observes};
+\begin{scope}[shift={(lg1s3)}] \draw[epbar] (0.08,-0.17) -- (0.08,0.17); \node[eptag, anchor=west] at (0.22,0) {EP}; \end{scope}
+\node[anchor=west, inner sep=0pt] (lg1t3) at ([xshift=1.0cm]lg1s3) {entry point on a trust boundary};
 \coordinate (lg1s4) at ([xshift=0.6cm]lg1t3.east);
 \begin{scope}[shift={(lg1s4)}] \draw[bracket] (0.36,-0.17) -- (0.5,-0.17) -- (0.5,0.17) -- (0.36,0.17); \end{scope}
 \node[anchor=west, inner sep=0pt] (lg1t4) at ([xshift=0.65cm]lg1s4) {group of flows};
-\coordinate (lg2s0) at (0.14999999999999997,-6.870);
-\begin{scope}[shift={(lg2s0)}] \node[atag, anchor=west] at (0,0) {A}; \end{scope}
-\node[anchor=west, inner sep=0pt] (lg2t0) at ([xshift=0.77cm]lg2s0) {asset};
+\coordinate (lg2s0) at (0.14999999999999997,-6.370);
+\begin{scope}[shift={(lg2s0)}] \node[actor, minimum width=8mm, minimum height=3.6mm, inner sep=0pt] at (0.4,0) {}; \end{scope}
+\node[anchor=west, inner sep=0pt] (lg2t0) at ([xshift=0.9500000000000001cm]lg2s0) {threat actor};
 \coordinate (lg2s1) at ([xshift=0.6cm]lg2t0.east);
-\begin{scope}[shift={(lg2s1)}] \node[ctag, anchor=west] at (0,0) {C}; \end{scope}
-\node[anchor=west, inner sep=0pt] (lg2t1) at ([xshift=0.77cm]lg2s1) {control (protection)};
+\begin{scope}[shift={(lg2s1)}] \draw[threat] (0,0) -- (0.8,0); \end{scope}
+\node[anchor=west, inner sep=0pt] (lg2t1) at ([xshift=0.9500000000000001cm]lg2s1) {what a threat actor observes};
 \coordinate (lg2s2) at ([xshift=0.6cm]lg2t1.east);
-\begin{scope}[shift={(lg2s2)}] \node[avtag, anchor=west] at (0,0) {AV}; \end{scope}
-\node[anchor=west, inner sep=0pt] (lg2t2) at ([xshift=0.85cm]lg2s2) {attack vector};
+\begin{scope}[shift={(lg2s2)}] \node[atag, anchor=west] at (0,0) {A}; \end{scope}
+\node[anchor=west, inner sep=0pt] (lg2t2) at ([xshift=0.77cm]lg2s2) {asset};
+\coordinate (lg2s3) at ([xshift=0.6cm]lg2t2.east);
+\begin{scope}[shift={(lg2s3)}] \node[ctag, anchor=west] at (0,0) {C}; \end{scope}
+\node[anchor=west, inner sep=0pt] (lg2t3) at ([xshift=0.77cm]lg2s3) {control (protection)};
+\coordinate (lg2s4) at ([xshift=0.6cm]lg2t3.east);
+\begin{scope}[shift={(lg2s4)}] \node[avtag, anchor=west] at (0,0) {AV}; \end{scope}
+\node[anchor=west, inner sep=0pt] (lg2t4) at ([xshift=0.85cm]lg2s4) {attack vector};
+\coordinate (lg2s5) at ([xshift=0.6cm]lg2t4.east);
+\begin{scope}[shift={(lg2s5)}] \node[otag, anchor=west] at (0,0) {O}; \end{scope}
+\node[anchor=west, inner sep=0pt] (lg2t5) at ([xshift=0.65cm]lg2s5) {out of scope (not analysed)};
 \end{scope}
-\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (-0.2,-11.470000000000002) rectangle (6.366666666666666,-7.510000000000001);
-\begin{scope} \clip[rounded corners=4pt] (-0.2,-11.470000000000002) rectangle (6.366666666666666,-7.510000000000001); \fill[orange!72!black] (-0.2,-7.970000000000001) rectangle (6.366666666666666,-7.510000000000001); \end{scope}
-\draw[draw=orange!72!black, line width=.8pt, rounded corners=4pt] (-0.2,-11.470000000000002) rectangle (6.366666666666666,-7.510000000000001);
-\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (0.04999999999999999,-7.740) {Assets (A)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-8.150) {\textcolor{orange!72!black}{\textbf{A01}}~ Data};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-8.550) {\textcolor{orange!72!black}{\textbf{A02}}~ one-way tables (fine bins, per class)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-8.950) {\textcolor{orange!72!black}{\textbf{A03}}~ pair tables (coarse bins)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-9.350) {\textcolor{orange!72!black}{\textbf{A04}}~ tree tables (root; parent, child; class)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-9.750) {\textcolor{orange!72!black}{\textbf{A05}}~ Global Noisy Count Table};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-10.150) {\textcolor{orange!72!black}{\textbf{A06}}~ Synthetic Data};
-\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (6.616666666666666,-11.470000000000002) rectangle (13.183333333333334,-7.510000000000001);
-\begin{scope} \clip[rounded corners=4pt] (6.616666666666666,-11.470000000000002) rectangle (13.183333333333334,-7.510000000000001); \fill[red!72!black] (6.616666666666666,-7.970000000000001) rectangle (13.183333333333334,-7.510000000000001); \end{scope}
-\draw[draw=red!72!black, line width=.8pt, rounded corners=4pt] (6.616666666666666,-11.470000000000002) rectangle (13.183333333333334,-7.510000000000001);
-\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (6.866666666666666,-7.740) {Control (C) and attack vectors (AV)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-8.150) {\textcolor{green!45!black}{\textbf{C01}}~ noise share + SecAgg$^{+}$ mask  \\\hspace*{2.1em}(on DF1, DF3, DF5)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-8.950) {\textcolor{red!72!black}{\textbf{AV1}}~ Skip noise\\\hspace*{2.1em}(on Gateway $\rightarrow$ P1)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-9.750) {\textcolor{red!72!black}{\textbf{AV2}}~ Honest-but-curious server reads the uplinks\\\hspace*{2.1em}(on DF1, DF3, DF5)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-10.550) {\textcolor{red!72!black}{\textbf{AV3}}~ Eavesdropper on the uplink and the downlink\\\hspace*{2.1em}(on DF1, DF2, DF3, DF4, DF5)};
-\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (13.433333333333334,-11.470000000000002) rectangle (20.0,-7.510000000000001);
-\begin{scope} \clip[rounded corners=4pt] (13.433333333333334,-11.470000000000002) rectangle (20.0,-7.510000000000001); \fill[black!62] (13.433333333333334,-7.970000000000001) rectangle (20.0,-7.510000000000001); \end{scope}
-\draw[draw=black!62, line width=.8pt, rounded corners=4pt] (13.433333333333334,-11.470000000000002) rectangle (20.0,-7.510000000000001);
-\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (13.683333333333334,-7.740) {Data flows (DF)};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-8.150) {\textbf{DF1}~ P1 $\rightarrow$ P2};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-8.550) {\textbf{DF2}~ P3 $\rightarrow$ P1};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-8.950) {\textbf{DF3}~ P1 $\rightarrow$ P2};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-9.350) {\textbf{DF4}~ P3 $\rightarrow$ P1};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-9.750) {\textbf{DF5}~ P1 $\rightarrow$ P2};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-10.150) {\textbf{DF6}~ P2 $\rightarrow$ Global Noisy Count Table};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-10.550) {\textbf{DF7}~ P3 $\rightarrow$ Synthetic Data};
-\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-10.950) {\textbf{DF8}~ P4 $\rightarrow$ IDS Operator: Result};
+\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (-0.2,-11.100000000000001) rectangle (6.366666666666666,-7.010000000000001);
+\begin{scope} \clip[rounded corners=4pt] (-0.2,-11.100000000000001) rectangle (6.366666666666666,-7.010000000000001); \fill[orange!72!black] (-0.2,-7.470000000000001) rectangle (6.366666666666666,-7.010000000000001); \end{scope}
+\draw[draw=orange!72!black, line width=.8pt, rounded corners=4pt] (-0.2,-11.100000000000001) rectangle (6.366666666666666,-7.010000000000001);
+\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (0.04999999999999999,-7.240) {Assets (A), by group};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-7.650) {\textbf{Raw data} \textcolor{black!55}{(sensitive)}\\\hspace*{0.6em}\textcolor{orange!72!black}{\textbf{A01}}~raw traffic};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-8.390) {\textbf{Gateway contributions} \textcolor{black!55}{(sensitive, one noise share each)}\\\hspace*{0.6em}\textcolor{orange!72!black}{\textbf{A02}}~one-way tables, \textcolor{orange!72!black}{\textbf{A03}}~pair tables, \textcolor{orange!72!black}{\textbf{A04}}~tree tables};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-9.130) {\textbf{DP outputs} \textcolor{black!55}{(released under DP)}\\\hspace*{0.6em}\textcolor{orange!72!black}{\textbf{A05}}~global noisy count table, \textcolor{orange!72!black}{\textbf{A06}}~synthetic data};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (0.09999999999999998,-9.870) {\textbf{Protocol secrets} \textcolor{black!55}{(secret)}\\\hspace*{0.6em}\textcolor{orange!72!black}{\textbf{A07}}~noise share, \textcolor{orange!72!black}{\textbf{A08}}~SecAgg$^{+}$ keys and shares};
+\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (6.616666666666666,-11.100000000000001) rectangle (13.183333333333334,-7.010000000000001);
+\begin{scope} \clip[rounded corners=4pt] (6.616666666666666,-11.100000000000001) rectangle (13.183333333333334,-7.010000000000001); \fill[red!72!black] (6.616666666666666,-7.470000000000001) rectangle (13.183333333333334,-7.010000000000001); \end{scope}
+\draw[draw=red!72!black, line width=.8pt, rounded corners=4pt] (6.616666666666666,-11.100000000000001) rectangle (13.183333333333334,-7.010000000000001);
+\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (6.866666666666666,-7.240) {Control (C) and attack vectors (AV)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-7.650) {\textcolor{green!45!black}{\textbf{C01}}~noise share + SecAgg$^{+}$ mask (DF1, DF3, DF5)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-8.020) {\textcolor{red!72!black}{\textbf{AV1}}~Skip noise\\\hspace*{2.1em}(on P1; STRIDE: T, leads to I)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-8.760) {\textcolor{red!72!black}{\textbf{AV2}}~Honest-but-curious server reads the uplinks\\\hspace*{2.1em}(on DF1, DF3, DF5; STRIDE: I)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-9.500) {\textcolor{red!72!black}{\textbf{AV3}}~Eavesdropper on the uplink and the downlink\\\hspace*{2.1em}(on DF0--DF5; STRIDE: I)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (6.916666666666666,-10.240) {\textcolor{red!72!black}{\textbf{AV4}}~Membership inference on the release\\\hspace*{2.1em}(on DF7; STRIDE: I)};
+\path[fill=white, rounded corners=4pt, drop shadow={opacity=.18, shadow xshift=.5pt, shadow yshift=-.7pt}] (13.433333333333334,-11.100000000000001) rectangle (20.0,-7.010000000000001);
+\begin{scope} \clip[rounded corners=4pt] (13.433333333333334,-11.100000000000001) rectangle (20.0,-7.010000000000001); \fill[teal!60!black] (13.433333333333334,-7.470000000000001) rectangle (20.0,-7.010000000000001); \end{scope}
+\draw[draw=teal!60!black, line width=.8pt, rounded corners=4pt] (13.433333333333334,-11.100000000000001) rectangle (20.0,-7.010000000000001);
+\node[anchor=west, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt] at (13.683333333333334,-7.240) {Entry points (EP) and threats out of scope (O)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-7.650) {\textcolor{teal!45!black}{\textbf{EP1}}~capture interface of the gateway (TB1)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-8.020) {\textcolor{teal!45!black}{\textbf{EP2}}~federation endpoint of the server (TB2)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-8.390) {\textcolor{teal!45!black}{\textbf{EP3}}~federation client of the gateway (TB1)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-8.760) {\textcolor{teal!45!black}{\textbf{EP4}}~release interface to the data user (TB3)};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-9.130) {\textcolor{black!55}{\textit{Out of scope, not analysed:}}};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-9.500) {\textcolor{black!55}{\textbf{O1}}~malicious gateway: poisoning, Byzantine behaviour};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-9.870) {\textcolor{black!55}{\textbf{O2}}~malicious server: deviation, forged messages};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-10.240) {\textcolor{black!55}{\textbf{O3}}~side channels: timing, message sizes};
+\node[anchor=north west, align=left, inner sep=0pt, font=\sffamily\scriptsize] at (13.733333333333334,-10.610) {\textcolor{black!55}{\textbf{O4}}~availability: dropouts, denial of service};
 \end{tikzpicture}
