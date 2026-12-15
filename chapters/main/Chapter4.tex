@@ -34,6 +34,76 @@ Figure~\ref{fig:res_partition} shows the non-IID partition of the first seed. Wi
 \label{fig:res_partition}
 \end{figure}
 
+\subsection{One Training Packet Through FedDP-Marginal}\label{subsec:res_worked_example}
+This subsection follows one training packet from the CSV file of the dataset authors to what the server records, in the run MGs-eps1 with seed 0 ($\varepsilon = 1$, $B_{\text{fine}} = 64$, $B_{\text{coarse}} = 16$). The packet is fixed by a rule rather than chosen by hand: it is the first training row of class WILL held by gateway 2, the smallest gateway of seed 0 with 4,810 rows, that is an MQTT CONNECT packet with the Will Flag set. Every number below is computed from the files of the run by a script of the thesis repository (\texttt{scripts/make\_worked\_example.py}).
+
+\subsubsection*{The CSV Row}
+The packet is data line 143,135 of \texttt{WILL\_DDoS\_AD\_1.csv}, frame 236,158 of its capture, as exported by the dataset authors (33 columns; the line is wrapped here at commas):
+{\footnotesize
+\begin{verbatim}
+"236158","Connect Command","","Exactly once delivery (Assured Delivery)","",
+"1623989342.276103000","MQTT","192.168.90.101","108","0.000355000","370.140282000","108",
+"20089","0.003380000","0.003735000","54","64256","Not set","Not set","Set","Set","100","6",
+"8","","Set","Set","Set","2","15","","52","Connect Command"
+\end{verbatim}
+}
+\noindent The columns follow the header of the file: frame number, message type, the two QoS levels, requested QoS, epoch time, protocol, source address, frame length, time delta from the previous frame, time since the first frame, frame length, stream index, initial round-trip time, time since the first frame of the TCP stream, TCP segment length, window size, the SYN, Reset and ACK flags, the clean-session flag, keep-alive, user-name length, password length, retain, clean-session flag, Will Retain, Will Flag, will-message length, will-topic length, topic length, message length and the summary. The schema rule of Section~\ref{subsec:schema} removes the columns that place a packet within a capture or a tool session (frame number, epoch time, time since the first frame, stream index), the source address, the summary and the first copy of each column exported twice (frame length and clean-session flag), and keeps the remaining 25 columns, from which preprocessing forms the 37 attributes of FedDP-Marginal and the 59 input columns of the CVAE.
+
+\subsubsection*{From the Row to Fine Bins}
+Table~\ref{tab:res_worked_example} applies Equations~\eqref{eq:fine_bin} and~\eqref{eq:fine_edges} to eight of the 13 numeric attributes of the packet, and gives the discrete values of three flags and three categorical attributes. The TCP segment length of 54 bytes falls in fine bin 37, whose edges are 41.3 and 61.6 bytes: bin 37 holds the segment lengths from 42 to 61 bytes. The neighbouring bins of this attribute span $[27.7, 41.3)$ and $[61.6, 91.5)$ bytes, each about 1.48 times wider than the one below, while near the bottom of the range a fine bin of the same attribute spans less than one byte.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{One training packet through the pooled encoding: CSV value, standardised value $z$, fine bin $b$ and the interval of raw values that the bin holds (Equations~\eqref{eq:fine_bin} and~\eqref{eq:fine_edges}; run MGs-eps1, seed 0)}
+\label{tab:res_worked_example}
+\begin{tabularx}{\textwidth}{Xrrrl}
+\toprule
+\textbf{Attribute} & \textbf{CSV value} & $\boldsymbol{z}$ & \textbf{Bin $\boldsymbol{b}$} & \textbf{Raw interval of the bin} \\
+\midrule
+Time delta from the previous frame & 0.000355\,s & $-0.742$ & 27 & $[0.000297, 0.000541)$\,s \\
+Frame length on the wire & 108 & $0.080$ & 32 & $[100.2, 116.0)$\,B \\
+TCP segment length & 54 & $0.886$ & 37 & $[41.3, 61.6)$\,B \\
+Calculated window size & 64,256 & $0.369$ & 34 & $[53{,}363, 89{,}158)$\,B \\
+Keep-alive & 100 & $2.204$ & 46 & $[97.0, 128.9)$\,s \\
+User-name length & 6 & $2.585$ & 48 & $[5.62, 6.33)$\,B \\
+Password length & 8 & $2.619$ & 48 & $[7.25, 8.25)$\,B \\
+MQTT message length & 52 & $1.545$ & 41 & $[40.6, 53.6)$\,B \\
+\midrule
+Will Flag, Will Retain & Set, Set & & 1, 1 & 2 values each \\
+SYN flag & Not set & & 0 & 2 values \\
+Message type & Connect Command & & 1 & 11 categories \\
+QoS level of the will & Exactly once & & 1 & 4 categories \\
+Protocol & MQTT & & 1 & 4 categories \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The equally spaced grid of Equation~\eqref{eq:fine_edges} wastes many of its bins on this data. Of the 64 fine bins of each of the 13 numeric attributes, between 25 and 63 hold no row of the pooled training split, and between 0 and 53 cannot hold any value that the field can take under its specification (a negative length, an interval between two whole bytes or seconds, or a value beyond the largest the field can encode; the bounds are those of the phase-0 encoding of Section~\ref{subsec:mg_selection}). For the TCP segment length the two counts are 47 and 36, so 17 of its 64 fine bins hold at least one training row.
+
+\subsubsection*{From Fine Bins to the Release-1 Vector}
+Gateway 2 builds its Release-1 vector from its own 4,810 rows. The vector has $L_1 = 5{,}382$ entries (Equation~\eqref{eq:release_lengths}), and the packet adds 1 to 37 of them, one in the table of each attribute. The entry for the TCP segment length, class WILL and fine bin 37 is entry 1,893 (counting from 0). Gateway 2 holds 5 training rows in this cell. It adds its share of the Skellam noise, with variance 404.0 (standard deviation 20.1) at $\varepsilon = 1$, and sends 0 for this entry. Over the five gateways the cell holds 48 rows, and the server recovers the noisy sum $-7$, whose noise has a standard deviation of 44.9. A fine cell of a rare class is thus below the noise at $\varepsilon = 1$. Release~1 places the coarse cut-points and refines a sampled coarse bin to a fine bin, while the class-conditional tables that drive the sampling are the coarse tables of Release~3, whose cells hold more rows (Section~\ref{sec:res_interpretation}).
+
+\subsubsection*{What the Server Records}
+Each gateway sends its vector through SecAgg$^+$ as uint32 values (Section~\ref{subsec:feddp_marginal}). Table~\ref{tab:res_server_log} reproduces the server's record of the three releases of this run (file \texttt{mg\_rounds.jsonl} of the run). The secure sum equals the exact sum of the five vectors in every entry of every release, and the run exchanges 535,676 bytes in all. The first release takes 18.2\,s, of which 15.0\,s is the setup stage of the first round, which includes the start-up of the simulation; all times are compute times on one machine (Section~\ref{subsec:eval_protocols}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Server record of the three releases of run MGs-eps1, seed 0: entries of each gateway's vector, bytes sent by the five gateways together (up) and by the server (down), time, and the largest difference between the secure sum and the exact sum of the gateways' vectors}
+\label{tab:res_server_log}
+\begin{tabularx}{\textwidth}{Xrrrrr}
+\toprule
+\textbf{Release} & \textbf{Entries} & \textbf{Bytes up} & \textbf{Bytes down} & \textbf{Seconds} & \textbf{Max.\ difference} \\
+\midrule
+1: one-way fine histograms per class & 5,382 & 127,346 & 28,001 & 18.21 & 0 \\
+2: pairwise coarse counts & 7,381 & 167,326 & 41,986 & 0.73 & 0 \\
+3: tree-edge and root tables per class & 5,382 & 127,346 & 43,671 & 0.74 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
 \subsection{Leakage and Label-Reliability Checks}
 Table~\ref{tab:res_leakage} gives the outcome of the five checks of Table~\ref{tab:leakage_checks}. Only one flag was raised.
 
