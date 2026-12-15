@@ -724,12 +724,27 @@ The marginal generator and the neural generator represent features differently:
 \begin{itemize}
     \item \textbf{Tabular schema ($d = 37$ attributes):} FedDP-Marginal queries count tables over 37 discrete or discretised attributes:
     \begin{itemize}
-        \item 13 numeric attributes (for example inter-arrival times, segment lengths, TCP window sizes), discretised into $B_{\text{fine}} = 64$ uniform bins over the normalised interval $[-5, 5]$, which matches the $\pm 5\sigma$ clipping of preprocessing (Section~\ref{subsec:mg_selection} selects the number of fine bins by a search whose every step is fixed in advance, and compares it with a stated rule);
+        \item 13 numeric attributes (for example inter-arrival times, segment lengths, TCP window sizes), discretised into $B_{\text{fine}} = 64$ uniform bins over the normalised interval $[-5, 5]$, which matches the $\pm 5\sigma$ clipping of preprocessing; the edges of these bins in raw units are given below (Section~\ref{subsec:mg_selection} selects the number of fine bins by a search whose every step is fixed in advance, and compares it with a stated rule);
         \item 19 binary attributes: 7 protocol flags (\texttt{syn}, \texttt{reset}, \texttt{acknowledgment}, \texttt{retain}, \texttt{clean\_session\_flag\_2}, \texttt{will\_retain}, \texttt{will\_flag}) and 12 \texttt{\_is\_na} indicators;
         \item 5 categorical attributes (\texttt{message\_type}, \texttt{qos\_level\_1}, \texttt{qos\_level\_2}, \texttt{requested\_qos}, \texttt{protocol}), kept as discrete variables in the tables.
     \end{itemize}
     \item \textbf{One-hot representation ($D = 59$):} The CVAE baseline works on $\mathbb{R}^{D}$ with $D = 59$, obtained by expanding the 5 categorical attributes into 27 one-hot columns ($13 + 19 + 27 = 59$; Table~\ref{tab:feature_schema}).
 \end{itemize}
+
+\subsubsection*{Fine Bins and Their Edges}
+A numeric attribute $i$ enters FedDP-Marginal as the standardised value of Section~\ref{subsec:preprocessing}. Let $x$ be its raw value, $s_i$ its unit factor (1,000 for the time delta, which is converted from seconds to milliseconds, and 1 otherwise), $g_i$ its transformation ($g_i(v) = \log(1 + v)$ for a skewed column and $g_i(v) = v$ otherwise), and $\mu_i$ and $\sigma_i$ the mean and standard deviation of $g_i(s_i x)$ on the pooled training split. With the clipping bound $c = 5$, the standardised value and its fine bin are
+\begin{equation}
+z_i(x) = \min\!\left(c, \max\!\left(-c, \frac{g_i(s_i x) - \mu_i}{\sigma_i}\right)\right), \qquad b_i(x) = \min\!\left(B_{\text{fine}} - 1, \left\lfloor \frac{z_i(x) + c}{2c}\, B_{\text{fine}} \right\rfloor\right).
+\label{eq:fine_bin}
+\end{equation}
+Fine bin $b$ of attribute $i$ ($b = 0, \dots, B_{\text{fine}} - 1$) therefore holds the raw values in $[e_{i,b}, e_{i,b+1})$, whose edges are the images of the equally spaced points $z_b = -c + 2cb/B_{\text{fine}}$ on the standardised scale:
+\begin{equation}
+e_{i,b} = \frac{1}{s_i}\, g_i^{-1}\!\left(\mu_i + \sigma_i z_b\right), \qquad z_b = -c + \frac{2c\, b}{B_{\text{fine}}}, \qquad b = 0, \dots, B_{\text{fine}},
+\label{eq:fine_edges}
+\end{equation}
+with $g_i^{-1}(u) = e^{u} - 1$ for a log-transformed column. The first and the last bin also take the values clipped at $-c$ and $+c$. The bins have equal width on the standardised scale. On the raw scale of a log-transformed column they widen geometrically: $e_{i,b+1} + 1/s_i = (e_{i,b} + 1/s_i)\, \exp(2c\sigma_i / B_{\text{fine}})$, so that a bin near the bottom of the range spans a fraction of a unit and a bin near the top spans thousands of units.
+
+Equations~\eqref{eq:fine_bin} and~\eqref{eq:fine_edges} hold for every bin of every numeric attribute; only $s_i$, $g_i$, $\mu_i$ and $\sigma_i$ change between attributes. Two consequences follow. First, the edges depend on $\mu_i$ and $\sigma_i$, which are statistics of the pooled training split, so the fine grid is fixed before the releases from pooled data (Section~\ref{subsec:threat_model}). Second, the grid is spread over $\mu_i \pm c\sigma_i$ regardless of what the field can hold, so some bins lie where no value of the field can fall, such as below zero for a length or between two whole numbers for a byte count; such a bin costs noise in every class table of Release~1 and carries no count. Section~\ref{subsec:res_worked_example} applies the equations to one training packet and counts these bins on the training split. The phase-0 encoding of Section~\ref{subsec:mg_selection} replaces $\mu_i$ and $\sigma_i$ by the public range of each field.
 
 \subsubsection*{Three-Release Protocol}
 The protocol issues three releases in sequence and divides the privacy budget between them:
@@ -738,6 +753,12 @@ The protocol issues three releases in sequence and divides the privacy budget be
     \item \textbf{Release 2 (coarse pairwise marginals, pooled over classes):} Gateways count all $\binom{d}{2} = 666$ attribute pairs $(X_i, X_j)$ over the coarse bins, pooled over all classes. Pooling maximises the count per cell and bounds the table size to $B_{\text{coarse}}^2$, which limits the effect of the privacy noise on dependency estimation.
     \item \textbf{Release 3 (tree-edge marginals per class):} Using the structure derived from Release~2, the server requests the joint tables of the $d - 1$ edges of the global Chow--Liu tree, conditioned on the class $y = c$, over the coarse bins (at most $B_{\text{coarse}}^2 \cdot C$ cells, so that the noise does not swamp the rare classes), together with the class-conditional table of the root attribute over the coarse bins.
 \end{itemize}
+In each release a gateway sends one integer vector: its tables one after the other, in the order of the attributes of the schema, each table flattened in row-major order (in Release~1, class first and fine value second). Let $n_i$ be the number of fine values of attribute $i$ ($B_{\text{fine}}$ for a numeric attribute, 2 for a flag and the number of categories for a categorical attribute), $m_i$ its number of coarse values (at most $B_{\text{coarse}}$ for a numeric attribute, since empty quantile bins are merged, and $n_i$ otherwise), and $C$ the number of classes. The three vectors have the lengths
+\begin{equation}
+L_1 = C \sum_{i=1}^{d} n_i, \qquad L_2 = \sum_{i < j} m_i m_j, \qquad L_3 = C\Bigl(m_{\text{root}} + \sum_{(u,v) \in T^\star} m_u m_v\Bigr).
+\label{eq:release_lengths}
+\end{equation}
+$L_1$ depends only on the schema and $B_{\text{fine}}$: with $C = 6$, 13 numeric attributes, 19 flags and 27 categories, $L_1 = 6\,(13 \cdot 64 + 19 \cdot 2 + 27) = 5{,}382$ at $B_{\text{fine}} = 64$. $L_2$ and $L_3$ depend on the coarse cut-points and on $T^\star$, which are known only after Releases~1 and~2. A record adds 1 to exactly $d = 37$ entries of the Release-1 vector, one in the table of each attribute, which is the basis of the sensitivity below.
 
 \subsubsection*{One Global Chow--Liu Tree}
 FedDP-Marginal builds a single global Chow--Liu dependency tree~\cite{chow1968}, pooled over all classes, rather than one tree per class. From the post-processed tables of Release~2, the server computes the empirical mutual information (MI)~\cite[Def.~1]{chow1968} between attributes and extracts the maximum-weight dependence tree~\cite[Def.~2]{chow1968} $T^\star$, which gives the optimal tree approximation~\cite[Sec.~III]{chow1968}, with Kruskal's algorithm~\cite[Construction~A]{kruskal1956} applied to the edges in decreasing order of weight~\cite[Sec.~IV]{chow1968}:
