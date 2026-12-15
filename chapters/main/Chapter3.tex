@@ -172,7 +172,7 @@ Table~\ref{tab:exp_matrix} lists the configurations; the generators and mechanis
 \textbf{MGr-eps\{1,5,10\}} & MGs with server post-processing (fusion, IPF~\cite{deming1940}, smoothing) & As MGs & As MGs & Post-processing (spends no extra $\varepsilon$) \\
 \textbf{MGd-eps\{1,5,10\}} & Gaussian noise, simulated inside one process & Noisy count tables & Distributed DP (zCDP~\cite{bun2016}) & Accounting variant \\
 \textbf{MGl-eps\{1,5,10\}} & Each gateway adds full noise; no secure aggregation & Noisy count tables & Local DP~\cite{kasiviswanathan2011} & No trust in other gateways \\
-\textbf{MGb-eps5} & FedDP-Marginal with 2nd-order Bayesian net (PrivBayes-style~\cite{zhang2017privbayes}) & Pairwise count tables & Distributed DP (simulated) & Dependency extension \\
+\textbf{MGb-eps5} & FedDP-Marginal with 2nd-order Bayesian net (PrivBayes-\allowbreak style~\cite{zhang2017privbayes}) & Pairwise count tables & Distributed DP (simulated) & Dependency extension \\
 \textbf{FedMLP / FedMLPcw} & MLP classifier trained directly with FedAvg, no generator & Classifier weights & None, DP or SecAgg & Reference (releases no data) \\
 \end{longtable}
 \endgroup
