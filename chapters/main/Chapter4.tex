@@ -419,7 +419,7 @@ Table~\ref{tab:res_per_class} and Figure~\ref{fig:res_per_class} break the score
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Test F1 per class (mean over three seeds; classifier chosen on validation)}
+\caption{Test F1 per class (mean over three seeds; classifier chosen on validation). B3 decodes with the residual-noise decoder, a non-private reference; the same trained model with the plain decoder, which every DP configuration of the CVAE uses, is given on the next row (Section~\ref{subsec:cvae})}
 \label{tab:res_per_class}
 \begin{tabularx}{\textwidth}{Xcccccc}
 \toprule
@@ -429,6 +429,7 @@ B0, RF (real data only) & 0.521 & 0.559 & 0.362 & 0.560 & 0.256 & 0.428 \\
 B1b, RF (SMOTE) & 0.548 & 0.585 & 0.450 & 0.556 & 0.381 & 0.511 \\
 \midrule
 B3 (CVAE, no protection) & 0.623 & 0.318 & 0.418 & 0.426 & 0.336 & 0.356 \\
+B3, plain decoder (as M1) & 0.555 & 0.428 & 0.366 & 0.409 & 0.357 & 0.330 \\
 M1-eps1 & 0.339 & 0.319 & 0.102 & 0.095 & 0.042 & 0.156 \\
 M3o-eps5 & 0.510 & 0.391 & 0.125 & 0.115 & 0.096 & 0.287 \\
 M1o-eps10 & 0.499 & 0.408 & 0.119 & 0.238 & 0.199 & 0.188 \\
@@ -448,7 +449,7 @@ MGs-nodp & 0.585 & 0.485 & 0.379 & 0.429 & 0.432 & 0.440 \\
 \label{fig:res_per_class}
 \end{figure}
 
-\textbf{H1} predicted that at $\varepsilon = 1$ the marginal generator would reach a higher class-level F1 on the classes defined by discrete header fields (INVALID, WILL). The point estimates support it: MGs-eps1 minus M1-eps1 is $+0.139$ for INVALID and $+0.222$ for WILL, and both exceed the largest seed standard deviation of the two configurations (0.086 and 0.073). \textbf{H2} predicted the reverse for the volumetric classes (BCF, SYN). The results do not support it: the difference is $+0.138$ for BCF and $+0.312$ for SYN, again in favour of FedDP-Marginal and above the largest seed standard deviation (0.047 for both). Per-class differences were compared with the seed spread only; the paired bootstrap of Section~\ref{subsec:decision_rule} was applied to the macro-F1 and to the mean rare-class recall.
+\textbf{H1} predicted that at $\varepsilon = 1$ the marginal generator would reach a higher class-level F1 on the classes defined by discrete header fields (INVALID, WILL). The point estimates support it: MGs-eps1 minus M1-eps1 is $+0.139$ for INVALID and $+0.222$ for WILL, and both exceed the largest seed standard deviation of the two configurations (0.086 and 0.073). \textbf{H2} predicted the reverse for the volumetric classes (BCF, SYN). The results do not support it: the difference is $+0.138$ for BCF and $+0.312$ for SYN, again in favour of FedDP-Marginal and above the largest seed standard deviation (0.047 for both). Section~\ref{sec:res_interpretation} examines why. Per-class differences were compared with the seed spread only; the paired bootstrap of Section~\ref{subsec:decision_rule} was applied to the macro-F1 and to the mean rare-class recall.
 
 \subsubsection*{Fidelity}
 Table~\ref{tab:res_fidelity} gives the fidelity measures. FedDP-Marginal is closer to the real numeric marginals than the CVAE with DP at the same budget: the Wasserstein distance at $\varepsilon = 5$ is 0.037 against 0.194, and at $\varepsilon = 10$ it is 0.049 against 0.176. The distance at $\varepsilon = 5$ is below the one at $\varepsilon = 10$; the two main configurations are not the same variant (MGr with fusion and 16 bins at $\varepsilon = 5$, MGs with 8 bins at $\varepsilon = 10$), so the two values are not points on one curve.
@@ -912,6 +913,41 @@ FedDP-Marginal, MGs-eps10 & 0.0002 & 0.0003 & 0.0022 & 0.0028 & 0.0058 & 0.0065 
 The two ratios are taken where each route adds its noise and are not the same quantity: a step of DP-SGD is one of thousands, whereas a released count is used as it is. They show where the difference lies. In each step, the signal of a rare class reaches the CVAE at or below the level of the noise, and the step is repeated until the budget is spent. The same budget reaches the count tables once, and for the median record of each rare class the count of its cell is more than 25 times the noise standard deviation at $\varepsilon = 1$. In addition, the CVAE has to learn a joint distribution over 59 columns from these noisy steps, whereas the tree needs only low-order tables. The numbers are consistent with the measured gap between the routes; they give its scale but do not test the cause separately.
 
 The second structural factor is the noise split. Under secure addition, each gateway can add only $1/K$ of the noise, and the sum still carries the calibrated total. That is valid because each release is a single additive sum. It is not valid for multi-epoch DP-SGD, so SecAgg$^+$ hides the updates of M3 in transit but does not change the noise it needs. This is consistent with distributed noise raising FedDP-Marginal by up to 0.10 of macro-F1 at the same $\varepsilon$, while M3 and M1 are the same within the noise.
+
+\subsubsection*{Why H2 Was Not Supported}
+H2 expected the CVAE to lead on BCF and SYN, because these volumetric attacks are described by several continuous timing and length attributes together, which a deep generator can model jointly and a tree of pairwise tables cannot (Section~\ref{par:hypotheses}). Table~\ref{tab:res_h2} splits the per-class gap at $\varepsilon = 1$ into the part that already exists without DP and the part that DP adds. Without DP, the CVAE is taken with the plain decoder, the decoder that M1 uses, so that the two CVAE rows do not differ in how rows are decoded. The numbers come from the ledger and the saved test predictions, computed by a script of the thesis repository (\texttt{scripts/make\_h2\_analysis.py}).
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Test F1 per attack class without DP and at $\varepsilon = 1$, the gap between the generators (FedDP-Marginal minus CVAE), and the F1 that DP costs each generator (mean over three seeds; classifier chosen on validation; differences computed before rounding). CVAE without DP: B3 with the plain decoder}
+\label{tab:res_h2}
+\begin{tabularx}{\textwidth}{l*{8}{>{\centering\arraybackslash}X}c}
+\toprule
+& \multicolumn{3}{c}{\textbf{Without DP}} & \multicolumn{3}{c}{\textbf{$\boldsymbol{\varepsilon = 1}$}} & \multicolumn{2}{c}{\textbf{Cost of DP}} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+\textbf{Class} & \textbf{CVAE} & \textbf{MGs} & \textbf{Gap} & \textbf{M1} & \textbf{MGs} & \textbf{Gap} & \textbf{CVAE} & \textbf{MGs} & \textbf{Largest sd} \\
+\midrule
+BCF & 0.428 & 0.485 & +0.058 & 0.319 & 0.457 & +0.138 & $-$0.108 & $-$0.028 & 0.039 / 0.047 \\
+SYN & 0.409 & 0.429 & +0.020 & 0.095 & 0.407 & +0.312 & $-$0.314 & $-$0.022 & 0.012 / 0.047 \\
+\midrule
+DELAYED & 0.366 & 0.379 & +0.014 & 0.102 & 0.250 & +0.148 & $-$0.264 & $-$0.129 & 0.059 / 0.059 \\
+INVALID & 0.357 & 0.432 & +0.075 & 0.042 & 0.181 & +0.139 & $-$0.314 & $-$0.251 & 0.021 / 0.086 \\
+WILL & 0.330 & 0.440 & +0.111 & 0.156 & 0.378 & +0.222 & $-$0.174 & $-$0.062 & 0.076 / 0.073 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three points follow from the table and from the predictions behind it.
+
+First, the premise of H2 does not hold before any noise is added. Without DP, the CVAE is not ahead on either volumetric class: FedDP-Marginal leads by $+0.058$ on BCF and $+0.020$ on SYN, both above the largest seed standard deviation of the two configurations (0.039 and 0.012). On packet-level records of this dataset, the pairwise tables of a Chow--Liu tree describe these two classes at least as well as the CVAE.
+
+Second, DP widens the gap on the two classes in different ways. On SYN the CVAE loses the class itself: its SYN recall falls from 0.312 to 0.076 and its SYN precision from 0.602 to 0.137, while FedDP-Marginal loses 0.022 of F1. This matches Table~\ref{tab:res_noise_signal}, where the noise of one DP-SGD step at $\varepsilon = 1$ is at least 0.948 times the largest SYN signal. On BCF, whose noise-to-signal bound is 0.111, the CVAE keeps the class: its BCF recall rises from 0.497 to 0.547. Its BCF F1 falls because its BCF precision falls from 0.380 to 0.227. The test rows of the other five classes that the detector labels BCF rise from 4,081 to 9,180 of 25,000 (mean over the seeds), and most of them are rows of DELAYED, SYN, INVALID and WILL (1,698, 2,114, 2,038 and 2,299). With FedDP-Marginal at $\varepsilon = 1$ the same count is 5,508. The loss on BCF is therefore a consequence of the loss of the rare classes: once the generator no longer produces them, the detector assigns their real packets to a class that it still knows, and the F1 of that class falls with them. A per-class hypothesis on F1 cannot be read for one class in isolation.
+
+Third, part of the support for H1 also exists without DP. On INVALID, $+0.075$ of the $+0.139$ is present without DP, and on WILL $+0.111$ of the $+0.222$; DP adds the rest.
+
+These readings carry the limits of Section~\ref{subsec:res_rq2}: the chosen classifiers differ (MLP for both CVAE rows and for MGs without DP, RF for MGs-eps1), the two CVAE rows are separate models with their own settings (Section~\ref{subsec:hpo}), and the class-level differences are compared with the seed spread only.
 
 \subsubsection*{Why the Curve Flattens Between $\varepsilon = 5$ and $\varepsilon = 10$}
 FedDP-Marginal without DP reaches 0.459, only 0.026 above MG-eps10. Beyond a moderate budget, the limiting factor is what a Chow--Liu tree over 37 attributes, sampled one packet at a time, can represent. The classifier is limited too: the real-data references show that per-packet separation of the rare classes is hard.
