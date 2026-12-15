@@ -32,26 +32,32 @@ Internal validity rests on holding everything except the studied factors fixed. 
 Under this design, differences between configurations are attributable to the generator and to the protection mechanism, subject to the limits listed in Section~\ref{sec:methodology_limitations}. The design does not claim that extraneous influences are eliminated: hyper-parameter selection, the choice of capture groups, and the number of seeds all remain sources of variation, and Section~\ref{sec:methodology_limitations} states how far each is covered.
 
 \subsubsection*{Research Questions and Design Mapping}
-Table~\ref{tab:rq_design} maps each research question to the comparison, the evaluation protocol, and the measures used to answer it. The protocols are defined in Section~\ref{subsec:eval_protocols}. Training-and-testing notation follows common usage: TRTR trains and tests on real data; TSTR trains on synthetic data and tests on real data; TAug trains on real plus synthetic data; TAugR adds synthetic rows only for the rare classes; local augmentation supplements each gateway's own classifier with synthetic rows for classes it lacks.
+Table~\ref{tab:rq_design} maps each research question, worded as in Section~\ref{subsec:rq}, to the comparison, the evaluation protocol, and the measures used to answer it. The protocols are defined in Section~\ref{subsec:eval_protocols}. Training-and-testing notation follows common usage: TRTR trains and tests on real data; TSTR trains on synthetic data and tests on real data; TAug trains on real plus synthetic data; TAugR adds synthetic rows only for the rare classes; local augmentation supplements each gateway's own classifier with synthetic rows for classes it lacks.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Research questions and their experimental design}
 \label{tab:rq_design}
-\begin{tabularx}{\textwidth}{lL{3.0cm}L{4.4cm}L{2.6cm}X}
+\newcommand{\rqrow}[1]{\multicolumn{3}{@{}p{\textwidth}@{}}{#1} \\ \addlinespace[3pt]}
+\begin{tabularx}{\textwidth}{@{}L{6.2cm}L{3.4cm}X@{}}
 \toprule
-\textbf{RQ} & \textbf{Question (short form)} & \textbf{Compared configurations} & \textbf{Protocols} & \textbf{Primary measures} \\
+\textbf{Compared configurations} & \textbf{Protocols} & \textbf{Primary measures} \\
 \midrule
-\textbf{RQ1} & Can synthetic data built by the federation replace pooling and a detector trained directly by DP federated learning? & MG (synthetic data only) against FedMLP with DP-FedSGD (noise split) at the same $\varepsilon$; B0 (pooled real data) as reference; a gateway's own detector with and without synthetic rows; TAug against B1a and B1b (control) & TSTR, local augmentation; TAug and TAugR as controls & Macro-F1 over six classes; mean recall of the rare classes \\
+\rqrow{\textbf{RQ1.} \emph{\RQoneText{}}}
+MG (synthetic data only) against FedMLP with DP-FedSGD (noise split) at the same $\varepsilon$; B0 (pooled real data) as reference; a gateway's own detector with and without synthetic rows; TAug against B1a and B1b (control) & TSTR, local augmentation; TAug and TAugR as controls & Macro-F1 over six classes; mean recall of the rare classes \\
 \midrule
-\textbf{RQ2} & Does the count-table generator keep more of the rare classes than the deep generator at the same budget, as H1 and H2 predict per class? & MGs, MGr and MGl against M1, M1o, M3, M3o (federated CVAE with DP), at $\varepsilon \in \{1, 5, 10\}$; B3 and MGs-nodp as references without DP & TSTR & Macro-F1; rare-class recall; per-class F1; MB per round; number of rounds \\
+\rqrow{\textbf{RQ2.} \emph{\RQtwoText{}}}
+MGs, MGr and MGl against M1, M1o, M3, M3o (federated CVAE with DP), at $\varepsilon \in \{1, 5, 10\}$; B3 and MGs-nodp as references without DP & TSTR & Macro-F1; rare-class recall; per-class F1; MB per round; number of rounds \\
 \midrule
-\textbf{RQ3} & What does keeping $\varepsilon$ cost under weaker trust and for a larger protected unit? & MGs calibrated for $t = 5$ against suffix \texttt{-t} ($t = 3, 2$) and against MGl; suffixes \texttt{-strm}, \texttt{-cap} & TSTR; privacy accounting & Macro-F1; $\varepsilon$ as a function of honest gateways $h$ \\
+\rqrow{\textbf{RQ3.} \emph{\RQthreeText{}}}
+MGs calibrated for $t = 5$ against suffix \texttt{-t} ($t = 3, 2$) and against MGl; suffixes \texttt{-strm}, \texttt{-cap} & TSTR; privacy accounting & Macro-F1; $\varepsilon$ as a function of honest gateways $h$ \\
 \midrule
-\textbf{Support} & Measured, not posed as a question & B3 against M2 (cost of SecAgg$^+$); membership attacks; fidelity; sensitivity worlds; split and column checks & Cost monitoring; privacy measurements & Bytes; time; membership attack AUC; Wasserstein; C2ST \\
+\rqrow{\textbf{Support.} Measured, not posed as a question}
+B3 against M2 (cost of SecAgg$^+$); membership attacks; fidelity; sensitivity worlds; split and column checks & Cost monitoring; privacy measurements & Bytes; time; membership attack AUC; Wasserstein; C2ST \\
 \midrule
-\textbf{Guide} & Configuration per deployment requirement (O4), derived from the answers & All valid rows of the scorecard & Requirement-\allowbreak driven rule (Section~\ref{subsec:req_rule}) & Satisfaction of the requirement vector \\
+\rqrow{\textbf{Guide.} Configuration per deployment requirement (objective O4), derived from the answers; not a research question}
+All valid rows of the scorecard & Requirement-\allowbreak driven rule (Section~\ref{subsec:req_rule}) & Satisfaction of the requirement vector \\
 \bottomrule
 \end{tabularx}
 \end{table}

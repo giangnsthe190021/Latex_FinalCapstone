@@ -49,17 +49,21 @@ The measurements need an instrument. The study therefore builds PP-FedData, a fe
 \end{itemize}
 
 \subsection{Research Questions}\label{subsec:rq}
+% The wording of the three questions is defined once here and reused in Table~\ref{tab:rq_design}.
+\newcommand{\RQoneText}{When the gateways cannot pool their packets, can a detector trained only on synthetic packets that the gateways build together under a formal DP guarantee replace a detector trained directly by federated learning under the same guarantee, in macro-F1, and do such packets improve the detector of a gateway that lacks some attack classes?}
+\newcommand{\RQtwoText}{At the same privacy budget and data partition, does FedDP-Marginal, which spends the budget on three releases of noisy count tables, keep more of the rare classes for the detector than a federated CVAE, which spends it over many noisy gradient steps, and, at the strict budget $\varepsilon = 1$, do the per-class differences follow hypotheses H1 and H2: in favour of the count tables on the classes defined by a few MQTT header fields (INVALID and WILL), and against them on the volumetric classes (BCF and SYN)?}
+\newcommand{\RQthreeText}{To keep the target $\varepsilon$, how much macro-F1 does FedDP-Marginal give up when the guarantee must hold under weaker trust, with the noise calibrated for only $t$ of the five gateways being honest or added in full at every gateway, and when it must cover a TCP stream or a whole capture instead of one packet?}
 The study asks three research questions, one for each problem of Section~\ref{sec:problem_statement} and in the same order. Each question names the comparison that answers it, and Table~\ref{tab:rq_design} in Chapter~3 gives the configurations, the controls and the measures. Synthetic packets are generated records with the features of one packet. The rare-class recall is the mean recall of the four rare attack classes.
 
-\textbf{RQ1.} When the gateways cannot pool their packets, can a detector trained only on synthetic packets that the gateways build together under a formal DP guarantee replace a detector trained directly by federated learning under the same guarantee, in macro-F1, and do such packets improve the detector of a gateway that lacks some attack classes?
+\textbf{RQ1.} \RQoneText{}
 
 RQ1 asks whether shared synthetic data are a usable substitute for pooling. The direct alternative is a detector trained by DP-FedSGD with the noise split over the gateways at the same $(\varepsilon, \delta)$, and the detector trained on the pooled real packets marks what pooling would give. The second part concerns a gateway that holds few or no packets of some classes: its own detector is trained with and without synthetic packets of those classes. The rare-class recall is reported with the macro-F1. Where the real packets could be pooled, adding synthetic packets is compared with class weights and SMOTE, as a control.
 
-\textbf{RQ2.} At the same privacy budget and data partition, does FedDP-Marginal, which spends the budget on three releases of noisy count tables, keep more of the rare classes for the detector than a federated CVAE, which spends it over many noisy gradient steps, and, at the strict budget $\varepsilon = 1$, do the per-class differences follow hypotheses H1 and H2: in favour of the count tables on the classes defined by a few MQTT header fields (INVALID and WILL), and against them on the volumetric classes (BCF and SYN)?
+\textbf{RQ2.} \RQtwoText{}
 
 RQ2 tests the mechanism behind the second problem: the fewer times a method reads the data, the larger the share of the budget each reading can use. FedDP-Marginal is run with the noise added in full at each gateway, as in the CVAE, and with the noise split over the gateways. The measures are the macro-F1, the rare-class recall and the per-class F1 of a detector trained only on the synthetic packets; the rounds and bytes of each generator are recorded alongside.
 
-\textbf{RQ3.} To keep the target $\varepsilon$, how much macro-F1 does FedDP-Marginal give up when the guarantee must hold under weaker trust, with the noise calibrated for only $t$ of the five gateways being honest or added in full at every gateway, and when it must cover a TCP stream or a whole capture instead of one packet?
+\textbf{RQ3.} \RQthreeText{}
 
 RQ3 measures the price of the assumptions behind the guarantee. With the noise split for all five gateways, the guarantee holds at the target only if every gateway adds its share and keeps it secret. Calibrating the noise for $t < 5$ honest gateways, or adding the full noise at each gateway, keeps $\varepsilon$ under weaker trust at the cost of more noise. A larger protected unit raises the sensitivity of the tables, and therefore the noise. The effective $\varepsilon$ for each number of honest gateways, computed by the privacy accounting, frames this trade-off.
 
