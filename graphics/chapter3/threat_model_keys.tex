@@ -1,0 +1,62 @@
+% Keys of Figure fig:threat_dfd (Chapter 3): the assets by group, the control and attack vectors, the entry points and the
+% threats out of scope, as one table of three columns under the hand-drawn diagram graphics/chapter3/threat_model_dfd.pdf.
+% The text is the keys output of Model/threat_model/to_tikz.py (dictionaries ASSET_GROUPS, ASSETS, CONTROLS, ENTRY_POINTS and
+% OUT_OF_SCOPE of feddp_marginal_tm.py, and the findings of threats_feddp.json); keep the two in step.
+% The colours are those of the diagram (draw.io): tag fills of A, C, AV, EP and O, the grey of the data-flow badges for the
+% header, the grey of its outlines for the rules, and its text colour. Needs xcolor, colortbl and tabularx (all loaded).
+\begingroup
+\definecolor{tmText}{HTML}{252525}%
+\definecolor{tmRule}{HTML}{7A7A7A}%
+\definecolor{tmHead}{HTML}{B4B4B4}%
+\definecolor{tmA}{HTML}{FFDE99}%
+\definecolor{tmC}{HTML}{52D726}%
+\definecolor{tmAV}{HTML}{FF6C52}%
+\definecolor{tmEP}{HTML}{98FFE6}%
+\definecolor{tmO}{HTML}{E1E1E1}%
+\newcommand{\tmtag}[2]{{\setlength{\fboxsep}{1pt}\colorbox{#1}{\strut\textbf{#2}}}}%
+\newcommand{\tmnote}[1]{\textcolor{black!55}{#1}}%
+\newcommand{\tmsub}{\newline\hspace*{2.2em}}%
+\newcommand{\tmgap}{\par\vspace{3pt}}%
+\fontsize{6.1}{7.9}\sffamily\color{tmText}%
+\arrayrulecolor[HTML]{7A7A7A}\setlength{\arrayrulewidth}{0.5pt}%
+\renewcommand{\arraystretch}{1.25}%
+\setlength{\tabcolsep}{3pt}%
+\begin{tabularx}{\linewidth}{|>{\hsize=1.08\hsize}X|>{\hsize=0.96\hsize}X|>{\hsize=0.96\hsize}X|}
+\hline
+\rowcolor{tmHead}\textbf{Assets (A), by group} & \textbf{Control (C) and attack vectors (AV)} & \textbf{Entry points (EP) and threats out of scope (O)} \\
+\hline
+\textbf{Raw data} \tmnote{(sensitive)}\par
+\tmtag{tmA}{A01} raw traffic
+\tmgap
+\textbf{Gateway contributions} \tmnote{(sensitive, one noise share each)}\par
+\tmtag{tmA}{A02} one-way tables, \tmtag{tmA}{A03} pair tables, \tmtag{tmA}{A04} tree tables
+\tmgap
+\textbf{DP outputs} \tmnote{(released under DP)}\par
+\tmtag{tmA}{A05} global noisy count table, \tmtag{tmA}{A06} synthetic data
+\tmgap
+\textbf{Protocol secrets} \tmnote{(secret)}\par
+\tmtag{tmA}{A07} noise share, \tmtag{tmA}{A08} SecAgg$^{+}$ keys and shares
+&
+\tmtag{tmC}{C01} noise share + SecAgg$^{+}$ mask (DF1, DF3, DF5)
+\tmgap
+\tmtag{tmAV}{AV1} Skip noise\tmsub(on P1; STRIDE: T, leads to I)
+\tmgap
+\tmtag{tmAV}{AV2} Honest-but-curious server reads the uplinks\tmsub(on DF1, DF3, DF5; STRIDE: I)
+\tmgap
+\tmtag{tmAV}{AV3} Eavesdropper on the uplink and the downlink\tmsub(on DF0--DF5; STRIDE: I)
+\tmgap
+\tmtag{tmAV}{AV4} Membership inference on the release\tmsub(on DF7; STRIDE: I)
+&
+\tmtag{tmEP}{EP1} capture interface of the gateway (TB1)\par
+\tmtag{tmEP}{EP2} federation endpoint of the server (TB2)\par
+\tmtag{tmEP}{EP3} federation client of the gateway (TB1)\par
+\tmtag{tmEP}{EP4} release interface to the data user (TB3)
+\tmgap
+\tmnote{\textit{Out of scope, not analysed:}}\par
+\tmtag{tmO}{O1} malicious gateway: poisoning, Byzantine behaviour\par
+\tmtag{tmO}{O2} malicious server: deviation, forged messages\par
+\tmtag{tmO}{O3} side channels: timing, message sizes\par
+\tmtag{tmO}{O4} availability: dropouts, denial of service \\
+\hline
+\end{tabularx}%
+\endgroup\arrayrulecolor{black}% \arrayrulecolor is global: restore the default for the tables that follow

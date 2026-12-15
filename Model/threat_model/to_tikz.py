@@ -65,7 +65,7 @@ NODES = {
     "P1": ("process", (3.0, 6.0), 27.5, r"\textbf{P1} Local\\Statistics,\\Noise Addition\\\& Masking"),
     "P2": ("process", (17.4, 7.4), 26, r"\textbf{P2} Secure\\Aggregation\\(SecAgg$^{+}$)"),
     "D_tab": ("store", (17.4, 4.95), 25, r"Global Noisy\\Count Table"),
-    "P3": ("process", (17.4, 2.7), 26, r"\textbf{P3} Post\\Processing,\\Generator"),
+    "P3": ("process", (17.4, 2.7), 26, r"\textbf{P3} Round\\Setup, Post\\Processing,\\Generator"),
     "D_syn": ("store", (17.9, -0.7), 24, r"Synthetic Data"),
     "P4": ("process", (17.9, -2.8), 21, r"\textbf{P4} IDS\\training and\\evaluation"),
     "E_op": ("entity", (14.85, -2.8), 12, r"IDS\\Operator"),

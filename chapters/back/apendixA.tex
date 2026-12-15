@@ -162,7 +162,7 @@ Each change is logged in the protocol file with its reason. The arXiv interface 
 
 \chapter{Threat Model Details}\label{app:threat_details}
 
-Section~\ref{subsec:threat_modelling} summarises the threat model of FedDP-Marginal. This appendix gives the assumptions written into the model, the condition and the code behind each finding, and the commands that regenerate Figure~\ref{fig:threat_dfd}.
+Section~\ref{subsec:threat_modelling} summarises the threat model of FedDP-Marginal. This appendix gives the assumptions written into the model, the condition and the code behind each finding, and the commands that rebuild the model and its findings, after which Figure~\ref{fig:threat_dfd} is drawn.
 
 \subsubsection*{Assumptions Written into the Model}
 The model states nine assumptions. They repeat the setting of Section~\ref{subsec:threat_model}, and everything outside them is out of the model's reach:
@@ -199,11 +199,11 @@ AV4 & A flow releases the synthetic data (\texttt{release}) & DF7 & \texttt{eval
 \end{tabularx}
 \end{table}
 
-\subsubsection*{Regenerating the Figure and the Findings}
+\subsubsection*{Rebuilding the Model and the Findings}
 The model lives in the folder \texttt{Model/threat\_model} of the thesis repository, which is not part of the reproducibility package of Appendix~\ref{app:repro}. It needs a Python environment with pytm~1.4.1~\cite{pytm}, kept apart from the environment of the study. From that folder:
 \begin{enumerate}
     \item \texttt{python to\_tikz.py} builds the model of \texttt{feddp\_marginal\_tm.py}, attaches the threats of \texttt{threats\_feddp.json}, runs the checks of the privacy boundary and of the entry points, and writes the diagram (\texttt{feddp\_marginal\_dfd.tex}, previewed by \texttt{preview.tex}), the findings report (\texttt{feddp\_marginal\_findings.md}) and pytm's own Graphviz diagram (\texttt{feddp\_marginal\_dfd.dot}). The run reports eleven findings from four threats, eight flows that cross a trust boundary and seven that cross the privacy boundary.
-    \item \texttt{python to\_tikz.py --out ../../graphics/chapter3/threat\_model\_dfd.tex} writes the same diagram into the thesis, where it is Figure~\ref{fig:threat_dfd}.
+    \item The diagram written in step~1 is the reference after which Figure~\ref{fig:threat_dfd} is drawn by hand, with the same elements, flows and codes. The table of keys under the figure (\texttt{graphics/chapter3/threat\_model\_keys.tex}), in three columns, repeats the keys of the generated diagram; when the model changes, the figure and its keys are updated by hand.
 \end{enumerate}
 The script stops without writing anything if a flow leaves the privacy boundary without DP noise, if a flow enters a trust boundary through no entry point of that boundary, if a flow, element or finding of the model has no place in the layout of the figure, or if an asset marks an element that is not in the model.
 

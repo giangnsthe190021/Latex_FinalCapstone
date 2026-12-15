@@ -17,7 +17,7 @@ Elements:
   at EP2: DF1 one-way tables (A02), DF3 pair tables (A03), DF5 tree tables (A04), each protected by the control C01 (noise share +
   SecAgg+ mask). AV2: the honest-but-curious server reads an uplink. AV3: an eavesdropper on every message of the channel.
 - Trust boundary TB2, the honest-but-curious server: P2 Secure Aggregation (SecAgg+), DF6 to the Global Noisy Count Table (A05), P3
-  Post Processing, Generator.
+  Round Setup, Post Processing, Generator.
 - Trust boundary TB3, the data user: DF7 brings the synthetic data (A06) in through EP4; P4 trains and evaluates the IDS; DF8 gives
   the result to the IDS operator. AV4: a reader of the release tries membership inference or reconstruction.
 
@@ -128,7 +128,7 @@ def build() -> dict:
     # Server side
     el["P2"] = Process("P2 Secure Aggregation (SecAgg+)", inBoundary=el["B_srv"], **_flags(serverSide=True))
     el["D_tab"] = Datastore("Global Noisy Count Table", inBoundary=el["B_srv"], **_flags(serverSide=True, dp=True))
-    el["P3"] = Process("P3 Post Processing, Generator", inBoundary=el["B_srv"], **_flags(serverSide=True))
+    el["P3"] = Process("P3 Round Setup, Post Processing, Generator", inBoundary=el["B_srv"], **_flags(serverSide=True))
     # Data user
     el["D_syn"] = Datastore("Synthetic Data", inBoundary=el["B_user"], **_flags(dp=True))
     el["P4"] = Process("P4 IDS training and evaluation", inBoundary=el["B_user"], **_flags())
