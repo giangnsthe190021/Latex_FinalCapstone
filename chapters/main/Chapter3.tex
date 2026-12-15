@@ -1366,22 +1366,22 @@ where the means and the population standard deviations ($\text{ddof} = 0$, as in
 The grid of space (d) leaves two parts of FedDP-Marginal without a basis that a federation could reproduce. First, $B_{\text{fine}} = 64$ was fixed without a stated reason, and $B_{\text{coarse}}$ and $\omega$ were taken as the best of twelve candidates by the mean of three seeds, with no allowance for the noise of that mean. Second, every step before the releases uses pooled data: the normalisation statistics, the category lists and therefore the fine bin edges come from the pooled training split (Section~\ref{subsec:preprocessing}), and the selection reads the pooled validation split. This subsection sets out a second selection in which every number of the generator is fixed by a specification, derived, or optimised by a stated rule, and which can be carried out with data available inside the protocol. Its rules were fixed before it ran and are recorded, with the source of every number, in the deviation log of the repository (rows C.2 to C.10). It was run at $\varepsilon = 1$; the results are reported in Section~\ref{subsec:res_mg_selection}.
 
 \subsubsection*{Principle and Kinds of Numbers}
-Data used to \emph{measure} a method (the validation and test splits and the simulated partition) are allowed. Data used to \emph{build} it, that is, every number that enters the generator, must be obtainable inside the federated protocol: from a released noisy table, from a specification, or from a derivation. Each number belongs to one of five kinds, and each kind has its own sense of ``best'' (Table~\ref{tab:number_kinds}).
+Data used to \emph{measure} a method (the validation and test splits and the simulated partition) are allowed. Data used to \emph{build} it, that is, every number that enters the generator, must be obtainable inside the federated protocol: from a released noisy table, from a specification, or from a derivation. Each number belongs to one of five kinds, and each kind is set in its own way (Table~\ref{tab:number_kinds}). Only the kind O has a best value to search for: no candidate of the searched range is better by more than one standard error. For the kind Q there is none, because utility is highest without privacy, and for the kind C there is none either without the costs of the two kinds of error.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Kinds of numbers in the selection of the generator settings}
 \label{tab:number_kinds}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Kind} & \textbf{Examples} & \textbf{How the value is set} & \textbf{Sense of ``best''} \\
+\textbf{Kind} & \textbf{Examples} & \textbf{How the value is set} \\
 \midrule
-S, specification & Value ranges, category lists, attribute set & Read in the specification, checked on the 362 capture files & One correct value \\
-T, derivation & Noise scales, coarse cut-points, upper ends of the bin grids & Derived, and checked by a unit test & One exact value \\
-O, optimisation & $B_{\text{fine}}$, $B_{\text{coarse}}$, $\omega$, structure, fusion, root, $\alpha_{\text{smooth}}$, synthetic rows per class, forest settings & Search on validation (the forest: on out-of-bag rows) with the one-standard-error rule & No candidate of the searched range is better by more than one standard error; the simplest of the tied candidates is taken \\
-Q, question & $\varepsilon$, $\delta$, $K$, honest gateways, data size & Not chosen: swept, or shown not to change the result & Undefined: utility is highest without privacy \\
-C, convention & Level of 5\%, power of 0.8, one-standard-error rule & Cited source; conclusions also given at other levels & Undefined without the costs of the two kinds of error \\
+S, specification & Value ranges, category lists, attribute set & Read in the specification, checked on the 362 capture files \\
+T, derivation & Noise scales, coarse cut-points, upper ends of the bin grids & Derived, and checked by a unit test \\
+O, optimisation & $B_{\text{fine}}$, $B_{\text{coarse}}$, $\omega$, structure, fusion, root, $\alpha_{\text{smooth}}$, synthetic rows per class, forest settings & Search on validation (the forest: on out-of-bag rows) with the one-standard-error rule; the simplest of the tied candidates is taken \\
+Q, question & $\varepsilon$, $\delta$, $K$, honest gateways, data size & Not chosen: swept, or shown not to change the result \\
+C, convention & Level of 5\%, power of 0.8, one-standard-error rule & Cited source; conclusions also given at other levels \\
 \bottomrule
 \end{tabularx}
 \end{table}
