@@ -25,12 +25,12 @@ Section~\ref{sec:res_data} presents the data as they were used, the leakage chec
 \subsection{The Data as Used}
 The dataset holds 39,000,601 packets (Table~\ref{tab:dataset_composition}), of which 130,500 are sampled into the training, validation and test splits under the quotas of Table~\ref{tab:quota}. The real test split comes from 11 capture groups and 20,485 TCP streams. The training split has 77,106 TCP streams and 147 capture groups, so a stream contributes 1.15 rows on average, while one capture contributes up to 1,277 rows. No TCP stream appears in more than one split.
 
-Figure~\ref{fig:res_partition} shows the non-IID partition of the first seed. With Dirichlet $\alpha = 0.5$, the five gateways hold between 3,666 and 33,618 rows in this seed, and over the three seeds the gateway row counts range from 2,862 to 69,578 rows. Several gateways hold almost no rows of some rare sub-classes. Gateway 1, for example, has no SYN\_DoS row. This is the situation the federation is meant to address.
+Figure~\ref{fig:res_partition} shows the non-IID partition of the first seed. With Dirichlet $\alpha = 0.5$, the five gateways hold between 4,810 and 40,106 rows in this seed, and over the three seeds the gateway row counts range from 2,862 to 69,578 rows. Several gateways hold almost no rows of some rare classes: gateway 0 has no SYN row, gateway 3 a single INVALID row and gateway 1 two WILL rows. This is the situation the federation is meant to address.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{graphics/chapter4/partition_alpha0.5_seed0.png}
-\caption{Non-IID partition of the training rows over the five gateways (Dirichlet $\alpha = 0.5$, seed 0). Each cell gives the number of rows of a sub-class at a gateway; the colour gives the share of that sub-class held by the gateway.}
+\includegraphics[width=0.9\textwidth]{graphics/chapter4/partition_alpha0.5_seed0.pdf}
+\caption{Non-IID partition of the 88,500 training rows of the main study over the five gateways (six classes, Dirichlet $\alpha = 0.5$, seed 0). Each cell gives the number of rows of a class at a gateway; the colour gives the share of that class held by the gateway.}
 \label{fig:res_partition}
 \end{figure}
 
