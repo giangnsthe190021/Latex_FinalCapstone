@@ -242,7 +242,7 @@ Partition floors & 500 records (by row), 200 (by unit) & D & Redraw until every 
 Reconstruction threshold $T_{\text{recon}}$ of SecAgg$^+$ & 3 of 5 shares & D & A majority of the five gateways; tolerates two dropouts or two colluders, and $t = 2$ needs at least 4 (Section~\ref{subsec:privacy_accounting}) \\
 \midrule
 \multicolumn{4}{l}{\emph{Data}} \\*
-Training quotas & NORMAL 60,000; BCF 20,000; DELAYED 3,000; SYN 3,000; INVALID 1,500; WILL 1,000 & D & An imbalance of 60:1 that makes the evaluation of the generators demanding~\cite{he2009} (Section~\ref{subsec:split}); rare-class quotas scaled by 6 and by 0.3 in branch A2 (Table~\ref{tab:robustness_branches}) \\
+Training quotas & NORMAL 60,000; BCF 20,000; DELAYED 3,000; SYN 3,000; INVALID 1,500; WILL 1,000 & D & The order of the classes in the raw data is kept and the ratio of NORMAL to WILL falls from about 92:1 to 60:1 (Section~\ref{subsec:labels}); the values are a choice of the team. Rare-class quotas scaled by 6 and by 0.3 in branch A2 (Table~\ref{tab:robustness_branches}) \\
 \midrule
 Validation and test rows & 2,000 and 5,000 per class & D & Class-balanced so that the measures are not dominated by the majority class (Section~\ref{subsec:split}); they do not follow the class proportions of real traffic (Section~\ref{sec:methodology_limitations}) \\
 \midrule
